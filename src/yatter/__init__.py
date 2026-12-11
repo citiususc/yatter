@@ -1,6 +1,7 @@
 from .constants import *
 from .mapping import add_prefix, add_mapping, add_inverse_prefix, get_non_asserted_mappings, merge_mapping_section_by_key
 from .source import add_source, generate_database_connections, add_table, add_inverse_source
+from .standard_inverse import inverse_standard
 from .subject import add_subject, add_inverse_subject
 from .predicateobject import add_predicate_object_maps
 from .inverse_predicateobject import add_inverse_pom
@@ -9,6 +10,8 @@ from .function import add_functions
 from .errors import InvalidMappingError
 from .vocabulary import turtle_term
 from .normalization import normalize
+from .standard import translate_standard
+from .yaml_loader import load_mapping
 import rdflib
 from rdflib.plugins.parsers.notation3 import BadSyntax
 import ruamel.yaml as yaml
@@ -20,6 +23,10 @@ def translate(yarrrml_data, mapping_format=RML_NAMESPACE):
         raise ValueError(f"Unknown mapping format: {mapping_format}")
     logger.info("Translating YARRRML mapping to [R2]RML")
     try:
+        if mapping_format == RML_NAMESPACE:
+            return translate_standard(yarrrml_data)
+        if mapping_format == RML_COMPAT_FORMAT:
+            mapping_format = RML_NAMESPACE
         return _translate(yarrrml_data, mapping_format)
     except InvalidMappingError as error:
         logger.error("ERROR: The YARRRML mapping has not been translated")
@@ -87,6 +94,10 @@ def inverse_translation(rdf_mapping, mapping_format=RML_NAMESPACE):
     if mapping_format not in MAPPING_FORMATS.values():
         raise ValueError(f"Unknown mapping format: {mapping_format}")
     logger.info("Translating [R2]RML mappings to YARRRML")
+    if mapping_format == RML_NAMESPACE:
+        return inverse_standard(rdf_mapping)
+    if mapping_format == RML_COMPAT_FORMAT:
+        mapping_format = RML_NAMESPACE
     yarrrml_mapping = {YARRRML_PREFIXES: {}, YARRRML_MAPPINGS: {}}
     rdf_mapping.bind('rml', rdflib.term.URIRef(
         RML_NAMESPACE if mapping_format == RML_NAMESPACE else RML_OLD_NAMESPACE

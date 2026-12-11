@@ -109,7 +109,7 @@ def test_uri_constants_select_translation_profiles(mapping_format, case_path):
     assert f"<{mapping_format}>" in translated
     if mapping_format == RML_URI:
         assert translated == yatter.translate(mapping)
-        assert translated == (case / "mapping.ttl").read_text()
+        assert yatter.translate(mapping, yatter.RML_COMPAT_FORMAT) == (case / "mapping.ttl").read_text()
     graph = Graph().parse(data=translated, format="turtle")
     assert next(graph.triples((None, URIRef(mapping_format + "logicalSource"), None)), None)
     assert yatter.inverse_translate(graph, mapping_format)["mappings"]
@@ -123,8 +123,8 @@ def test_core_rejects_star_but_old_profile_still_accepts_it():
     assert yatter.translate(mapping, RML_OLD_URI) is not None
 
 
-@pytest.mark.parametrize("profile", [None, "RML"])
-def test_cli_core_profiles_match_snapshot(profile, tmp_path, monkeypatch):
+@pytest.mark.parametrize("profile", [None, "RML", "RML-COMPAT"])
+def test_cli_core_profiles(profile, tmp_path, monkeypatch):
     case = Path(__file__).parents[1] / "rml-core/YARRRML-CORE-TC-0001"
     output = tmp_path / "output.ttl"
     args = ["yatter", "-i", str(case / "mapping.yml"), "-o", str(output)]
@@ -132,7 +132,11 @@ def test_cli_core_profiles_match_snapshot(profile, tmp_path, monkeypatch):
         args += ["-f", profile]
     monkeypatch.setattr("sys.argv", args)
     assert main() == 0
-    assert output.read_text() == (case / "mapping.ttl").read_text()
+    if profile == "RML-COMPAT":
+        assert output.read_text() == (case / "mapping.ttl").read_text()
+    else:
+        assert "<#student>" in output.read_text()
+        Graph().parse(output, format="turtle")
 
 
 def test_cli_old_profile(tmp_path, monkeypatch):

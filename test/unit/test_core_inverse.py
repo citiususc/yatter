@@ -19,8 +19,8 @@ CASES = sorted((ROOT / "rml-core").glob("YARRRML-CORE-TC-[0-9]*/mapping.ttl")) +
 @pytest.mark.parametrize("path", CASES, ids=lambda path: path.parent.name)
 def test_core_inverse_can_be_translated(path):
     original = Graph().parse(path)
-    inverse = yatter.inverse_translate(original)
-    translated = yatter.translate(inverse)
+    inverse = yatter.inverse_translate(original, yatter.RML_COMPAT_FORMAT)
+    translated = yatter.translate(inverse, yatter.RML_COMPAT_FORMAT)
     assert translated is not None
     result = Graph().parse(data=translated, format="turtle")
     assert len(list(result.subjects(RDF.type, RML.TriplesMap))) == len(
@@ -49,7 +49,7 @@ def test_inverse_preserves_ambiguous_literal():
             rml:predicate <http://example.com/predicate>;
             rml:objectMap [rml:constant "https://example.com/with:colon\\\"quoted"]].
     """, format="turtle")
-    result = Graph().parse(data=yatter.translate(yatter.inverse_translate(graph)), format="turtle")
+    result = Graph().parse(data=yatter.translate(yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT), yatter.RML_COMPAT_FORMAT), format="turtle")
     assert Literal('https://example.com/with:colon"quoted') in result.objects(None, RML.constant)
 
 
@@ -65,7 +65,7 @@ def test_inverse_rejects_unrepresentable_literal():
             rml:objectMap [rml:constant "hello"@en]].
     """, format="turtle")
     with pytest.raises(yatter.InvalidMappingError, match="without loss"):
-        yatter.inverse_translate(graph)
+        yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT)
 
 
 def test_database_without_credentials():
@@ -78,11 +78,11 @@ def test_database_without_credentials():
             }
         }
     }
-    graph = Graph().parse(data=yatter.translate(mapping), format="turtle")
-    inverse = yatter.inverse_translate(graph)
+    graph = Graph().parse(data=yatter.translate(mapping, yatter.RML_COMPAT_FORMAT), format="turtle")
+    inverse = yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT)
     source = inverse["mappings"]["map_0"]["sources"][0]
     assert source == {"access": "jdbc:example:db", "query": "SELECT * FROM data"}
-    assert yatter.translate(inverse) is not None
+    assert yatter.translate(inverse, yatter.RML_COMPAT_FORMAT) is not None
 
 
 def test_inverse_rejects_wrong_profile():
@@ -90,7 +90,7 @@ def test_inverse_rejects_wrong_profile():
         ROOT / "rml-old/YARRRML-CORE_OLD-TC-0001/mapping.ttl", format="turtle"
     )
     with pytest.raises(yatter.InvalidMappingError, match="selected profile"):
-        yatter.inverse_translate(graph)
+        yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT)
 
 
 @pytest.mark.parametrize("number", range(1, 6))
@@ -116,7 +116,7 @@ def test_adapted_r2rml_inverse_cases(number):
         graph.add((access, RML.path, Literal(f"{name}.csv")))
         graph.add((source, RML.referenceFormulation, RML.CSV))
 
-    translated = yatter.translate(yatter.inverse_translate(graph))
+    translated = yatter.translate(yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT), yatter.RML_COMPAT_FORMAT)
     assert translated is not None
     result = Graph().parse(data=translated, format="turtle")
     for predicate in (RML.constant, RML.reference, RML.template, RML.datatype,
@@ -128,7 +128,7 @@ def test_adapted_invalid_r2rml_inverse_case():
     graph = Graph()
     graph.add((URIRef("http://example.com/LogicalSource"), RDF.type, RML.TriplesMap))
     with pytest.raises(yatter.InvalidMappingError, match="logical sources"):
-        yatter.inverse_translate(graph)
+        yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT)
 
 
 def test_predicate_target_survives_inverse_translation():
@@ -139,7 +139,7 @@ def test_predicate_target_survives_inverse_translation():
     target = graph.value(subject, RML.logicalTarget)
     graph.remove((subject, RML.logicalTarget, target))
     graph.add((predicate, RML.logicalTarget, target))
-    translated = yatter.translate(yatter.inverse_translate(graph))
+    translated = yatter.translate(yatter.inverse_translate(graph, yatter.RML_COMPAT_FORMAT), yatter.RML_COMPAT_FORMAT)
     assert translated is not None
     result = Graph().parse(data=translated, format="turtle")
     predicate = next(result.subjects(RDF.type, RML.PredicateMap))

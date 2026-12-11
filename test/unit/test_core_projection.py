@@ -45,7 +45,7 @@ def mapping_components(graph, triples_maps, core):
 def test_core_mapping(case):
     with (case / "mapping.yml").open() as source:
         mapping = YAML(typ="safe", pure=True).load(source)
-    actual = yatter.translate(mapping)
+    actual = yatter.translate(mapping, yatter.RML_COMPAT_FORMAT)
     expected = (case / "mapping.ttl").read_text()
 
     assert actual == expected

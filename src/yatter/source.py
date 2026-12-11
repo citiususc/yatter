@@ -392,7 +392,7 @@ def add_inverse_source(tm, rdf_mapping, mapping_format):
     return yarrrml_source
 
 
-def get_core_logical_source(logical_source_id, rdf_mapping):
+def get_core_logical_source(logical_source_id, rdf_mapping, standard=False):
     vocabulary = rdflib.Namespace(RML_NAMESPACE)
     source = rdf_mapping.value(logical_source_id, vocabulary.source)
     formulation = rdf_mapping.value(logical_source_id, vocabulary.referenceFormulation)
@@ -400,14 +400,28 @@ def get_core_logical_source(logical_source_id, rdf_mapping):
     if source is None or isinstance(source, rdflib.Literal):
         raise InvalidMappingError("RML-Core logical source requires a source resource")
     path = rdf_mapping.value(source, vocabulary.path)
-    if path is not None:
+    csvw = rdflib.Namespace(CSVW_NAMESPACE)
+    csv_url = rdf_mapping.value(source, csvw.url) if standard else None
+    if path is not None or csv_url is not None:
         if formulation and not str(formulation).startswith(RML_NAMESPACE):
             raise InvalidMappingError("Unsupported RML-Core reference formulation")
-        if any(rdf_mapping.value(source, predicate) is not None for predicate in (
-            vocabulary.root, vocabulary.encoding, vocabulary.null, vocabulary.compression
-        )):
-            raise InvalidMappingError("Source path options cannot be represented in YARRRML")
         formulation_name = str(formulation).removeprefix(RML_NAMESPACE).lower() if formulation else "csv"
+        options = read_source_options(rdf_mapping, source, vocabulary)
+        if options or csv_url is not None:
+            if not standard:
+                raise InvalidMappingError("Source path options cannot be represented in YARRRML")
+            result = {
+                YARRRML_ACCESS: str(path if path is not None else csv_url),
+                YARRRML_REFERENCE_FORMULATION: formulation_name,
+                **options,
+            }
+            if iterator is not None:
+                result[YARRRML_ITERATOR] = str(iterator)
+            dialect = rdf_mapping.value(source, csvw.dialect)
+            delimiter = rdf_mapping.value(dialect, csvw.delimiter) if dialect is not None else None
+            if delimiter is not None:
+                result[YARRRML_DELIMITER] = str(delimiter)
+            return result
         result = [str(path) + "~" + formulation_name]
         if iterator is not None:
             result.append(str(iterator))
@@ -441,6 +455,17 @@ def get_core_logical_source(logical_source_id, rdf_mapping):
                     specification[YARRRML_PROGRAMMING_LANGUAGE] = str(language)
                 result[YARRRML_SOFTWARE_SPECIFICATION] = specification
             return result
+        if standard and isinstance(source, rdflib.URIRef) and str(source).startswith(("http://", "https://")):
+            result = {YARRRML_ACCESS: str(source), **read_source_options(rdf_mapping, source, vocabulary)}
+            service = rdflib.Namespace(SPARQL_SERVICE_NAMESPACE)
+            endpoint = rdf_mapping.value(source, service.endpoint)
+            if endpoint is not None:
+                result.update({YARRRML_ACCESS: str(endpoint), YARRRML_TYPE: "sparql"})
+            if formulation is not None:
+                result[YARRRML_REFERENCE_FORMULATION] = str(formulation).removeprefix(RML_NAMESPACE).lower()
+            if iterator is not None:
+                result[YARRRML_ITERATOR] = str(iterator)
+            return result
         raise InvalidMappingError("Unsupported RML-Core source access description")
     if formulation not in (vocabulary[RML_SQL_QUERY_FORMULATION], vocabulary[RML_SQL_TABLE_FORMULATION]) or iterator is None:
         raise InvalidMappingError("Database source requires a SQL formulation and iterator")
@@ -458,12 +483,36 @@ def get_core_logical_source(logical_source_id, rdf_mapping):
             result[YARRRML_CREDENTIALS][YARRRML_PASSWORD] = str(password)
     driver = rdf_mapping.value(source, d2rq.jdbcDriver)
     if driver is not None:
-        for name, driver_name in YARRRML_DATABASES_DRIVER.items():
+        drivers = {**YARRRML_DATABASES_DRIVER, **STANDARD_DATABASE_DRIVERS} if standard else YARRRML_DATABASES_DRIVER
+        if standard and str(driver) == YARRRML_DATABASES_DRIVER["mysql"]:
+            drivers = {"mysql": str(driver), **{k: v for k, v in drivers.items() if k != "mysql"}}
+        for name, driver_name in drivers.items():
             if str(driver) == driver_name:
                 result[YARRRML_TYPE] = name
                 break
         else:
             raise InvalidMappingError("Unsupported database driver cannot be represented in YARRRML")
+    if standard:
+        result.update(read_source_options(rdf_mapping, source, vocabulary))
+    return result
+
+
+
+def read_source_options(graph, source, vocabulary):
+    result = {}
+    root = graph.value(source, vocabulary.root)
+    if root is not None:
+        roots = {vocabulary[local]: name for name, local in STANDARD_ROOTS.items()}
+        if root not in roots:
+            raise InvalidMappingError(f"Unknown source or target root: {root}")
+        result[YARRRML_ROOT] = roots[root]
+    for key in (YARRRML_COMPRESSION, YARRRML_ENCODING):
+        value = graph.value(source, vocabulary[key])
+        if value is not None:
+            result[key] = str(value).removeprefix(RML_NAMESPACE).lower()
+    nulls = [str(null) for null in graph.objects(source, vocabulary.null)]
+    if nulls:
+        result[YARRRML_NULL_VALUES] = nulls
     return result
 
 
