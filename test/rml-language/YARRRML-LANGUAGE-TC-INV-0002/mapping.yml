@@ -1,4 +1,11 @@
-- p: http://example.com/name
-  o:
-    value: $(name)
-    language: http://languages.example/$(lang)
+mappings:
+  person:
+    s:
+      value: http://example.com/person
+    po:
+      - p:
+          - value: http://example.com/name
+        o:
+          - value: $(name)
+            language:
+              value: http://languages.example/$(lang)

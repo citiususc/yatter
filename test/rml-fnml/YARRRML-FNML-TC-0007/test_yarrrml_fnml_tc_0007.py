@@ -1,24 +1,15 @@
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF
-from rdflib.compare import isomorphic
-from ruamel.yaml import YAML
+from rdflib import Graph
 
 import yatter
+from yatter.constants import RML
 
 
 def test_yarrrml_fnml_tc_0007():
     directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
-    actual = yatter.translate(mapping, yatter.RML_COMPAT_FORMAT)
-    expected = (directory / "mapping.ttl").read_text()
+    actual = yatter.translate(yatter.load_mapping(directory / "mapping.yml"))
 
-    assert actual == expected
-    assert isomorphic(
-        Graph().parse(data=actual, format="turtle"),
-        Graph().parse(data=expected, format="turtle"),
-    )
+    assert actual == (directory / "mapping.ttl").read_text(encoding="utf-8")
     graph = Graph().parse(data=actual, format="turtle")
-    rml = Namespace("http://w3id.org/rml/")
-    assert list(graph.triples((None, rml.functionExecution, None))) or list(graph.triples((None, rml.joinCondition, None)))
+    assert list(graph.objects(None, RML.functionExecution))

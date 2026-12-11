@@ -1,88 +1,61 @@
-@prefix foaf: <http://xmlns.com/foaf/0.1/>.
-@prefix ex: <http://example.com/>.
-@prefix rml: <http://w3id.org/rml/>.
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-@prefix ql: <http://semweb.mmlab.be/ns/ql#>.
-@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#>.
-@prefix schema: <http://schema.org/>.
-@prefix formats: <http://www.w3.org/ns/formats/>.
-@prefix void: <http://rdfs.org/ns/void#>.
-@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@base <http://example.com/ns#>.
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.com/> .
 
-
-<function_student2_0> a rml:FunctionExecution;
-	rml:function ex:function1 ;
-	rml:input
-		[
-			a rml:Input;
-			rml:parameter ex:input1;
-			rml:inputValueMap [
-				a rml:TermMap;
-				rml:reference "firstname1";
-			];
-		],
-		[
-			a rml:Input;
-			rml:parameter ex:input2;
-			rml:inputValueMap [
-				a rml:TermMap;
-				rml:reference "firstname2";
-			];
-		],
-		[
-			a rml:Input;
-			rml:parameter ex:input3;
-			rml:inputValueMap [
-				a rml:TermMap;
-				rml:reference "firstname3";
-			];
-		].
-
-<function_student2_1> a rml:FunctionExecution;
-	rml:function ex:toLowerCase ;
-	rml:input
-		[
-			a rml:Input;
-			rml:parameter ex:input;
-			rml:inputValueMap [
-				a rml:TermMap;
-				rml:reference "surname";
-			];
-		].
-
-<student2_0> a rml:TriplesMap;
-
+<#student2> a rml:TriplesMap ;
 	rml:logicalSource [
-		a rml:LogicalSource;
-		rml:source [ a rml:Source, rml:FilePath;
-			rml:path "student.csv";
-		];
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath, rml:Source ;
+			rml:path "student.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
 		rml:referenceFormulation rml:CSV
-	];
+	] ;
 	rml:subjectMap [
-		a rml:SubjectMap;
-		rml:template "http://example.com/{Name}";
-	];
+		rml:template "http://example.com/{Name}"
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant foaf:name;
-		];
+			rml:constant foaf:name
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:functionExecution <function_student2_0>;
-		];
-	];
+			rml:functionExecution [
+				rml:function ex:function1 ;
+				rml:input [
+					rml:parameter ex:input1 ;
+					rml:inputValueMap [
+						rml:reference "firstname1"
+					]
+				] ;
+				rml:input [
+					rml:parameter ex:input2 ;
+					rml:inputValueMap [
+						rml:reference "firstname2"
+					]
+				] ;
+				rml:input [
+					rml:parameter ex:input3 ;
+					rml:inputValueMap [
+						rml:reference "firstname3"
+					]
+				]
+			]
+		]
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant foaf:surname;
-		];
+			rml:constant foaf:surname
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:functionExecution <function_student2_1>;
-		];
-	].
+			rml:functionExecution [
+				rml:function ex:toLowerCase ;
+				rml:input [
+					rml:parameter ex:input ;
+					rml:inputValueMap [
+						rml:reference "surname"
+					]
+				]
+			]
+		]
+	] .

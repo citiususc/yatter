@@ -13,8 +13,8 @@ import yatter
 from rdflib.graph import Graph
 import rdflib
 from deepdiff import DeepDiff
-from yatter.constants import RML_OLD_URI
-from yatter.source import get_logical_source
+from yatter.constants import RML
+from yatter.source import get_core_logical_source
 R2RML_URI = 'http://www.w3.org/ns/r2rml#'
 
 
@@ -44,10 +44,8 @@ def test_inverse_translate_alias():
 def test_inverse_csv_source():
     graph = Graph()
     logical_source = rdflib.URIRef("http://example.com/LogicalSource")
-    graph.add((
-        logical_source,
-        rdflib.Namespace(RML_OLD_URI).source,
-        rdflib.Literal("data.csv"),
-    ))
+    access = rdflib.BNode()
+    graph.add((logical_source, RML.source, access))
+    graph.add((access, RML.path, rdflib.Literal("data.csv")))
 
-    assert get_logical_source(logical_source, graph) == ["data.csv~csv"]
+    assert get_core_logical_source(logical_source, graph) == ["data.csv~csv"]

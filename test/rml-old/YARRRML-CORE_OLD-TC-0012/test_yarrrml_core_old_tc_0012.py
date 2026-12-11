@@ -1,18 +1,20 @@
-import os
+from pathlib import Path
 
-from ruamel.yaml import YAML
+from rdflib import Graph
+from rdflib.compare import isomorphic
 
-from yatter.predicateobject import add_predicate_object
+import yatter
 
 
 def test_yarrrml_core_old_tc_0012():
-    directory = os.path.dirname(os.path.realpath(__file__))
-    yaml = YAML(typ="safe", pure=True)
-    with open(os.path.join(directory, "mapping.yml")) as input_file:
-        predicate_object = yaml.load(input_file)
-    with open(os.path.join(directory, "expected.txt")) as expected_file:
-        expected = expected_file.read().rstrip("\n")
+    directory = Path(__file__).parent
+    with (directory / "mapping.yml").open(encoding="utf-8") as source:
+        mapping = yatter.load_mapping(source)
 
-    translated = add_predicate_object({}, "person", predicate_object)
-
-    assert translated == expected
+    actual = yatter.translate(mapping)
+    expected = (directory / "mapping.ttl").read_text(encoding="utf-8")
+    assert actual == expected
+    assert isomorphic(
+        Graph().parse(data=actual, format="turtle"),
+        Graph().parse(data=expected, format="turtle"),
+    )

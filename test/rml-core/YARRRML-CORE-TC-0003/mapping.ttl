@@ -1,43 +1,28 @@
-@prefix foaf: <http://xmlns.com/foaf/0.1/>.
-@prefix rml: <http://w3id.org/rml/>.
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-@prefix ql: <http://semweb.mmlab.be/ns/ql#>.
-@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#>.
-@prefix schema: <http://schema.org/>.
-@prefix formats: <http://www.w3.org/ns/formats/>.
-@prefix void: <http://rdfs.org/ns/void#>.
-@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@base <http://example.com/ns#>.
+@prefix rml: <http://w3id.org/rml/> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
-
-<DataSource_student> a d2rq:Database;
-	d2rq:jdbcDSN "http://localhost/example";
-	d2rq:jdbcDriver "com.mysql.jdbc.Driver";
-	d2rq:username "root";
-	d2rq:password "root".
-
-<student_0> a rml:TriplesMap;
-
+<#student> a rml:TriplesMap ;
 	rml:logicalSource [
-		a rml:LogicalSource;
-		rml:source <DataSource_student>;
-		rml:referenceFormulation rml:SQL2008Query;
-		rml:iterator """Select ('Student' || "ID" ) AS StudentId , "ID" , "Name" from "Student"
-"""
-	];
+		a rml:LogicalSource ;
+		rml:source [
+			a d2rq:Database, rml:Source ;
+			d2rq:jdbcDSN "http://localhost/example" ;
+			d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+			d2rq:username "root" ;
+			d2rq:password "root"
+		] ;
+		rml:referenceFormulation rml:SQL2008Query ;
+		rml:iterator "Select ('Student' || \"ID\" ) AS StudentId , \"ID\" , \"Name\" from \"Student\"\n"
+	] ;
 	rml:subjectMap [
-		a rml:SubjectMap;
-		rml:template "http://example.com/{ID}/{Name}";
-	];
+		rml:template "http://example.com/{ID}/{Name}"
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant foaf:name;
-		];
+			rml:constant foaf:name
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:reference "Name";
-		];
-	].
+			rml:reference "Name"
+		]
+	] .

@@ -1,86 +1,64 @@
-@prefix wgs84_pos: <http://www.w3.org/2003/01/geo/wgs84_pos#>.
-@prefix gn: <http://www.geonames.org/ontology#>.
-@prefix geosp: <http://www.telegraphis.net/ontology/geography/geography#>.
-@prefix schema: <http://schema.org/>.
-@prefix rml: <http://w3id.org/rml/>.
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-@prefix ql: <http://semweb.mmlab.be/ns/ql#>.
-@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#>.
-@prefix foaf: <http://xmlns.com/foaf/0.1/>.
-@prefix formats: <http://www.w3.org/ns/formats/>.
-@prefix void: <http://rdfs.org/ns/void#>.
-@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@base <http://example.com/ns#>.
+@prefix rml: <http://w3id.org/rml/> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix wgs84_pos: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geosp: <http://www.telegraphis.net/ontology/geography/geography#> .
+@prefix gn: <http://www.geonames.org/ontology#> .
 
-
-<DataSource_venue> a d2rq:Database;
-	d2rq:jdbcDSN "http://localhost/example";
-	d2rq:jdbcDriver "com.mysql.jdbc.Driver";
-	d2rq:username "root";
-	d2rq:password "root".
-
-<venue_0> a rml:TriplesMap;
-
+<#venue> a rml:TriplesMap ;
 	rml:logicalSource [
-		a rml:LogicalSource;
-		rml:source <DataSource_venue>;
-		rml:referenceFormulation rml:SQL2008Query;
-		rml:iterator """Select * from "Venue4"
-"""
-	];
+		a rml:LogicalSource ;
+		rml:source [
+			a d2rq:Database, rml:Source ;
+			d2rq:jdbcDSN "http://localhost/example" ;
+			d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+			d2rq:username "root" ;
+			d2rq:password "root"
+		] ;
+		rml:referenceFormulation rml:SQL2008Query ;
+		rml:iterator "Select * from \"Venue4\"\n"
+	] ;
 	rml:subjectMap [
-		a rml:SubjectMap;
-		rml:template "http://loc.example.com/city/{city}";
-	];
+		rml:template "http://loc.example.com/city/{city}"
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant rdf:type;
-		];
+			rml:constant rdf:type
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:constant schema:City;
-		];
-	];
+			rml:constant schema:City
+		]
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant wgs84_pos:lat;
-		];
+			rml:constant wgs84_pos:lat
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:reference "latitude";
-		];
-	];
+			rml:reference "latitude"
+		]
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant wgs84_pos:long;
-		];
+			rml:constant wgs84_pos:long
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:reference "longtitude";
-		];
-	];
+			rml:reference "longtitude"
+		]
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant geosp:onContinent;
-		];
+			rml:constant geosp:onContinent
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:reference "continent";
-		];
-	];
+			rml:reference "continent"
+		]
+	] ;
 	rml:predicateObjectMap [
 		rml:predicateMap [
-			a rml:PredicateMap;
-			rml:constant gn:countryCode;
-		];
+			rml:constant gn:countryCode
+		] ;
 		rml:objectMap [
-			a rml:ObjectMap;
-			rml:reference "country";
-		];
-	].
+			rml:reference "country"
+		]
+	] .

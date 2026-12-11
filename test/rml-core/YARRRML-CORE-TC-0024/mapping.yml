@@ -8,5 +8,5 @@ mappings:
       referenceFormulation: csv
     s: $(fname)_$(lname)_$(amount)
     po:
-    - [foaf:name, $(fname) $(lname)]
+    - [foaf:name, $(fname) $(lname)~iri]
     - [ex:amount, $(amount)]

@@ -7,7 +7,6 @@ from rdflib import Literal, Namespace, RDF, RDFS, URIRef
 from rdflib.collection import Collection
 
 from . import constants as c
-from .core_inverse import _single
 from .errors import InvalidMappingError
 from .source import get_core_logical_source, read_source_options
 from .standard_document import REFERENCE, RML
@@ -20,6 +19,13 @@ TERM_TYPES = {RML[local]: key for key, local in c.YARRRML_TERM_TYPES.items()}
 COLLECTIONS = {RDF[kind.capitalize()]: kind for kind in c.YARRRML_GATHER_AS_OPTIONS}
 TEMPLATE_PART = re.compile(r"\\([{}\\])|\{((?:\\.|[^{}\\])*)\}")
 TEMPLATE_ESCAPE = re.compile(r"\\([{}\\])")
+
+
+def _single(graph, node, predicate, required=False):
+    values = list(graph.objects(node, predicate))
+    if len(values) > 1 or (required and not values):
+        raise InvalidMappingError(f"Expected {'exactly' if required else 'at most'} one {predicate}")
+    return values[0] if values else None
 
 
 def name(iri):
@@ -171,7 +177,7 @@ class InverseTranslation:
                 spec[key] = value
             self.source_iterator(node, spec)
             return spec
-        return get_core_logical_source(node, self.graph, standard=True)
+        return get_core_logical_source(node, self.graph)
 
     def wot(self, source, affordance):
         graph = self.graph

@@ -1,0 +1,28 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath, rml:Source ;
+			rml:path "people.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:termType rml:BlankNode
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:name
+		] ;
+		rml:objectMap [
+			rml:reference "name" ;
+			rml:termType rml:Literal ;
+			rml:languageMap [
+				rml:constant "en"
+			]
+		]
+	] .

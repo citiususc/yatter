@@ -9,7 +9,7 @@ mappings:
     - value: http://example.com/$(Name)
       targets:
         access: data/dump.ttl.gz
-        type: void
+        type: localfile
         serialization: turtle
         compression: gzip
     po:

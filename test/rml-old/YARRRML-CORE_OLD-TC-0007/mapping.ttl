@@ -1,101 +1,93 @@
-@prefix foaf: <http://xmlns.com/foaf/0.1/>.
-@prefix ex: <http://example.com/>.
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
-@prefix rr: <http://www.w3.org/ns/r2rml#>.
-@prefix rml: <http://semweb.mmlab.be/ns/rml#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix ql: <http://semweb.mmlab.be/ns/ql#>.
-@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#>.
-@base <http://example.com/ns#>.
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.com/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-
-<TriplesMap1_0> a rr:TriplesMap;
-
+<#TriplesMap1> a rml:TriplesMap ;
 	rml:logicalSource [
-		a rml:LogicalSource;
-		rml:source "patient.csv";
-		rml:referenceFormulation ql:CSV
-	];
-	rr:subjectMap [
-		a rr:SubjectMap;
-		rr:template "http://example.com/Patient/{ID}";
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant rdf:type;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rr:constant foaf:Person;
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:id;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "ID";
-			rr:datatype xsd:integer
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:firstName;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "FirstName";
-			rr:datatype xsd:string
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:lastName;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "LastName";
-			rr:datatype xsd:string
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:gender;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "Sex";
-			rr:datatype xsd:string
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:weight;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "Weight";
-			rr:datatype xsd:float
-		];
-	];
-	rr:predicateObjectMap [
-		rr:predicateMap [
-			a rr:PredicateMap;
-			rr:constant ex:height;
-		];
-		rr:objectMap [
-			a rr:ObjectMap;
-			rml:reference "Height";
-			rr:datatype xsd:float
-		];
-	].
-
-
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath, rml:Source ;
+			rml:path "patient.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:template "http://example.com/Patient/{ID}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant rdf:type
+		] ;
+		rml:objectMap [
+			rml:constant foaf:Person
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:id
+		] ;
+		rml:objectMap [
+			rml:reference "ID" ;
+			rml:datatypeMap [
+				rml:constant xsd:integer
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:firstName
+		] ;
+		rml:objectMap [
+			rml:reference "FirstName" ;
+			rml:datatypeMap [
+				rml:constant xsd:string
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:lastName
+		] ;
+		rml:objectMap [
+			rml:reference "LastName" ;
+			rml:datatypeMap [
+				rml:constant xsd:string
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:gender
+		] ;
+		rml:objectMap [
+			rml:reference "Sex" ;
+			rml:datatypeMap [
+				rml:constant xsd:string
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:weight
+		] ;
+		rml:objectMap [
+			rml:reference "Weight" ;
+			rml:datatypeMap [
+				rml:constant xsd:float
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:height
+		] ;
+		rml:objectMap [
+			rml:reference "Height" ;
+			rml:datatypeMap [
+				rml:constant xsd:float
+			]
+		]
+	] .

@@ -1,22 +1,20 @@
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF
-from rdflib.compare import isomorphic
-from ruamel.yaml import YAML
+from rdflib import Graph, Literal, URIRef
 
 import yatter
+from yatter.constants import FORMATS_NAMESPACE, RML
 
 
 def test_yarrrml_io_tc_0001():
     directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
-    actual = yatter.translate(mapping, yatter.RML_COMPAT_FORMAT)
-    expected = (directory / "mapping.ttl").read_text()
+    actual = yatter.translate(yatter.load_mapping(directory / "mapping.yml"))
 
-    assert actual == expected
-    assert isomorphic(
-        Graph().parse(data=actual, format="turtle"),
-        Graph().parse(data=expected, format="turtle"),
-    )
-    assert list(Graph().parse(data=actual, format="turtle").subjects(RDF.type, Namespace("http://w3id.org/rml/").LogicalTarget))
+    assert actual == (directory / "mapping.ttl").read_text()
+    graph = Graph().parse(data=actual, format="turtle")
+    owner = next(graph.objects(None, RML.subjectMap))
+    target = graph.value(owner, RML.logicalTarget)
+    assert graph.value(target, RML.serialization) == URIRef(FORMATS_NAMESPACE + "Turtle")
+    destination = graph.value(target, RML.target)
+    assert graph.value(destination, RML.path) == Literal("data/dump.ttl.gz")
+    assert graph.value(destination, RML.compression) == RML.gzip

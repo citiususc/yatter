@@ -1,7 +1,7 @@
-# RML Old
+# Historical RML-Core cases
 
-These cases cover common mapping constructs and source formats in YARRRML-to-legacy-RML translation.
-The cases use `CORE_OLD` identifiers to distinguish them from current RML-Core.
+These cases cover common mapping constructs and source formats using the current
+RML profile. They retain their original `CORE_OLD` identifiers.
 
 | Test case | What it covers |
 | --- | --- |

@@ -2,35 +2,14 @@ from .constants import *
 from .vocabulary import turtle_term
 
 
-def _term_for_format(term, mapping_format):
-    if mapping_format == RML_NAMESPACE:
-        if term in RML_CORE_TERM_OVERRIDES:
-            term = RML_CORE_TERM_OVERRIDES[term]
-        elif term in R2RML_CORE_SHARED_TERMS:
-            term = RML_NAMESPACE + term[len(R2RML_NAMESPACE):]
-        elif term.startswith(R2RML_NAMESPACE):
-            raise ValueError(f"No RML-Core term defined for {term}")
-    return turtle_term(term)
-
-
-## return the type of TermMap based on the input text
-def get_termmap_type(text, mapping_format):
+def get_termmap_type(text):
     if type(text) in basic_types:
         text = str(text)
     if "$(" in text and ")" in text:
-        if text[0] == "$" and text[len(text) - 1] == ")" and text.count("$(") == 1:
-            if mapping_format == R2RML_NAMESPACE:
-                return R2RML_COLUMN
-            else:
-               return RML_REFERENCE
-        else:
-            return R2RML_TEMPLATE
-    elif (mapping_format != RML_NAMESPACE or isinstance(text, dict)) and (
-        YARRRML_QUOTED in text or YARRRML_NON_ASSERTED in text
-    ):
-        return STAR_QUOTED
-    else:
-        return R2RML_CONSTANT
+        if text.startswith("$(") and text.endswith(")") and text.count("$(") == 1:
+            return R2RML_COLUMN
+        return R2RML_TEMPLATE
+    return R2RML_CONSTANT
 
 
 def get_rml_termtype(term_type):
@@ -41,10 +20,10 @@ def get_rml_termtype(term_type):
     }.get(term_type)
 
 
-def _generate_termmap_text(text, mapping_format=RML_OLD_NAMESPACE, gather=False):
+def _generate_termmap_text(text, gather=False):
     from .mapping import get_prefixes
     prefixes = get_prefixes()
-    term_map = get_termmap_type(text[YARRRML_GATHER] if gather else text, mapping_format)
+    term_map = get_termmap_type(text[YARRRML_GATHER] if gather else text)
     text = text[YARRRML_GATHER] if gather else text
     if term_map == R2RML_TEMPLATE:
         text = generate_rml_template(text)
@@ -66,12 +45,12 @@ def _generate_termmap_text(text, mapping_format=RML_OLD_NAMESPACE, gather=False)
     return term_map, text
 
 
-def generate_cc_termmap_text(text, mapping_format=RML_OLD_NAMESPACE):
-    return _generate_termmap_text(text, mapping_format, gather=True)
+def generate_cc_termmap_text(text):
+    return _generate_termmap_text(text, gather=True)
 
 
-def generate_rml_termmap_text(text, mapping_format=RML_OLD_NAMESPACE):
-    return _generate_termmap_text(text, mapping_format)
+def generate_rml_termmap_text(text):
+    return _generate_termmap_text(text)
 
 
 def _append_term_map_property(template, indentation, predicate, value):
@@ -90,10 +69,10 @@ def _append_term_map_content(template, indentation, content):
     return body + "\n" + content + closing
 
 
-def generate_graph_termmap(graph, indentation, mapping_format=RML_OLD_NAMESPACE):
+def generate_graph_termmap(graph, indentation):
     graph_value = graph[YARRRML_VALUE] if YARRRML_VALUE in graph else graph
     result = generate_rml_termmap(
-        R2RML_GRAPH_MAP, R2RML_GRAPH_CLASS, graph_value, indentation, mapping_format
+        R2RML_GRAPH_MAP, R2RML_GRAPH_CLASS, graph_value, indentation
     )
     if YARRRML_TARGETS in graph:
         result = _append_term_map_property(
@@ -104,9 +83,6 @@ def generate_graph_termmap(graph, indentation, mapping_format=RML_OLD_NAMESPACE)
 
 
 def _format_term_map_value(term_map, text):
-    if term_map == STAR_QUOTED:
-        key = YARRRML_QUOTED if YARRRML_QUOTED in text else YARRRML_NON_ASSERTED
-        return "<" + text[key] + "_0>"
     if term_map != R2RML_CONSTANT:
         return "\"" + text + "\""
     if text.startswith("http"):
@@ -116,33 +92,33 @@ def _format_term_map_value(term_map, text):
     return "\"" + text + "\""
 
 
-def generate_cc_termmap(rml_property, rml_class, content, indentation, mapping_format=RML_OLD_NAMESPACE):
-    template = indentation[0:-1] + _term_for_format(rml_property, mapping_format) + " [\n" + indentation + "a " + _term_for_format(rml_class, mapping_format) + ";\n"
+def generate_cc_termmap(rml_property, rml_class, content, indentation):
+    template = indentation[0:-1] + turtle_term(rml_property) + " [\n" + indentation + "a " + turtle_term(rml_class) + ";\n"
     if isinstance(content, dict) and YARRRML_VALUE in content:
         value_text = content.get(YARRRML_VALUE, '')
-        term_map, value_text = generate_rml_termmap_text(value_text, mapping_format)
-        template += indentation + _term_for_format(term_map, mapping_format) + " " + _format_term_map_value(term_map, value_text) + ";\n"
+        term_map, value_text = generate_rml_termmap_text(value_text)
+        template += indentation + turtle_term(term_map) + " " + _format_term_map_value(term_map, value_text) + ";\n"
     if isinstance(content[YARRRML_GATHER], str):
-        term_map, text = generate_cc_termmap_text(content, mapping_format)
+        term_map, text = generate_cc_termmap_text(content)
         if YARRRML_EMPTY in content:
             if content[YARRRML_EMPTY] == "\"true\"":
                 template += indentation + turtle_term(RML_CC_EMPTY) +" " + "true" + ";\n"
             elif content[YARRRML_EMPTY] == "\"false\"":
                 template += indentation + turtle_term(RML_CC_EMPTY) +" " + "false" + ";\n"
-        template += indentation + turtle_term(RML_CC_GATHER) + " ( [ " + _term_for_format(term_map, mapping_format) + " " + text + "; ] ) ;\n"
+        template += indentation + turtle_term(RML_CC_GATHER) + " ( [ " + turtle_term(term_map) + " " + text + "; ] ) ;\n"
         if YARRRML_GATHER_AS in content and content[YARRRML_GATHER_AS] in YARRRML_GATHER_AS_OPTIONS:
             template += indentation + turtle_term(RML_CC_GATHER_AS) + " " + RDF_TERM_PREFIX + content[YARRRML_GATHER_AS].capitalize() + ";\n"
     elif isinstance(content[YARRRML_GATHER], list):
         template += indentation + turtle_term(RML_CC_GATHER) + " (\n"
         for gather_item in content[YARRRML_GATHER]:
-            term_map, text = generate_cc_termmap_text(gather_item, mapping_format)
+            term_map, text = generate_cc_termmap_text(gather_item)
             if YARRRML_GATHER_AS in gather_item:
-                template += indentation + "\t" + "[\n" + indentation + "\t\t" + turtle_term(RML_CC_GATHER) + " ( [ " + _term_for_format(term_map, mapping_format) + " " + text + "; ] ) ;\n"
+                template += indentation + "\t" + "[\n" + indentation + "\t\t" + turtle_term(RML_CC_GATHER) + " ( [ " + turtle_term(term_map) + " " + text + "; ] ) ;\n"
                 template += indentation + "\t\t" + turtle_term(RML_CC_GATHER_AS) + " " + RDF_TERM_PREFIX + gather_item[YARRRML_GATHER_AS].capitalize() + ";\n"
                 template += indentation + "\t]\n"
             else:
-                ending = "; ]\n" if mapping_format == RML_NAMESPACE else "; ] \n"
-                template += indentation + " [ " + _term_for_format(term_map, mapping_format) + " " + text + ending
+                ending = "; ] \n"
+                template += indentation + " [ " + turtle_term(term_map) + " " + text + ending
 
         template += indentation + ") ;\n"
 
@@ -154,24 +130,22 @@ def generate_cc_termmap(rml_property, rml_class, content, indentation, mapping_f
 
 
 ## Generates a TermMap (subject, predicate, object) based on the property, class and the text
-def generate_rml_termmap(rml_property, rml_class, text, indentation, mapping_format=RML_OLD_NAMESPACE,
-                         literal_constant=False):
-    rml_property = _term_for_format(rml_property, mapping_format)
-    rml_class = _term_for_format(rml_class, mapping_format)
+def generate_rml_termmap(rml_property, rml_class, text, indentation):
+    reference_property = RML_REFERENCE if rml_property == R2RML_PREDICATE else R2RML_COLUMN
+    rml_property = turtle_term(rml_property)
+    rml_class = turtle_term(rml_class)
     template = indentation[0:-1] + rml_property + " [\n" + indentation + "a " + rml_class + ";\n" + indentation
     if isinstance(text, dict) and YARRRML_VALUE in text:
         text = text.get(YARRRML_VALUE, '')
     if type(text) in basic_types:
         text = str(text)
-    term_map, text = generate_rml_termmap_text(text, mapping_format)
+    term_map, text = generate_rml_termmap_text(text)
 
-    if mapping_format == RML_NAMESPACE and literal_constant and term_map == R2RML_CONSTANT:
-        import rdflib
-        formatted = rdflib.Literal(text).n3()
-    else:
-        formatted = _format_term_map_value(term_map, text)
+    formatted = _format_term_map_value(term_map, text)
+    if term_map == R2RML_COLUMN:
+        term_map = reference_property
     return (
-        template + _term_for_format(term_map, mapping_format) + " " + formatted
+        template + turtle_term(term_map) + " " + formatted
         + ";\n" + indentation[:-1] + "];\n"
     )
 

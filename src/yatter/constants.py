@@ -8,15 +8,13 @@ from rdflib.namespace import DefinedNamespace as _DefinedNamespace
 #############################   RML CONSTANTS  ###############################
 ##############################################################################
 
-RML_OLD_NAMESPACE = 'http://semweb.mmlab.be/ns/rml#'
 RML_NAMESPACE = 'http://w3id.org/rml/'
 R2RML_NAMESPACE = 'http://www.w3.org/ns/r2rml#'
-RML_COMPAT_FORMAT = 'RML-COMPAT'
+# Extension vocabulary used by the R2RML writer.
+_R2RML_EXTENSION_NAMESPACE = 'http://semweb.mmlab.be/ns/rml#'
 MAPPING_FORMATS = {
     'RML': RML_NAMESPACE,
-    'RML-OLD': RML_OLD_NAMESPACE,
     'R2RML': R2RML_NAMESPACE,
-    RML_COMPAT_FORMAT: RML_COMPAT_FORMAT,
 }
 RDF_NAMESPACE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 D2RQ_NAMESPACE = 'http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#'
@@ -27,7 +25,6 @@ XSD_NAMESPACE = 'http://www.w3.org/2001/XMLSchema#'
 FOAF_NAMESPACE ='http://xmlns.com/foaf/0.1/'
 RDF_TYPE = f"{RDF_NAMESPACE}type"
 SCHEMA_NAMESPACE = 'http://schema.org/'
-STAR_URI = 'https://w3id.org/kg-construct/rml-star'
 COMPRESSION_NAMESPACE = 'http://semweb.mmlab.be/ns/rml-compression#'
 FORMATS_NAMESPACE = 'http://www.w3.org/ns/formats/'
 VOID_NAMESPACE = 'http://rdfs.org/ns/void#'
@@ -39,7 +36,6 @@ DCAT_NAMESPACE = 'http://www.w3.org/ns/dcat#'
 SPARQL_SERVICE_NAMESPACE = 'http://www.w3.org/ns/sparql-service-description#'
 
 # Backward-compatible names for the public namespace constants.
-RML_OLD_URI = RML_OLD_NAMESPACE
 RML_URI = RML_NAMESPACE
 R2RML_URI = R2RML_NAMESPACE
 RDF_URI = RDF_NAMESPACE
@@ -121,12 +117,6 @@ RML_CC_GATHER_AS = f"{RML_NAMESPACE}gatherAs"
 RML_CC_EMPTY = f"{RML_NAMESPACE}allowEmptyListAndContainer"
 RML_CC_STRATEGY = f"{RML_NAMESPACE}strategy"
 
-STAR_CLASS = f"{RML_OLD_NAMESPACE}StarMap"
-STAR_NON_ASSERTED_CLASS = f"{RML_OLD_NAMESPACE}NonAssertedTriplesMap"
-STAR_QUOTED = f"{RML_OLD_NAMESPACE}quotedTriplesMap"
-STAR_SUBJECT = f"{RML_OLD_NAMESPACE}subjectMap"
-STAR_OBJECT = f"{RML_OLD_NAMESPACE}objectMap"
-
 R2RML_TEMPLATE = f"{R2RML_NAMESPACE}template"
 R2RML_TRIPLES_MAP = f"{R2RML_NAMESPACE}TriplesMap"
 R2RML_CONSTANT = f"{R2RML_NAMESPACE}constant"
@@ -170,31 +160,6 @@ DCAT_DATA_DUMP = f"{DCAT_NAMESPACE}dataDump"
 VOID_DATASET = f"{VOID_NAMESPACE}Dataset"
 VOID_DATA_DUMP = f"{VOID_NAMESPACE}dataDump"
 FORMATS_NQUADS = f"{FORMATS_NAMESPACE}N-Quads"
-
-# Terms shared by R2RML and Core retain their local names.
-R2RML_CORE_SHARED_TERMS = (
-    R2RML_TRIPLES_MAP, R2RML_TEMPLATE, R2RML_CONSTANT, R2RML_SUBJECT,
-    R2RML_SUBJECT_CLASS, R2RML_CLASS, R2RML_PREDICATE,
-    R2RML_SHORTCUT_PREDICATE, R2RML_PREDICATE_CLASS, R2RML_OBJECT,
-    R2RML_SHORTCUT_OBJECT, R2RML_OBJECT_CLASS, R2RML_GRAPH_MAP,
-    R2RML_GRAPH, R2RML_GRAPH_CLASS, R2RML_PREDICATE_OBJECT_MAP,
-    R2RML_REFOBJECT_CLASS, R2RML_PARENT_TRIPLESMAP, R2RML_JOIN_CONITION,
-    R2RML_CHILD, R2RML_PARENT, R2RML_DATATYPE, R2RML_LANGUAGE,
-    R2RML_TERMTYPE, R2RML_IRI, R2RML_BLANK_NODE, R2RML_LITERAL,
-)
-
-RML_CORE_TERM_OVERRIDES = {
-    R2RML_COLUMN: RML_REFERENCE,
-    RML_EXECUTION: f"{RML_NAMESPACE}functionExecution",
-    RML_EXECUTION_CLASS: f"{RML_NAMESPACE}FunctionExecution",
-    RML_FUNCTION: f"{RML_NAMESPACE}function",
-    RML_INPUT: f"{RML_NAMESPACE}input",
-    RML_INPUT_CLASS: f"{RML_NAMESPACE}Input",
-    RML_PARAMETER: f"{RML_NAMESPACE}parameter",
-    RML_VALUE_MAP: f"{RML_NAMESPACE}inputValueMap",
-    RML_VALUE_MAP_CLASS: f"{RML_NAMESPACE}TermMap",
-}
-
 
 ##############################################################################
 #############################   D2RQ CONSTANTS  ###########################

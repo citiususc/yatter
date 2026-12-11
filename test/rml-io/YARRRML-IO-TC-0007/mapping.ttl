@@ -1,0 +1,17 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+<#output> a rml:LogicalTarget ;
+	rml:serialization formats:N-Quads ;
+	rml:target [
+		a rml:FilePath, rml:Target ;
+		rml:path "output.nq" ;
+		rml:root rml:MappingDirectory
+	] .
+
+<#person> a rml:TriplesMap ;
+	rml:subjectMap [
+		rml:reference "id" ;
+		rml:termType rml:BlankNode ;
+		rml:logicalTarget <#output>
+	] .
