@@ -80,8 +80,6 @@ def pairs(value, description):
 class Terms:
     def __init__(self, document, targets, resolve_mappings):
         self.document = document
-        self.add = document.add
-        self.node = document.node
         self.targets = targets
         self.resolve_mappings = resolve_mappings
 
@@ -98,7 +96,7 @@ class Terms:
                                 normalize=False)
         else:
             rdf_value = Literal(text)
-        self.add(node, prop, rdf_value)
+        node.property(prop, rdf_value)
         return prop
 
     def term(self, node, spec, position, default_type=None):
@@ -161,13 +159,15 @@ class Terms:
             or prop == RML.template and term_type == "literal" and position != "field"
             or prop == RML.reference and position in LITERAL_POSITIONS and term_type != "literal"
         ):
-            self.add(node, RML.termType, RML[c.YARRRML_TERM_TYPES[term_type]])
+            node.property(RML.termType, RML[c.YARRRML_TERM_TYPES[term_type]])
 
         if prop != RML.constant:
             if datatype is not None and (datatype_iri != RDF.langString or language is None):
-                self.term(self.node(node, RML.datatypeMap), term_spec(datatype), "datatype")
+                with node.nested(RML.datatypeMap) as datatype_map:
+                    self.term(datatype_map, term_spec(datatype), "datatype")
             if language is not None:
-                self.term(self.node(node, RML.languageMap), term_spec(language), "language")
+                with node.nested(RML.languageMap) as language_map:
+                    self.term(language_map, term_spec(language), "language")
 
         self.conditions(node, spec.get(c.YARRRML_CONDITIONS))
         self.targets.attach(node, spec.get(c.YARRRML_TARGETS))
@@ -193,30 +193,30 @@ class Terms:
         if kind is not None and kind not in c.YARRRML_GATHER_AS_OPTIONS:
             raise InvalidMappingError(f"Invalid gatherAs: {kind!r}")
         if kind is not None:
-            self.add(node, RML.gatherAs, RDF[kind.capitalize()])
+            node.property(RML.gatherAs, RDF[kind.capitalize()])
         if c.YARRRML_EMPTY in spec:
             value = spec[c.YARRRML_EMPTY]
             if not isinstance(value, bool):
                 raise InvalidMappingError("empty must be true or false")
-            self.add(node, RML.allowEmptyListAndContainer, Literal(value))
+            node.property(RML.allowEmptyListAndContainer, Literal(value))
         if c.YARRRML_STRATEGY in spec:
             strategy = spec[c.YARRRML_STRATEGY]
             if strategy not in c.YARRRML_STRATEGY_OPTIONS:
                 raise InvalidMappingError(f"Invalid collection strategy: {strategy!r}")
-            self.add(node, RML.strategy, RML[strategy])
-        self.document.collection(node, RML.gather, [
+            node.property(RML.strategy, RML[strategy])
+        node.collection(RML.gather, [
             node for member in object_specs(members) for node in self.member_maps(member)
         ])
         return True
 
     def member_maps(self, spec):
         if c.YARRRML_MAPPING not in spec:
-            return [self.term(self.document.blank_node(), spec, "member")]
+            return [self.term(self.document.turtle.block(), spec, "member")]
         conditions = pairs(spec.get(c.YARRRML_CONDITIONS), "A member join condition")
         result = []
         for rule in self.resolve_mappings(spec[c.YARRRML_MAPPING]):
-            node = self.document.blank_node()
-            self.add(node, RML.parentTriplesMap, rule.node)
+            node = self.document.turtle.block()
+            node.property(RML.parentTriplesMap, rule.node)
             self.joins(node, conditions)
             result.append(node)
         return result
@@ -232,25 +232,26 @@ class Terms:
         output = spec.get(c.YARRRML_RETURN)
         if isinstance(name, list):
             name, output = expression_pair(name, "A function and return")
-        execution = self.node(node, RML.functionExecution)
-        self.add(execution, RML.function, self.function_name(name))
-        parameters = spec.get(c.YARRRML_PARAMETERS, [])
-        for parameter in sequence(parameters):
-            if isinstance(parameter, list):
-                if len(parameter) == 3 and parameter[2] == "s":
-                    parameter = parameter[:2]  # Historical parameter scope.
-                if len(parameter) != 2:
-                    raise InvalidMappingError("A function input must be a parameter and a value")
-                param_name, param_value = parameter
-            else:
-                definition = keys(mapping(parameter, "Function input"), c.YARRRML_PARAMETER, c.YARRRML_VALUE)
-                param_name = definition.get(c.YARRRML_PARAMETER)
-                param_value = definition.get(c.YARRRML_VALUE)
-            param = self.node(execution, RML.input)
-            self.add(param, RML.parameter, self.function_name(param_name))
-            self.term(self.node(param, RML.inputValueMap), term_spec(param_value), "inputValue")
+        with node.nested(RML.functionExecution) as execution:
+            execution.property(RML.function, self.function_name(name))
+            parameters = spec.get(c.YARRRML_PARAMETERS, [])
+            for parameter in sequence(parameters):
+                if isinstance(parameter, list):
+                    if len(parameter) == 3 and parameter[2] == "s":
+                        parameter = parameter[:2]  # Historical parameter scope.
+                    if len(parameter) != 2:
+                        raise InvalidMappingError("A function input must be a parameter and a value")
+                    param_name, param_value = parameter
+                else:
+                    definition = keys(mapping(parameter, "Function input"), c.YARRRML_PARAMETER, c.YARRRML_VALUE)
+                    param_name = definition.get(c.YARRRML_PARAMETER)
+                    param_value = definition.get(c.YARRRML_VALUE)
+                with execution.nested(RML.input) as parameter_map:
+                    parameter_map.property(RML.parameter, self.function_name(param_name))
+                    with parameter_map.nested(RML.inputValueMap) as input_value:
+                        self.term(input_value, term_spec(param_value), "inputValue")
         if output is not None:
-            self.add(node, RML["return"], self.function_name(output))
+            node.property(RML["return"], self.function_name(output))
 
     def conditions(self, node, conditions):
         if conditions is None:
@@ -276,10 +277,13 @@ class Terms:
                         raise InvalidMappingError("An equality condition requires two parameters")
                     params.append([{"str1": "param", "str2": "compared"}.get(key, key), value])
                 spec = {**spec, c.YARRRML_FUNCTION: "equals", c.YARRRML_PARAMETERS: params}
-            self.function(self.node(node, RML.condition), spec)
+            with node.nested(RML.condition) as condition_map:
+                self.function(condition_map, spec)
 
     def joins(self, node, conditions):
         for child, parent in conditions:
-            condition = self.node(node, RML.joinCondition)
-            self.expression(self.node(condition, RML.childMap), child)
-            self.expression(self.node(condition, RML.parentMap), parent)
+            with node.nested(RML.joinCondition) as condition:
+                with condition.nested(RML.childMap) as child_map:
+                    self.expression(child_map, child)
+                with condition.nested(RML.parentMap) as parent_map:
+                    self.expression(parent_map, parent)

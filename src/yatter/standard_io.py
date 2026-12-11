@@ -3,7 +3,7 @@
 from pathlib import PurePosixPath
 from urllib.parse import urlsplit
 
-from rdflib import Literal, Namespace, RDF
+from rdflib import Literal, Namespace
 
 from . import constants as c
 from .errors import InvalidMappingError
@@ -38,11 +38,13 @@ def split_access(value):
     return access, suffix
 
 
-def add_file(document, node, spec, access):
-    document.add(node, RDF.type, RML.FilePath)
-    document.add(node, RML.path, Literal(access))
+def file_block(writer, spec, access, kind):
+    block = writer.block()
+    block.types(RML.FilePath, kind)
+    block.property(RML.path, Literal(access))
     root = choice(c.STANDARD_ROOTS, "root", spec.get(c.YARRRML_ROOT, "mapping"))
-    document.add(node, RML.root, RML[root])
+    block.property(RML.root, RML[root])
+    return block
 
 
 def compression(value):
@@ -59,13 +61,13 @@ def encoding(value):
 class Targets:
     def __init__(self, document):
         self.document = document
-        self.add = document.add
-        self.node = document.node
+        self.turtle = document.turtle
         definitions = document.data.get(c.YARRRML_TARGETS)
-        self.named = {
-            name: self.build(document.rule(name), spec)
-            for name, spec in mapping(definitions if definitions is not None else {}, c.YARRRML_TARGETS).items()
-        }
+        self.named = {}
+        for name, spec in mapping(definitions if definitions is not None else {}, c.YARRRML_TARGETS).items():
+            rule = self.document.rule(name)
+            self.turtle.statement(rule, self.build(spec))
+            self.named[name] = rule
 
     def attach(self, owner, value):
         if value is None:
@@ -82,10 +84,10 @@ class Targets:
             else:
                 if isinstance(target, str) and not any(char in target for char in "./~"):
                     raise InvalidMappingError(f"Undefined target: {target}")
-                node = self.build(self.document.blank_node(), target)
-            self.add(owner, RML.logicalTarget, node)
+                node = self.build(target)
+            owner.property(RML.logicalTarget, node)
 
-    def build(self, node, value):
+    def build(self, value):
         if isinstance(value, dict):
             spec = value
         else:
@@ -102,47 +104,47 @@ class Targets:
 
         access = require_access(spec.get(c.YARRRML_ACCESS), "A target")
         kind = spec.get(c.YARRRML_TYPE, "localfile")
-        self.add(node, RDF.type, RML.LogicalTarget)
+        node = self.turtle.block()
+        node.types(RML.LogicalTarget)
         if kind in {"sparql", "sd"}:
-            target = self.node(node, RML.target, SD.Service)
-            self.add(target, SD.endpoint, absolute_iri(access, "SPARQL target"))
-            self.add(target, SD.supportedLanguage, SD.SPARQL11Update)
+            target = self.turtle.block()
+            target.types(SD.Service)
+            target.property(SD.endpoint, absolute_iri(access, "SPARQL target"))
+            target.property(SD.supportedLanguage, SD.SPARQL11Update)
         elif kind == "localfile":
-            target = self.node(node, RML.target)
-            add_file(self.document, target, spec, access)
-            self.add(target, RDF.type, RML.Target)
+            target = file_block(self.turtle, spec, access, RML.Target)
         else:
             raise InvalidMappingError(f"Unknown target type: {kind!r}")
 
         compression_value = spec.get(c.YARRRML_COMPRESSION)
         path = access
         if compression_value is not None:
-            self.add(target, RML.compression, compression(compression_value))
+            target.property(RML.compression, compression(compression_value))
             path = path.removesuffix(c.STANDARD_COMPRESSION[compression_value])
         file_format = spec.get(c.YARRRML_SERIALIZATION)
         if file_format is None:
             file_format = c.TARGET_EXTENSIONS.get(PurePosixPath(path).suffix.lower(), "nquads")
-        self.add(node, RML.serialization, FORMATS[choice(
+        node.property(RML.serialization, FORMATS[choice(
             c.STANDARD_OUTPUT_FORMATS, "serialization", file_format
         )])
         if c.YARRRML_ENCODING in spec:
             charset = encoding(spec[c.YARRRML_ENCODING])
-            self.add(target, RML.encoding, charset)
+            target.property(RML.encoding, charset)
             if file_format == "nquads" and charset != RML["UTF-8"]:
                 c.logger.warning("N-Quads requires UTF-8 encoding")
         if c.YARRRML_MODE in spec:
             mode = spec[c.YARRRML_MODE]
-            self.add(target, RML.mode, RML[choice(c.STANDARD_TARGET_MODES, "target mode", mode)])
+            target.property(RML.mode, RML[choice(c.STANDARD_TARGET_MODES, "target mode", mode)])
             if mode in {"append", "appendread"} and file_format in {"jsonld", "rdfjson", "rdfxml"}:
                 c.logger.warning("Appending to a %s target can make the serialization invalid", file_format)
+        node.property(RML.target, target)
         return node
 
 
 class Sources:
     def __init__(self, document):
         self.document = document
-        self.add = document.add
-        self.node = document.node
+        self.turtle = document.turtle
         definitions = document.data.get(c.YARRRML_SOURCES)
         self.definitions = mapping(definitions if definitions is not None else {}, c.YARRRML_SOURCES)
         self.named = {}
@@ -191,9 +193,8 @@ class Sources:
                 spec[c.YARRRML_ITERATOR] = shortcut[1]
 
         if c.YARRRML_VIEW_ON in spec:
-            node = self.document.rule(name) if name is not None else self.document.blank_node()
-            self.views.build(node, spec)
-            return [node]
+            block = self.views.build(spec, name)
+            return [self.named_source(name, block) if name is not None else block]
 
         accesses = sequence(spec.get(c.YARRRML_ACCESS))
         if not accesses:
@@ -206,12 +207,16 @@ class Sources:
             formulation = self.formulation(spec, access, kind)
             formulations.add(formulation)
             local_name = name if len(accesses) == 1 else f"{name}_{index}"
-            node = self.document.rule(local_name) if name is not None else self.document.blank_node()
-            results.append(node)
-            self.source(node, spec, access, kind, formulation)
+            block = self.source(spec, access, kind, formulation)
+            results.append(self.named_source(local_name, block) if name is not None else block)
         if len(formulations) > 1:
             raise InvalidMappingError("Access values must have the same reference formulation")
         return results
+
+    def named_source(self, name, block):
+        rule = self.document.rule(name)
+        self.turtle.statement(rule, block)
+        return rule
 
     @staticmethod
     def infer_type(access, spec):
@@ -240,81 +245,79 @@ class Sources:
             raise InvalidMappingError(f"Invalid reference formulation: {name!r}")
         return RML[choice(c.STANDARD_REFERENCE_FORMULATIONS, "reference formulation", name.lower())]
 
-    def source(self, node, spec, access, kind, formulation):
-        self.add(node, RDF.type, RML.LogicalSource)
-        self.add(node, RML.referenceFormulation, formulation)
-        iterator = spec.get(c.YARRRML_ITERATOR, spec.get(c.YARRRML_QUERY, spec.get(c.YARRRML_TABLE)))
-        if iterator is not None:
-            self.add(node, RML.iterator, Literal(iterator))
+    def source(self, spec, access, kind, formulation):
+        logical_source = self.turtle.block()
+        logical_source.types(RML.LogicalSource)
+        source_iri = None
         if kind == "wot":
-            physical_source = self.wot_source(spec, access)
+            source_iri, source = self.wot_source(spec, access)
         elif kind in {"sparql", "sd"}:
-            physical_source = self.document.blank_node()
-            self.add(physical_source, RDF.type, SD.Service)
-            self.add(physical_source, SD.endpoint, absolute_iri(access, "SPARQL source"))
-            self.add(physical_source, SD.supportedLanguage, SD.SPARQL11Query)
+            source = self.turtle.block()
+            source.types(SD.Service)
+            source.property(SD.endpoint, absolute_iri(access, "SPARQL source"))
+            source.property(SD.supportedLanguage, SD.SPARQL11Query)
         elif kind == "remotefile" and spec.get(c.YARRRML_DELIMITER) in (None, ","):
-            physical_source = absolute_iri(access, "Remote source")
+            source_iri = absolute_iri(access, "Remote source")
+            source = self.turtle.block()
         elif kind in {"localfile", "remotefile"}:
-            physical_source = self.file_source(spec, access)
+            source = self.file_source(spec, access)
         else:
-            physical_source = self.database(spec, access, kind)
+            source = self.database(spec, access, kind)
+
         for null in sequence(spec.get(c.YARRRML_NULL_VALUES, [])):
             if null is None:
                 c.logger.warning("Ignoring YAML null in nullValues. Quote it to match a literal value.")
             else:
-                self.add(physical_source, RML.null, Literal(str(null)))
-
+                source.property(RML.null, Literal(str(null)))
         if c.YARRRML_ENCODING in spec:
-            self.add(physical_source, RML.encoding, encoding(spec[c.YARRRML_ENCODING]))
+            source.property(RML.encoding, encoding(spec[c.YARRRML_ENCODING]))
         if c.YARRRML_COMPRESSION in spec:
-            self.add(physical_source, RML.compression, compression(spec[c.YARRRML_COMPRESSION]))
-        self.add(node, RML.source, physical_source)
+            source.property(RML.compression, compression(spec[c.YARRRML_COMPRESSION]))
+
+        if source_iri is not None:
+            self.turtle.statement(source_iri, source)
+        logical_source.property(RML.source, source_iri if source_iri is not None else source)
+        logical_source.property(RML.referenceFormulation, formulation)
+        iterator = spec.get(c.YARRRML_ITERATOR, spec.get(c.YARRRML_QUERY, spec.get(c.YARRRML_TABLE)))
+        if iterator is not None:
+            logical_source.property(RML.iterator, Literal(iterator))
+        return logical_source
 
     def file_source(self, spec, access):
-        resource = self.document.blank_node()
         delimiter = spec.get(c.YARRRML_DELIMITER)
-        if delimiter not in (None, ","):
-            self.add(resource, RDF.type, RML.Source)
-            self.add(resource, RDF.type, CSVW.Table)
-            self.add(resource, CSVW.url, Literal(access))
-            dialect = self.node(resource, CSVW.dialect, CSVW.Dialect)
-            self.add(dialect, CSVW.delimiter, Literal(delimiter))
-        else:
-            add_file(self.document, resource, spec, access)
-            self.add(resource, RDF.type, RML.Source)
-        return resource
+        if delimiter in (None, ","):
+            return file_block(self.turtle, spec, access, RML.Source)
+
+        source = self.turtle.block()
+        source.types(RML.Source, CSVW.Table)
+        source.property(CSVW.url, Literal(access))
+        with source.nested(CSVW.dialect, CSVW.Dialect) as dialect:
+            dialect.property(CSVW.delimiter, Literal(delimiter))
+        return source
 
     def database(self, spec, access, kind):
-        resource = self.document.blank_node()
-        self.add(resource, RDF.type, D2RQ.Database)
-        self.add(resource, RDF.type, RML.Source)
-        self.add(resource, D2RQ.jdbcDSN, Literal(access))
+        resource = self.turtle.block()
+        resource.types(D2RQ.Database, RML.Source)
+        resource.property(D2RQ.jdbcDSN, Literal(access))
         driver = c.STANDARD_DATABASE_DRIVERS.get(kind)
         if driver is not None:
-            self.add(resource, D2RQ.jdbcDriver, Literal(driver))
+            resource.property(D2RQ.jdbcDriver, Literal(driver))
         elif kind is not None:
             c.logger.warning("Unknown database type %s. Omitting its JDBC driver.", kind)
         credentials = mapping(spec.get(c.YARRRML_CREDENTIALS, {}), "Database credentials")
         for key in (c.YARRRML_USERNAME, c.YARRRML_PASSWORD):
             if key in credentials:
-                self.add(resource, D2RQ[key], Literal(credentials[key]))
+                resource.property(D2RQ[key], Literal(credentials[key]))
         return resource
 
     def wot_source(self, spec, access):
-        thing = self.document.rule(f"wot_{self.wot_index}")
-        affordance = self.document.rule(f"propertyAffordance_{self.wot_index}")
+        thing_iri = self.document.rule(f"wot_{self.wot_index}")
+        affordance_iri = self.document.rule(f"propertyAffordance_{self.wot_index}")
         self.wot_index += 1
-        self.add(thing, RDF.type, TD.Thing)
-        self.add(affordance, RDF.type, TD.PropertyAffordance)
-        self.add(thing, TD.hasPropertyAffordance, affordance)
-        form = self.node(affordance, TD.hasForm, TD.Form)
-        self.add(form, HCTL.hasTarget, Literal(access))
-        if c.YARRRML_CONTENT_TYPE in spec:
-            self.add(form, HCTL.forContentType, Literal(spec[c.YARRRML_CONTENT_TYPE]))
-        operation = spec.get(c.YARRRML_OPERATION_TYPE, "read")
-        operation = choice({"read": TD.readproperty, "write": TD.writeproperty}, "WoT operation", operation)
-        self.add(form, HCTL.hasOperationType, operation)
+
+        thing = self.turtle.block()
+        thing.types(TD.Thing)
+        thing.property(TD.hasPropertyAffordance, affordance_iri)
         for scheme in sequence(spec.get(c.YARRRML_SECURITY, "none")):
             if isinstance(scheme, str):
                 scheme = {c.YARRRML_TYPE: scheme}
@@ -322,8 +325,19 @@ class Sources:
             scheme_type = choice({
                 "none": SECURITY.NoSecurityScheme, "apikey": SECURITY.APISecurityScheme
             }, "WoT security scheme", scheme.get(c.YARRRML_TYPE))
-            configuration = self.node(thing, TD.hasSecurityConfiguration, scheme_type)
-            for key, prop in (("in", SECURITY["in"]), ("name", SECURITY.name), ("value", SECURITY.value)):
-                if key in scheme:
-                    self.add(configuration, prop, Literal(scheme[key]))
-        return affordance
+            with thing.nested(TD.hasSecurityConfiguration, scheme_type) as configuration:
+                for key in ("in", "name", "value"):
+                    if key in scheme:
+                        configuration.property(SECURITY[key], Literal(scheme[key]))
+        self.turtle.statement(thing_iri, thing)
+
+        affordance = self.turtle.block()
+        affordance.types(TD.PropertyAffordance)
+        with affordance.nested(TD.hasForm, TD.Form) as form:
+            form.property(HCTL.hasTarget, Literal(access))
+            if c.YARRRML_CONTENT_TYPE in spec:
+                form.property(HCTL.forContentType, Literal(spec[c.YARRRML_CONTENT_TYPE]))
+            operation = spec.get(c.YARRRML_OPERATION_TYPE, "read")
+            operation = choice({"read": TD.readproperty, "write": TD.writeproperty}, "WoT operation", operation)
+            form.property(HCTL.hasOperationType, operation)
+        return affordance_iri, affordance

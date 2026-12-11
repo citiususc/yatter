@@ -5,6 +5,31 @@ from yatter.cli import main
 from yatter.constants import RML
 
 
+def test_standard_writes_indented_turtle_in_mapping_order(monkeypatch):
+    def reject_graph(*args, **kwargs):
+        raise AssertionError("Forward Turtle generation must not construct an RDF graph")
+
+    monkeypatch.setattr(Graph, "__init__", reject_graph)
+    rules = yatter.translate({
+        "mappings": {"row": {
+            "s": "ex:row/$(id)",
+            "po": [["ex:z", "$(last)"], ["ex:a", "$(first)"]],
+        }},
+    })
+    assert rules == (
+        "@prefix rml: <http://w3id.org/rml/> .\n"
+        "@prefix ex: <http://example.org/> .\n\n"
+        "<#row> a rml:TriplesMap ;\n"
+        '\trml:subjectMap [\n\t\trml:template "http://example.org/row/{id}"\n\t] ;\n'
+        "\trml:predicateObjectMap [\n"
+        "\t\trml:predicateMap [\n\t\t\trml:constant ex:z\n\t\t] ;\n"
+        '\t\trml:objectMap [\n\t\t\trml:reference "last"\n\t\t]\n\t] ;\n'
+        "\trml:predicateObjectMap [\n"
+        "\t\trml:predicateMap [\n\t\t\trml:constant ex:a\n\t\t] ;\n"
+        '\t\trml:objectMap [\n\t\t\trml:reference "first"\n\t\t]\n\t] .\n'
+    )
+
+
 def test_inverse_predicate_groups_original_subjects_by_source():
     mapping = {
         "mappings": {

@@ -1,20 +1,19 @@
 """Translate the current YARRRML specification into readable RML Turtle."""
 
 from dataclasses import dataclass
-from io import BytesIO
 from itertools import groupby, product
-from typing import Optional
+from typing import Optional, Union
 import re
 
-from rdflib import BNode, Literal, Namespace, RDF, RDFS, URIRef
-from rdflib.term import Identifier
+from rdflib import Literal, Namespace, RDF, RDFS, URIRef
 
 from . import constants as c
 from .errors import InvalidMappingError
-from .standard_document import ABSOLUTE_IRI, Document, MappingSerializer, RML, iri, keys, mapping, sequence
+from .standard_document import ABSOLUTE_IRI, Document, RML, iri, keys, mapping, sequence
 from .standard_io import Sources, Targets
 from .standard_terms import Terms, modified_object, object_specs, pairs, term_spec
 from .standard_views import Views
+from .turtle import TurtleBlock
 
 FOAF = Namespace(c.FOAF_NAMESPACE)
 DCTERMS = Namespace(c.DCTERMS_NAMESPACE)
@@ -27,7 +26,7 @@ COMBINATION_KEYS = (c.YARRRML_PREDICATES, c.YARRRML_OBJECTS, c.YARRRML_INVERSE_P
 @dataclass
 class Rule:
     node: URIRef
-    source: Optional[Identifier]
+    source: Optional[Union[URIRef, TurtleBlock]]
     subject: dict
     base: Optional[URIRef]
     source_index: int = 0
@@ -47,8 +46,7 @@ def combination(value):
 class Translation:
     def __init__(self, data):
         self.document = Document(data)
-        self.add = self.document.add
-        self.node = self.document.node
+        self.turtle = self.document.turtle
         self.targets = Targets(self.document)
         self.sources = Sources(self.document)
         self.terms = Terms(self.document, self.targets, self.parent_rules)
@@ -67,19 +65,18 @@ class Translation:
             c.logger.warning("The YARRRML document has no mappings")
         for name, definition in mapping({} if mappings is None else mappings, c.YARRRML_MAPPINGS).items():
             self.plan_mapping(name, definition)
+        self.sources.views.validate_annotation_targets()
         for name, rules in self.rules.items():
             for rule in rules:
-                self.triples_map(rule, self.graphs[name], self.conditions[name])
+                block = self.triples_map(rule, self.graphs[name], self.conditions[name])
                 for po in self.combinations[name]:
-                    self.forward(rule, po)
-                if rule.source is None and self.uses_references(rule.node):
+                    self.forward(block, po)
+                if rule.source is None and block.uses_references:
                     c.logger.warning("Mapping %s uses references without a source", name)
+                self.turtle.statement(rule.node, block)
             self.inverse(name, rules)
-        self.sources.views.annotations()
         self.authors()
-        output = BytesIO()
-        MappingSerializer(self.document.graph).serialize(output)
-        return output.getvalue().decode("utf-8").rstrip() + "\n"
+        return self.turtle.render()
 
     def plan_mapping(self, name, definition):
         spec = keys(mapping(definition if definition is not None else {}, "Mapping"),
@@ -103,47 +100,40 @@ class Translation:
 
     def triples_map(self, rule, graphs, conditions=None):
         self.triples_maps.append(rule.node)
-        self.add(rule.node, RDF.type, RML.TriplesMap)
+        block = self.turtle.block()
+        block.types(RML.TriplesMap)
         if rule.source is not None:
-            self.add(rule.node, RML.logicalSource, rule.source)
+            block.property(RML.logicalSource, rule.source)
         if rule.base is not None:
-            self.add(rule.node, RML.baseIRI, rule.base)
-        subject = self.node(rule.node, RML.subjectMap)
-        self.terms.term(subject, rule.subject, "subject")
-        self.terms.conditions(subject, conditions)
-        self.graph_maps(subject, graphs)
-        return subject
-
-    def uses_references(self, node):
-        for prop, value in self.document.graph.predicate_objects(node):
-            if prop in {RML.reference, RML.template}:
-                return True
-            if prop not in {RML.parentMap, RML.logicalTarget} and isinstance(value, BNode):
-                if self.uses_references(value):
-                    return True
-        return False
+            block.property(RML.baseIRI, rule.base)
+        with block.nested(RML.subjectMap) as subject:
+            self.terms.term(subject, rule.subject, "subject")
+            self.terms.conditions(subject, conditions)
+            self.graph_maps(subject, graphs)
+        return block
 
     def graph_maps(self, owner, graphs):
         for graph in graphs:
             spec = term_spec(graph)
             if spec.get(c.YARRRML_VALUE) == "defaultGraph":
                 spec[c.YARRRML_VALUE] = str(RML.defaultGraph)
-            self.terms.term(self.node(owner, RML.graphMap), spec, "graph")
+            with owner.nested(RML.graphMap) as graph_map:
+                self.terms.term(graph_map, spec, "graph")
 
     def predicate_maps(self, node, predicates, conditions=None):
         for predicate in predicates:
             spec = term_spec(predicate)
             if spec.get(c.YARRRML_VALUE) == "a":
                 spec[c.YARRRML_VALUE] = str(RDF.type)
-            predicate_map = self.node(node, RML.predicateMap)
-            self.terms.term(predicate_map, spec, "predicate")
-            self.terms.conditions(predicate_map, conditions)
+            with node.nested(RML.predicateMap) as predicate_map:
+                self.terms.term(predicate_map, spec, "predicate")
+                self.terms.conditions(predicate_map, conditions)
 
     def is_rdf_type(self, value):
         text = term_spec(value).get(c.YARRRML_VALUE)
         return isinstance(text, str) and (text == "a" or self.document.expand(text) == str(RDF.type))
 
-    def forward(self, rule, po):
+    def forward(self, block, po):
         predicates = sequence(po.get(c.YARRRML_PREDICATES, []))
         inverse = po.get(c.YARRRML_INVERSE_PREDICATES)
         if not predicates:
@@ -161,16 +151,17 @@ class Translation:
             default_type = "iri" if self.is_rdf_type(predicate) else "literal"
             groups.setdefault(default_type, []).append(predicate)
         for default_type, group in groups.items():
-            pom = self.node(rule.node, RML.predicateObjectMap)
-            self.predicate_maps(pom, group, conditions)
-            for spec in objects:
-                if c.YARRRML_MAPPING in spec:
-                    parents = self.parent_rules(spec[c.YARRRML_MAPPING])
-                    self.references(pom, parents, pairs(spec.get(c.YARRRML_CONDITIONS), "A join condition"))
-                else:
-                    self.terms.term(self.node(pom, RML.objectMap), spec, "object", default_type)
-            if c.YARRRML_GRAPHS in po:
-                self.graph_maps(pom, sequence(po[c.YARRRML_GRAPHS]))
+            with block.nested(RML.predicateObjectMap) as pom:
+                self.predicate_maps(pom, group, conditions)
+                for spec in objects:
+                    if c.YARRRML_MAPPING in spec:
+                        parents = self.parent_rules(spec[c.YARRRML_MAPPING])
+                        self.references(pom, parents, pairs(spec.get(c.YARRRML_CONDITIONS), "A join condition"))
+                    else:
+                        with pom.nested(RML.objectMap) as object_map:
+                            self.terms.term(object_map, spec, "object", default_type)
+                if c.YARRRML_GRAPHS in po:
+                    self.graph_maps(pom, sequence(po[c.YARRRML_GRAPHS]))
 
     def parent_rules(self, mapping_names):
         result = []
@@ -182,9 +173,9 @@ class Translation:
 
     def references(self, pom, rules, conditions):
         for rule in rules:
-            reference = self.node(pom, RML.objectMap)
-            self.add(reference, RML.parentTriplesMap, rule.node)
-            self.terms.joins(reference, conditions)
+            with pom.nested(RML.objectMap) as reference:
+                reference.property(RML.parentTriplesMap, rule.node)
+                self.terms.joins(reference, conditions)
 
     def inverse(self, name, forward_rules):
         object_number = 0
@@ -226,27 +217,30 @@ class Translation:
                     if len(combinations) > 1:
                         inverse_name += f"_{index}"
                     rule = Rule(self.document.rule(inverse_name), source, subject, base)
-                    self.triples_map(rule, graphs, None if referenced else self.conditions[name])
-                    pom = self.node(rule.node, RML.predicateObjectMap)
-                    self.predicate_maps(pom, predicates, conditions)
-                    if referenced:
-                        self.references(pom, rules, joins)
-                    else:
-                        for forward_rule in rules:
-                            self.terms.term(self.node(pom, RML.objectMap), forward_rule.subject, "object", "iri")
+                    block = self.triples_map(rule, graphs, None if referenced else self.conditions[name])
+                    with block.nested(RML.predicateObjectMap) as pom:
+                        self.predicate_maps(pom, predicates, conditions)
+                        if referenced:
+                            self.references(pom, rules, joins)
+                        else:
+                            for forward_rule in rules:
+                                with pom.nested(RML.objectMap) as object_map:
+                                    self.terms.term(object_map, forward_rule.subject, "object", "iri")
+                    self.turtle.statement(rule.node, block)
                 object_number += 1
 
     def authors(self):
         authors = self.document.data.get(c.YARRRML_AUTHORS)
         if authors is None:
             return
-        dataset = self.document.rule("rules")
-        self.add(dataset, RDF.type, VOID.Dataset)
+        dataset_iri = self.document.rule("rules")
+        dataset = self.turtle.block()
+        dataset.types(VOID.Dataset)
         for rule in self.triples_maps:
-            self.add(dataset, VOID.exampleResource, rule)
+            dataset.property(VOID.exampleResource, rule)
         for author in sequence(authors):
             if isinstance(author, str) and ABSOLUTE_IRI.match(author) and " " not in author:
-                self.add(dataset, DCTERMS.contributor, iri(author, "author WebID"))
+                dataset.property(DCTERMS.contributor, iri(author, "author WebID"))
                 continue
             if isinstance(author, str):
                 match = AUTHOR.fullmatch(author)
@@ -254,13 +248,14 @@ class Translation:
                     raise InvalidMappingError(f"Invalid author: {author!r}")
                 author = dict(zip(("name", "email", "website"), match.groups()))
             spec = mapping(author, "Author")
-            person = self.node(dataset, DCTERMS.contributor, FOAF.Person)
-            if spec.get("name"):
-                self.add(person, RDFS.label, Literal(spec["name"]))
-            if spec.get("email"):
-                self.add(person, FOAF.mbox, iri("mailto:" + spec["email"], "author email"))
-            if spec.get("website"):
-                self.add(person, FOAF.homepage, iri(spec["website"], "author website"))
+            with dataset.nested(DCTERMS.contributor, FOAF.Person) as person:
+                if spec.get("name"):
+                    person.property(RDFS.label, Literal(spec["name"]))
+                if spec.get("email"):
+                    person.property(FOAF.mbox, iri("mailto:" + spec["email"], "author email"))
+                if spec.get("website"):
+                    person.property(FOAF.homepage, iri(spec["website"], "author website"))
+        self.turtle.statement(dataset_iri, dataset)
 
 
 def has_subject_value(subject):

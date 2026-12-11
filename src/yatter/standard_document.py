@@ -1,16 +1,14 @@
-"""Common scalar handling and RDF construction for the YARRRML standard."""
+"""Document-wide names, prefixes and expressions for the YARRRML standard."""
 
 import re
 from collections.abc import Mapping
-from itertools import count
 
-from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
-from rdflib.collection import Collection
-from rdflib.plugins.serializers.turtle import TurtleSerializer
+from rdflib import Namespace, URIRef
 
 from . import constants as c
 from .constants import RML
 from .errors import InvalidMappingError
+from .turtle import TurtleWriter
 
 RML_FN = Namespace(c.RML_FUNCTION_NAMESPACE)
 # Turtle PN_PREFIX and RFC 3987 iunreserved.
@@ -76,34 +74,14 @@ def _local_name(name):
     )
 
 
-class MappingSerializer(TurtleSerializer):
-    """Keep lexical forms such as `1.50` and `1e3` in the Turtle document."""
-
-    predicateOrder = [
-        RDF.type, RML.logicalSource, RML.baseIRI, RML.subjectMap,
-        RML.predicateObjectMap, RML.predicateMap, RML.objectMap, RML.graphMap,
-        RML.source, RML.referenceFormulation, RML.iterator,
-        RML.constant, RML.reference, RML.template, RML.functionExecution, RML.termType,
-        RML.function, RML.functionMap, RML.input, RML.parameter, RML.parameterMap,
-        RML.inputValueMap, RML["return"], RML.returnMap,
-    ]
-
-    def label(self, node, position):
-        if isinstance(node, Literal):
-            return node.n3(self.store.namespace_manager)
-        return super().label(node, position)
-
-
 class Document:
     def __init__(self, data):
         self.data = keys(mapping(data if data is not None else {}, "Document"),
                          c.YARRRML_MAPPINGS, c.YARRRML_SOURCES, c.YARRRML_TARGETS,
                          c.YARRRML_AUTHORS)
-        self.graph = Graph(bind_namespaces="none")
         self.rule_base = self.base(self.data, c.YARRRML_RULE_BASE)
         self.mapping_base = self.base(self.data, c.YARRRML_BASE)
         self.names = set()
-        self.blank_nodes = count()
         self.prefixes = dict(c.YARRRML_PREDEFINED_PREFIXES)
         self.prefixes.update({
             "ex": "http://example.org/", "rml": c.RML_NAMESPACE,
@@ -116,47 +94,32 @@ class Document:
                 raise InvalidMappingError(f"Invalid prefix name: {prefix!r}")
             self.prefixes[prefix] = iri(namespace, f"prefix {prefix}")
 
-        for prefix, namespace in self.prefixes.items():
-            if ABSOLUTE_IRI.match(namespace):
-                self.graph.bind(prefix, namespace, replace=True)
-        for prefix, namespace in (
-            ("rml", RML), ("rdf", RDF), ("td", c.WOT_TD_NAMESPACE),
-            ("hctl", c.WOT_HCTL_NAMESPACE), ("wotsec", c.WOT_SECURITY_NAMESPACE),
-            ("ql", c.QL_NAMESPACE), ("sosa", c.SOSA_NAMESPACE),
-        ):
-            self.graph.bind(prefix, namespace, replace=True)
+        output_prefixes = {
+            prefix: str(namespace) for prefix, namespace in self.prefixes.items()
+            if ABSOLUTE_IRI.match(namespace)
+        }
+        output_prefixes.update({
+            "rml": c.RML_NAMESPACE, "rdf": c.RDF_NAMESPACE, "xsd": c.XSD_NAMESPACE,
+            "td": c.WOT_TD_NAMESPACE, "hctl": c.WOT_HCTL_NAMESPACE,
+            "wotsec": c.WOT_SECURITY_NAMESPACE,
+        })
+        self.turtle = TurtleWriter(output_prefixes)
 
     @staticmethod
     def base(data, key):
         return absolute_iri(data[key], key) if key in data else None
 
     def rule(self, name):
-        local = _local_name(name)
-        if local in self.names:
+        rule_iri = self.rule_iri(name)
+        if rule_iri in self.names:
             raise InvalidMappingError(f"Duplicate rule name: {name}")
-        self.names.add(local)
-        if not self.rule_base:
-            return URIRef("#" + local)
+        self.names.add(rule_iri)
+        return rule_iri
+
+    def rule_iri(self, name):
         # Rule names always replace the fragment, including for non-HTTP bases.
-        return URIRef(str(self.rule_base).split("#", 1)[0] + "#" + local)
-
-    def add(self, owner, prop, value):
-        self.graph.add((owner, prop, value))
-        return value
-
-    def blank_node(self):
-        return BNode(f"map{next(self.blank_nodes):06d}")
-
-    def node(self, owner, prop, klass=None):
-        value = self.add(owner, prop, self.blank_node())
-        if klass is not None:
-            self.add(value, RDF.type, klass)
-        return value
-
-    def collection(self, owner, prop, values):
-        head = self.blank_node() if values else RDF.nil
-        Collection(self.graph, head, values)
-        self.add(owner, prop, head)
+        base = str(self.rule_base).split("#", 1)[0] if self.rule_base else ""
+        return URIRef(f"{base}#{_local_name(name)}")
 
     def expand(self, text):
         prefix, colon, local = text.partition(":")
