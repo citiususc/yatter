@@ -1,0 +1,4 @@
+- p: http://example.com/name
+  o:
+    value: $(name)
+    language: http://languages.example/$(lang)

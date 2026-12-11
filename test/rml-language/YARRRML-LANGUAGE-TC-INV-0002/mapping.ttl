@@ -1,0 +1,10 @@
+@prefix ex: <http://example.com/>.
+@prefix rml: <http://w3id.org/rml/>.
+
+ex:person rml:predicateObjectMap [
+    rml:predicate ex:name;
+    rml:objectMap [
+        rml:reference "name";
+        rml:languageMap [ rml:template "http://languages.example/{lang}" ]
+    ]
+].

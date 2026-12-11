@@ -1,0 +1,10 @@
+@prefix ex: <http://example.com/>.
+@prefix rml: <http://w3id.org/rml/>.
+
+ex:person rml:predicateObjectMap [
+    rml:predicate ex:value;
+    rml:objectMap [
+        rml:reference "value";
+        rml:datatypeMap [ rml:template "http://types.example/{type}" ]
+    ]
+].
