@@ -1,6 +1,12 @@
-predicates:
-  - value: ex:name
-objects:
-  - value: $(name)
-    language: en
-    type: literal
+prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: people.csv~csv
+    po:
+      - predicates:
+          - value: ex:name
+        objects:
+          - value: $(name)
+            language: en
+            type: literal

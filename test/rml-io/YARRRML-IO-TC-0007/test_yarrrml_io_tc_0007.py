@@ -1,13 +1,20 @@
 from pathlib import Path
 
-from ruamel.yaml import YAML
+from rdflib import Graph
+from rdflib.compare import isomorphic
 
-from yatter.constants import RML_URI
-from yatter.subject import add_subject
+import yatter
 
 
 def test_yarrrml_io_tc_0007():
     directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
-    assert add_subject(mapping, "person", RML_URI) == [(directory / "expected.txt").read_text()]
+    with (directory / "mapping.yml").open(encoding="utf-8") as source:
+        mapping = yatter.load_mapping(source)
+
+    actual = yatter.translate(mapping)
+    expected = (directory / "mapping.ttl").read_text(encoding="utf-8")
+    assert actual == expected
+    assert isomorphic(
+        Graph().parse(data=actual, format="turtle"),
+        Graph().parse(data=expected, format="turtle"),
+    )

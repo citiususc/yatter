@@ -1,0 +1,20 @@
+from pathlib import Path
+
+from rdflib import Graph
+from rdflib.compare import isomorphic
+
+import yatter
+
+
+def test_yarrrml_core_tc_0030():
+    directory = Path(__file__).parent
+    with (directory / "mapping.yml").open(encoding="utf-8") as source:
+        mapping = yatter.load_mapping(source)
+
+    actual = yatter.translate(mapping)
+    expected = (directory / "mapping.ttl").read_text(encoding="utf-8")
+    assert actual == expected
+    assert isomorphic(
+        Graph().parse(data=actual, format="turtle"),
+        Graph().parse(data=expected, format="turtle"),
+    )

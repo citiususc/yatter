@@ -1,10 +1,13 @@
 mappings:
   student:
     sources:
-      - [student.csv~csv]
-    s: http://example.com/$(Name)
+      -   - student.csv~csv
+    s:
+      value: http://example.com/$(Name)
     po:
-      - p: http://xmlns.com/foaf/0.1/name
+      - p:
+          - value: http://xmlns.com/foaf/0.1/name
         o:
-          value: $(Name)
-          datatype: $(ref_datatype)
+          - value: $(Name)
+            datatype:
+              value: $(ref_datatype)

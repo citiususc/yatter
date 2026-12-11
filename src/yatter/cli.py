@@ -1,8 +1,10 @@
 from ruamel.yaml import YAML
 import argparse
+from pathlib import Path
 from rdflib import Graph
 from . import translate, inverse_translation, merge_mappings
 from .constants import *
+from .yaml_loader import load_mapping
 from pyjelly.integrations.rdflib.serialize import SerializerOptions, StreamParameters
 
 
@@ -12,11 +14,11 @@ def write_results(args, mapping):
         if args.output_mapping_path.endswith('.jelly'):
             # Jelly file saved by parsing to graph and serialization.
             g = Graph()
-            g.parse(data=mapping)
+            g.parse(data=mapping, format="turtle", publicID=Path(args.output_mapping_path).resolve().as_uri())
             options = SerializerOptions(params=StreamParameters(namespace_declarations=True))
             g.serialize(args.output_mapping_path, format='jelly', options=options)
         else:
-            with open(args.output_mapping_path, "w") as output_file:
+            with open(args.output_mapping_path, "w", encoding="utf-8") as output_file:
                 output_file.write(mapping)
     elif isinstance(mapping, dict):
         with open(args.output_mapping_path, "wb") as f:
@@ -30,9 +32,10 @@ def parse_inputs(args):
     input_format = RML_NAMESPACE
     yaml = YAML(typ='safe', pure=True)
     if args.input_mapping_path and args.output_mapping_path:
+        input_format = MAPPING_FORMATS[args.format or "RML"]
         if args.input_mapping_path.endswith('.yml') or args.input_mapping_path.endswith('.yaml'):
-            with open(args.input_mapping_path) as f:
-                input_data = yaml.load(f)
+            with open(args.input_mapping_path, "rb") as f:
+                input_data = load_mapping(f) if input_format == RML_NAMESPACE else yaml.load(f)
         elif args.input_mapping_path.endswith('.ttl') or args.input_mapping_path.endswith(
                 '.rml') or args.input_mapping_path.endswith('.r2rml'):
             input_data = Graph()
@@ -44,11 +47,10 @@ def parse_inputs(args):
             logger.error("Input mapping does not have a valid extension (.yml, .yaml, .ttl, .rml, .r2rml or .jelly)")
             raise ValueError("Change your mapping extension to a valid one")
 
-        input_format = MAPPING_FORMATS[args.format or "RML"]
     elif args.merge_mapping:
         input_data = []
         for mapping in args.merge_mapping:
-            with open(mapping) as f:
+            with open(mapping, "rb") as f:
                 input_data.append(yaml.load(f))
     else:
         logger.error("No correct arguments, run python3 -m yatter -h to see the help")

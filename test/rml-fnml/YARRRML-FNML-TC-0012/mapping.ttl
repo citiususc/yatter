@@ -1,0 +1,54 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/> .
+
+<#person> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath, rml:Source ;
+			rml:path "person.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:template "http://example.com/{id}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:value
+		] ;
+		rml:objectMap [
+			rml:functionExecution [
+				rml:function ex:outer ;
+				rml:input [
+					rml:parameter ex:first ;
+					rml:inputValueMap [
+						rml:functionExecution [
+							rml:function ex:left ;
+							rml:input [
+								rml:parameter ex:input ;
+								rml:inputValueMap [
+									rml:reference "left"
+								]
+							]
+						]
+					]
+				] ;
+				rml:input [
+					rml:parameter ex:second ;
+					rml:inputValueMap [
+						rml:functionExecution [
+							rml:function ex:right ;
+							rml:input [
+								rml:parameter ex:input ;
+								rml:inputValueMap [
+									rml:reference "right"
+								]
+							]
+						]
+					]
+				]
+			]
+		]
+	] .

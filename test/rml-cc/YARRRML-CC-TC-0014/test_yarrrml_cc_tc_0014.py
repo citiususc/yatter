@@ -2,17 +2,16 @@ from pathlib import Path
 
 from rdflib import Graph, Namespace, RDF
 from rdflib.collection import Collection
-from ruamel.yaml import YAML
 
 import yatter
 
 
 def test_yarrrml_cc_tc_0014():
     directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
+    with (directory / "mapping.yml").open(encoding="utf-8") as source:
+        mapping = yatter.load_mapping(source)
     actual = yatter.translate(mapping)
-    assert actual == (directory / "mapping.ttl").read_text()
+    assert actual == (directory / "mapping.ttl").read_text(encoding="utf-8")
 
     graph = Graph().parse(data=actual, format="turtle")
     rml = Namespace("http://w3id.org/rml/")

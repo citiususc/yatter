@@ -1,12 +1,22 @@
-function: ex:outer
-parameters:
-  - parameter: ex:first
-    value:
-      function: ex:left
-      parameters:
-        - [ex:input, $(left)]
-  - parameter: ex:second
-    value:
-      function: ex:right
-      parameters:
-        - [ex:input, $(right)]
+prefixes:
+  ex: http://example.com/
+
+mappings:
+  person:
+    sources: person.csv~csv
+    s: ex:$(id)
+    po:
+      - p: ex:value
+        o:
+          function: ex:outer
+          parameters:
+            - parameter: ex:first
+              value:
+                function: ex:left
+                parameters:
+                  - [ex:input, $(left)]
+            - parameter: ex:second
+              value:
+                function: ex:right
+                parameters:
+                  - [ex:input, $(right)]

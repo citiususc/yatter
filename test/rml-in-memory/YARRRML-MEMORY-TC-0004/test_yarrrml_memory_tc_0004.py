@@ -11,7 +11,7 @@ def test_yarrrml_memory_tc_0004():
     directory = Path(__file__).parent
     with (directory / "mapping.yml").open() as source:
         mapping = YAML(typ="safe", pure=True).load(source)
-    actual = yatter.translate(mapping)
+    actual = yatter.translate(mapping, yatter.RML_COMPAT_FORMAT)
     expected = (directory / "mapping.ttl").read_text()
 
     assert actual == expected

@@ -1,21 +1,16 @@
-import os
+from pathlib import Path
 
-from rdflib import Graph, URIRef
-from ruamel.yaml import YAML
+from deepdiff import DeepDiff
+from rdflib import Graph
 
-from yatter.predicateobject import add_inverse_pom
-from yatter.constants import RML_URI
+import yatter
 
 
 def test_yarrrml_language_tc_inv_0002():
-    directory = os.path.dirname(os.path.realpath(__file__))
-    graph = Graph().parse(os.path.join(directory, "mapping.ttl"), format="turtle")
-    yaml = YAML(typ="safe", pure=True)
-    with open(os.path.join(directory, "mapping.yml")) as expected_file:
-        expected = yaml.load(expected_file)
+    directory = Path(__file__).parent
+    graph = Graph().parse(directory / "mapping.ttl", format="turtle")
+    expected = yatter.load_mapping(directory / "mapping.yml")
 
-    translated = add_inverse_pom(
-        URIRef("http://example.com/person"), graph, [], {"ex": "http://example.com/"}, RML_URI
-    )
+    actual = yatter.inverse_translate(graph)
 
-    assert translated == expected
+    assert not DeepDiff(expected["mappings"], actual["mappings"], ignore_order=True)
