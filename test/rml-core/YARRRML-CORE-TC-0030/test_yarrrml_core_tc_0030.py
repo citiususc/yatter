@@ -6,7 +6,7 @@ from rdflib.compare import isomorphic
 import yatter
 
 
-def test_yarrrml_core_old_tc_0005():
+def test_yarrrml_core_tc_0030():
     directory = Path(__file__).parent
     with (directory / "mapping.yml").open(encoding="utf-8") as source:
         mapping = yatter.load_mapping(source)

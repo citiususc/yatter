@@ -70,14 +70,13 @@ yarrrml_content = yatter.merge_mappings(list_yarrrml_mappings)
 These are the following specifications used by the translation process:
 - YARRRML: https://w3id.org/kg-construct/yarrrml
 - R2RML: https://www.w3.org/TR/r2rml/ 
-- RML: https://rml.io/spec 
-- RML-star: https://w3id.org/rml/star/spec
+- RML-Core: https://w3id.org/rml/core/spec  
 - RML-IO: https://w3id.org/rml/io/spec
 - RML-FNML: https://w3id.org/rml/fnml/spec
 - RML-CC: https://w3id.org/rml/cc/spec
 
-To be implemented soon:
-- RML-core: https://w3id.org/rml/core/spec 
+Not supported anymore:
+- RML-star: https://w3id.org/rml/star/spec
 
 
 ## Cite this work:

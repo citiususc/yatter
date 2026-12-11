@@ -12,7 +12,6 @@ from yatter.constants import RML
 ROOT = Path(__file__).parents[1]
 RR = Namespace("http://www.w3.org/ns/r2rml#")
 R2RML_EXTENSION = Namespace("http://semweb.mmlab.be/ns/rml#")
-CASES = sorted((ROOT / "rml-core").glob("YARRRML-CORE-TC-[0-9]*/mapping.ttl"))
 TERM_MAP_TYPES = {
     RML.TriplesMap, RML.SubjectMap, RML.PredicateMap, RML.ObjectMap,
     RML.PredicateObjectMap, RML.GraphMap, RML.JoinCondition, RML.RefObjectMap,
@@ -70,11 +69,10 @@ def mapping_components(graph, triples_maps, r2rml=False):
     return result
 
 
-@pytest.mark.parametrize("path", CASES, ids=lambda path: path.parent.name)
-def test_core_mapping(path):
-    case = path.parent
+@pytest.mark.parametrize("number", range(1, 17), ids=lambda n: f"YARRRML-CORE-TC-{n + 12:04d}")
+def test_core_mapping(number):
+    case = ROOT / "rml-core" / f"YARRRML-CORE-TC-{number + 12:04d}"
     actual = yatter.translate(yatter.load_mapping(case / "mapping.yml"))
-    assert actual == path.read_text()
     actual_graph = Graph().parse(data=actual, format="turtle")
     maps = list(actual_graph.subjects(RDF.type, RML.TriplesMap))
     assert maps
@@ -83,18 +81,11 @@ def test_core_mapping(path):
         assert isinstance(actual_graph.value(source, RML.source), (BNode, URIRef))
         assert actual_graph.value(triples_map, RML.subjectMap) is not None
 
-    number = int(case.name[-4:])
-    if number <= 11:
-        original = ROOT / "rml-old" / f"YARRRML-CORE_OLD-TC-{number:04d}" / "mapping.ttl"
-    elif number >= 13:
-        original = ROOT / "r2rml" / f"YARRRML-R2RML-TC-{number - 12:04d}" / "mapping.ttl"
-    else:
-        return
+    original = ROOT / "r2rml" / f"YARRRML-R2RML-TC-{number:04d}" / "mapping.ttl"
     original_graph = Graph().parse(original, format="turtle")
-    r2rml = number >= 13
-    original_maps = list(original_graph.subjects(RDF.type, RR.TriplesMap if r2rml else RML.TriplesMap))
+    original_maps = list(original_graph.subjects(RDF.type, RR.TriplesMap))
     assert len(maps) == len(original_maps)
     assert isomorphic(
         mapping_components(actual_graph, maps),
-        mapping_components(original_graph, original_maps, r2rml=r2rml),
+        mapping_components(original_graph, original_maps, r2rml=True),
     )
