@@ -116,9 +116,10 @@ These are the following specifications used by the translation process:
 
 ## Conformance tests
 
-The test suite can use the sibling checkout at
-`../morph-kgc/test/yarrrml-test-cases`. To point pytest to another checkout, set
-`YATTER_YARRRML_CASES` to its root. CI checks the snapshot at
+The test suite looks for a sibling checkout at `../yarrrml-test-cases`, then
+falls back to `../morph-kgc/test/yarrrml-test-cases`. Set `YATTER_YARRRML_CASES`
+to use a different checkout. The conformance corpus requires access to the
+private repository. The tests were verified against snapshot
 [`1f49f2c`](https://github.com/RMLio/yarrrml-test-cases/tree/1f49f2c3853d1bebe3fa6563c51c7b2c4936e59f).
 
 ```bash

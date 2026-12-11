@@ -34,16 +34,3 @@ jobs:
     - name: Test with pytest
       run: |
         poetry run pytest
-    - name: Check out the YARRRML conformance corpus
-      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-      uses: actions/checkout@v4
-      with:
-        repository: RMLio/yarrrml-test-cases
-        ref: 1f49f2c3853d1bebe3fa6563c51c7b2c4936e59f
-        path: yarrrml-test-cases
-        persist-credentials: false
-    - name: Check YARRRML conformance and round trips
-      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-      env:
-        YATTER_YARRRML_CASES: yarrrml-test-cases
-      run: poetry run pytest test/standard

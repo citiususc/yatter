@@ -15,10 +15,11 @@ from yatter.constants import RML_NAMESPACE, logger
 from yatter.yaml_loader import load_mapping
 
 RML = rdflib.Namespace(RML_NAMESPACE)
-CORPUS = Path(os.environ.get(
-    "YATTER_YARRRML_CASES",
-    Path(__file__).resolve().parents[3] / "morph-kgc" / "test" / "yarrrml-test-cases",
-))
+WORKSPACE = Path(__file__).resolve().parents[3]
+CHECKOUT = WORKSPACE / "yarrrml-test-cases"
+if not (CHECKOUT / "test-cases.csv").is_file():
+    CHECKOUT = WORKSPACE / "morph-kgc" / "test" / "yarrrml-test-cases"
+CORPUS = Path(os.environ.get("YATTER_YARRRML_CASES", CHECKOUT))
 MANIFEST = CORPUS / "test-cases.csv"
 if not MANIFEST.is_file():
     if "YATTER_YARRRML_CASES" in os.environ:
