@@ -1,0 +1,17 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, "$.people[*]"]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+      - predicates: ex:names
+        objects:
+          gather: [$($.firstname), $($.lastname)]
+          gatherAs: list
+      - predicates: ex:knows
+        objects:
+          gather: $($.friends[*])~iri
+          gatherAs: bag

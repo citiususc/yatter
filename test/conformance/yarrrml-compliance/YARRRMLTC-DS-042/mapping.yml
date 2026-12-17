@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: 
+      access: jdbc:db2://localhost:50000/example
+      type: db2
+      iterator: SELECT ID FROM PERSON
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

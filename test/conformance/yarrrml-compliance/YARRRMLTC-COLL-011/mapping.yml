@@ -1,0 +1,12 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: [data.json~jsonpath, "$[*]"]
+    subjects: http://example.org/$($.id)
+    po:
+      - predicates: ex:names
+        objects:
+          gather: [$($.first)]
+          gatherAs: list
+          empty: true

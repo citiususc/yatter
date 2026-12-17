@@ -2,14 +2,14 @@ prefixes:
   foaf: http://xmlns.com/foaf/0.1/
 
 targets:
-  person-target: [data/dump.ttl.gz~void, turtle, gzip]
+  person-target: [data/dump.ttl.gz, turtle, gzip]
 
 mappings:
   student:
     sources:
-      - ['student.csv~csv']
+    - [student.csv~csv]
     s:
-     - value: http://example.com/$(Name)
-       targets: person-target
+    - value: http://example.com/$(Name)
+      targets: person-target
     po:
-      - [foaf:name, $(Name)]
+    - [foaf:name, $(Name)]

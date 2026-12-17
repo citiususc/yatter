@@ -1,0 +1,31 @@
+sources:
+  csvView:
+    viewOn: csvSource
+    fields:
+      csvName: $(name)
+      csvBirthyear: $(birthyear)
+    innerJoin:
+    - parent: jsonView
+      condition:
+      - $(csvName)
+      - $(jsonName)
+      fields:
+        status: student
+  csvSource:
+    access: people.csv
+    referenceFormulation: csv
+  jsonView:
+    viewOn: jsonSource
+    fields:
+      jsonName: $($.name)
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapPerson:
+    sources: csvView
+    subjects: http://example.org/person/$(csvName)
+    predicateobjects:
+    - predicates: http://example.org/hasStatus
+      objects: $(status)

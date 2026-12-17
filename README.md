@@ -5,11 +5,9 @@
 
 
 ![GitHub](https://img.shields.io/github/license/citiususc/yatter?style=flat)
-[![Test](https://github.com/citiususc/yatter/actions/workflows/testgha.yml/badge.svg)](https://github.com/citiususc/yatter/actions/workflows/testgha.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7024500.svg)](https://doi.org/10.5281/zenodo.7024500)
 [![PyPI](https://img.shields.io/pypi/v/yatter?style=flat)](https://pypi.org/project/yatter)
 ![GitHub Release Date](https://img.shields.io/github/release-date/citiususc/yatter)
-[![codecov](https://codecov.io/gh/citiususc/yatter/branch/main/graph/badge.svg?token=QUWCG214SG)](https://codecov.io/gh/citiususc/yatter)
 
 The tool translates mapping rules from YARRRML in a turtle-based serialization of RML or R2RML.
 
@@ -31,7 +29,9 @@ python3 -m yatter -i path_to_input_yarrrml.yml -o path_to_rdf_mapping.ttl [-f R2
 python3 -m yatter -i path_to_input_rdf_mapping.ttl -o path_to_output_yarrrml.yml [-f R2RML]
 ```
 
-`-f R2RML` is an optional parameter for translating input YARRRML to R2RML (and inverse)
+The CLI defaults to `RML` (`http://w3id.org/rml/`) in both directions. Use
+`-f R2RML` for relational mappings in the R2RML vocabulary. Yatter writes
+Turtle with prefixes and indented mapping blocks in source order.
 
 ## Execution as a library
 
@@ -39,46 +39,67 @@ If you want to include the module in your implementation:
 - for translating **YARRRML mapping** to **RML mappings** (and inverse):
 ```python
 import yatter
-from ruamel.yaml import YAML
-# YARRRML to RML
-yaml = YAML(typ='safe', pure=True)
-rml_content = yatter.translate(yaml.load(open("path-to-yarrrml")))
+from rdflib import Graph
+# YARRRML to RML. The loader retains number spellings such as 1.50.
+with open("path-to-yarrrml.yml", encoding="utf-8") as mapping_file:
+    yarrrml_mapping = yatter.load_mapping(mapping_file)
+rml_content = yatter.translate(yarrrml_mapping)
 # RML to YARRRML
-yarrrml_content = yatter.inverse_translate("rdf_mapping_content")
+rml_graph = Graph().parse("path-to-rml-mapping.ttl", format="turtle")
+yarrrml_content = yatter.inverse_translate(rml_graph)
 ```
 - for translating **YARRRML mappings** to **R2RML mappings** (and inverse):
 ```python
 import yatter
 from ruamel.yaml import YAML
+from yatter.constants import R2RML_NAMESPACE
 
-R2RML_URI = 'http://www.w3.org/ns/r2rml#'
 # YARRRML to R2RML
 yaml = YAML(typ='safe', pure=True)
-rml_content = yatter.translate(yaml.load(open("path-to-yarrrml")), mapping_format=R2RML_URI)
+with open("path-to-yarrrml.yml") as mapping_file:
+    yarrrml_mapping = yaml.load(mapping_file)
+rml_content = yatter.translate(yarrrml_mapping, mapping_format=R2RML_NAMESPACE)
 # R2RML to YARRRML
-yarrrml_content = yatter.inverse_translate("rdf_mapping_content", mapping_format=R2RML_URI)
+r2rml_graph = Graph().parse("path-to-r2rml-mapping.ttl", format="turtle")
+yarrrml_content = yatter.inverse_translate(r2rml_graph, mapping_format=R2RML_NAMESPACE)
 ```
 - for merging TriplesMap based on id:
 ```python
 import yatter
-list_yarrrml_mappings = ["content_mapping_yarrrml1", "content_mapping_yarrrml1"]
+from ruamel.yaml import YAML
+
+yaml = YAML(typ='safe', pure=True)
+list_yarrrml_mappings = []
+for mapping_path in ["mapping1.yml", "mapping2.yml"]:
+    with open(mapping_path) as mapping_file:
+        list_yarrrml_mappings.append(yaml.load(mapping_file))
 yarrrml_content = yatter.merge_mappings(list_yarrrml_mappings)
 ```
 
-## Specifications conformant:
+## Migrating from the previous RML profile
 
-These are the following specifications used by the translation process:
-- YARRRML: https://w3id.org/kg-construct/yarrrml
-- R2RML: https://www.w3.org/TR/r2rml/ 
-- RML: https://rml.io/spec 
-- RML-star: https://w3id.org/rml/star/spec
-- RML-IO: https://w3id.org/rml/io/spec
-- RML-FNML: https://w3id.org/rml/fnml/spec
-- RML-CC: https://w3id.org/rml/cc/spec
+Remove `-f RML-OLD` from CLI invocations and omit `mapping_format` in Python
+calls, or pass `yatter.constants.RML_NAMESPACE` explicitly. The CLI rejects
+`RML-OLD` and the API rejects the previous namespace
+`http://semweb.mmlab.be/ns/rml#`. Re-export existing YARRRML to generate current
+RML mapping files. For legacy Turtle without its original YARRRML, migrate the
+mapping constructs before importing, since file sources, SQL sources, joins,
+function executions, and targets have structural changes across the vocabularies.
 
-To be implemented soon:
-- RML-core: https://w3id.org/rml/core/spec 
+For SQL sources, use a JDBC access string and put the query or table name in
+`iterator`. Select `sql2008query` or `sql2008table` as appropriate. For functions,
+use `function` and `parameters`. For joins, use `mapping` and a
+`[child expression, parent expression]` condition. Quoted and non-asserted
+triples maps from RML-Star are retired.
 
+## Specification
+
+The reference is the [YARRRML specification (2026-12-16)](https://w3id.org/rml/yarrrml/spec/20261216/).
+The mappings use [RML Core](https://w3id.org/rml/core/spec),
+[RML-IO](https://w3id.org/rml/io/spec), [RML-FNML](https://w3id.org/rml/fnml/spec),
+[RML-CC](https://w3id.org/rml/cc/spec), and [RML Logical Views](https://w3id.org/rml/lv/spec).
+The inverse translator emits the expanded rule structure when the original
+YARRRML shorthand cannot be recovered from RDF.
 
 ## Cite this work:
 If you used Yatter in your work, please cite the [ICWE2023](https://icwe2023.webengineering.org/program/) [paper](http://davidchavesfraga.com/outcomes/papers/2023/iglesias2023yatter.pdf):

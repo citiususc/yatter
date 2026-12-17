@@ -1,0 +1,10 @@
+mappings:
+  TM:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $.*
+    subjects:
+      gather:
+      - $($.values.*)
+      gatherAs: bag

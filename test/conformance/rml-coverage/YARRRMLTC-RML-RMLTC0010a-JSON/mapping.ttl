@@ -1,0 +1,14 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.countries[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "country_info.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:name ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$['Country Code']}" ;
+            rml:termType rml:IRI ] .
+

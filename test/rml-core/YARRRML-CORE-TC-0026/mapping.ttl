@@ -1,0 +1,28 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.com/> .
+
+<#TriplesMap1> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath ;
+			rml:path "Student.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:template "http://example.com/{ID}/{Name}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant foaf:name
+		] ;
+		rml:predicateMap [
+			rml:constant ex:name
+		] ;
+		rml:objectMap [
+			rml:reference "Name"
+		]
+	] .

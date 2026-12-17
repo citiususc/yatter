@@ -1,0 +1,7 @@
+mappings:
+  person:
+    base: people/
+    sources: data.csv~csv
+    subjects: $(id)
+    po:
+      - [a, foaf:Person]

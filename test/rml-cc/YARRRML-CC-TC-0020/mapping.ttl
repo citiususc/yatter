@@ -1,28 +1,34 @@
-@prefix ex: <http://example.com/> .
 @prefix rml: <http://w3id.org/rml/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@base <http://example.com/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
-<TriplesMap1> a rml:TriplesMap ;
-    rml:logicalSource [
-        a rml:LogicalSource ;
-            rml:referenceFormulation rml:CSV ;
-            rml:source "data.json";
-        ];
-            
-    rml:predicateObjectMap [
-        rml:objectMap [
-            rml:reference "ID" ;
-            rml:termType rml:BlankNode ;
-            rml:gather ( 
-                [ 
-                    rml:parentTriplesMap <TriplesMap1> ;
-                ] 
-            ) ;
-            rml:gatherAs rdf:List;
-        ] ;
-        rml:predicate ex:sameSportAs 
-    ] ;
-        
-    rml:subjectMap [ rml:template "http://example.com/Student/{ID}/{Name}" ] .
-
+<#TriplesMap1> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath ;
+			rml:path "data.json" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:JSONPath ;
+		rml:iterator "$.*"
+	] ;
+	rml:baseIRI <http://example.com/> ;
+	rml:subjectMap [
+		rml:template "http://example.com/Student/{ID}/{Name}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:sameSportAs
+		] ;
+		rml:objectMap [
+			rml:gatherAs rdf:List ;
+			rml:gather (
+				[
+					rml:parentTriplesMap <#TriplesMap1>
+				]
+			) ;
+			rml:reference "id" ;
+			rml:termType rml:BlankNode
+		]
+	] .

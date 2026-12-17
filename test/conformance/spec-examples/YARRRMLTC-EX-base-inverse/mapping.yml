@@ -1,0 +1,23 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+    predicateobjects:
+      - [foaf:name, $(name)]
+      - predicates: foaf:knows
+        inversepredicates: ex:knownBy
+        objects: [$(friend)~iri, $(colleague)~iri]
+      - predicates: ex:worksOn
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(id)]
+  project:
+    sources:
+      - data/project.csv~csv
+      - data/old-project.csv~csv
+    subjects: http://example.org/project/$(id)

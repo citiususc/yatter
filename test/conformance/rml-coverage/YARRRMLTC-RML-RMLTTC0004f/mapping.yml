@@ -1,0 +1,19 @@
+targets:
+  TargetDump1:
+    serialization: rdfxml
+    access: ./dump1.rdfxml
+    root: cwd
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects:
+      value: http://example.org/$($.id)
+      targets: TargetDump1
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $($.age)

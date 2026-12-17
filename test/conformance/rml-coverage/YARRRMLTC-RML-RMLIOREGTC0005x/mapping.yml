@@ -1,0 +1,18 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: Patient
+    subjects: http://example.com/Patient$(id)
+    predicateobjects:
+    - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      objects: http://xmlns.com/foaf/0.1/Person
+    - predicates: http://example.com/birthdate
+      objects: $(birthdate)
+    - predicates: http://example.com/entrancedate
+      objects: $(entrancedate)

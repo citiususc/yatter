@@ -1,0 +1,728 @@
+id,section,result,phase,diagnostic
+YARRRMLTC-EXPR-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXPR-017,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-004,yarrrml-compliance,passed,,
+YARRRMLTC-BASE-005,yarrrml-compliance,passed,,
+YARRRMLTC-BASE-006,yarrrml-compliance,passed,,
+YARRRMLTC-BASE-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-011,yarrrml-compliance,failed,translation,TypeError: 'str' object does not support item assignment
+YARRRMLTC-BASE-012,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-BASE-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-016,yarrrml-compliance,passed,,
+YARRRMLTC-BASE-017,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-019,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-020,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-021,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-022,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-023,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-024,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-025,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-026,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-BASE-027,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-PFX-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-007,yarrrml-compliance,passed,,
+YARRRMLTC-PFX-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PFX-013,yarrrml-compliance,passed,,
+YARRRMLTC-PFX-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-001,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-002,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-003,yarrrml-compliance,passed,,
+YARRRMLTC-DS-004,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-005,yarrrml-compliance,passed,,
+YARRRMLTC-DS-006,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-007,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-010,yarrrml-compliance,failed,translation,TypeError: 'str' object does not support item assignment
+YARRRMLTC-DS-011,yarrrml-compliance,failed,translation,"TypeError: list indices must be integers or slices, not str"
+YARRRMLTC-DS-012,yarrrml-compliance,failed,translation,"TypeError: list indices must be integers or slices, not str"
+YARRRMLTC-DS-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-014,yarrrml-compliance,passed,,
+YARRRMLTC-DS-015,yarrrml-compliance,passed,,
+YARRRMLTC-DS-016,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-017,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-018,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-019,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-020,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-021,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-022,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-023,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-024,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-025,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-026,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-027,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-028,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-029,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-030,yarrrml-compliance,failed,translation,AssertionError
+YARRRMLTC-DS-031,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-032,yarrrml-compliance,passed,,
+YARRRMLTC-DS-033,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-034,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-DS-035,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-036,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-037,yarrrml-compliance,failed,translation,"TypeError: list indices must be integers or slices, not str"
+YARRRMLTC-DS-038,yarrrml-compliance,passed,,
+YARRRMLTC-DS-039,yarrrml-compliance,failed,translation,TypeError: argument of type 'NoneType' is not a container or iterable
+YARRRMLTC-DS-040,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-041,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-042,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DS-043,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-001,yarrrml-compliance,failed,translation,TypeError: 'str' object does not support item assignment
+YARRRMLTC-VIEW-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-004,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-005,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-011,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-012,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-017,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-018,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-019,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-020,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-021,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-022,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-023,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-024,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-025,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-026,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-027,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-028,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-029,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-030,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-031,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-032,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-033,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-034,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-035,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-VIEW-036,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-037,yarrrml-compliance,passed,,
+YARRRMLTC-VIEW-038,yarrrml-compliance,passed,,
+YARRRMLTC-TGT-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-003,yarrrml-compliance,passed,,
+YARRRMLTC-TGT-004,yarrrml-compliance,failed,translation,KeyError: 'access'
+YARRRMLTC-TGT-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-013,yarrrml-compliance,failed,translation,KeyError: 'owlmanchester'
+YARRRMLTC-TGT-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-017,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-019,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-020,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-021,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-022,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-023,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-024,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-025,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-026,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-027,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-028,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-029,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-030,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-031,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-032,yarrrml-compliance,passed,,
+YARRRMLTC-TGT-033,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-034,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-035,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-036,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-037,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-038,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-039,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-040,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-041,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-042,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-043,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-044,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-045,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-046,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TGT-047,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TGT-048,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-049,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-050,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-051,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-052,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-053,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TGT-054,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-017,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COLL-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-DT-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-011,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-GRAPH-012,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-GRAPH-013,yarrrml-compliance,failed,translation,TypeError: argument of type 'NoneType' is not a container or iterable
+YARRRMLTC-GRAPH-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-015,yarrrml-compliance,passed,,
+YARRRMLTC-GRAPH-016,yarrrml-compliance,passed,,
+YARRRMLTC-GRAPH-017,yarrrml-compliance,passed,,
+YARRRMLTC-GRAPH-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-GRAPH-019,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-001,yarrrml-compliance,passed,,
+YARRRMLTC-JOIN-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-JOIN-009,yarrrml-compliance,passed,,
+YARRRMLTC-JOIN-010,yarrrml-compliance,passed,,
+YARRRMLTC-LANG-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-LANG-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-LANG-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-LANG-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-MAP-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-MAP-002,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-MAP-003,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-MAP-004,yarrrml-compliance,failed,translation,TypeError: 'str' object does not support item assignment
+YARRRMLTC-MAP-005,yarrrml-compliance,failed,translation,TypeError: 'str' object does not support item assignment
+YARRRMLTC-MAP-006,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-MAP-007,yarrrml-compliance,passed,,
+YARRRMLTC-MAP-008,yarrrml-compliance,failed,translation,TypeError: argument of type 'NoneType' is not a container or iterable
+YARRRMLTC-MAP-009,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-PO-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-015,yarrrml-compliance,failed,translation,TypeError: 'int' object is not iterable
+YARRRMLTC-PO-016,yarrrml-compliance,failed,translation,TypeError: 'float' object is not iterable
+YARRRMLTC-PO-017,yarrrml-compliance,failed,translation,TypeError: 'bool' object is not iterable
+YARRRMLTC-PO-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-019,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-020,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-021,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-022,yarrrml-compliance,passed,,
+YARRRMLTC-PO-023,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-024,yarrrml-compliance,passed,,
+YARRRMLTC-PO-025,yarrrml-compliance,failed,translation,TypeError: 'float' object is not iterable
+YARRRMLTC-PO-026,yarrrml-compliance,failed,translation,TypeError: 'float' object is not iterable
+YARRRMLTC-PO-027,yarrrml-compliance,failed,translation,TypeError: 'float' object is not iterable
+YARRRMLTC-PO-028,yarrrml-compliance,passed,,
+YARRRMLTC-PO-029,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-030,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-031,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-032,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-033,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-034,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-PO-035,yarrrml-compliance,passed,,
+YARRRMLTC-PO-036,yarrrml-compliance,passed,,
+YARRRMLTC-PO-037,yarrrml-compliance,passed,,
+YARRRMLTC-SUBJ-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SUBJ-007,yarrrml-compliance,passed,,
+YARRRMLTC-SUBJ-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TERMT-001,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-002,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-003,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-004,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-005,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TERMT-007,yarrrml-compliance,failed,translation,AttributeError: 'list' object has no attribute 'popitem'
+YARRRMLTC-TERMT-008,yarrrml-compliance,failed,translation,AttributeError: 'list' object has no attribute 'popitem'
+YARRRMLTC-TERMT-009,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-TERMT-010,yarrrml-compliance,passed,,
+YARRRMLTC-TERMT-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-TERMT-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-015,yarrrml-compliance,failed,translation,AttributeError: 'list' object has no attribute 'replace'
+YARRRMLTC-FN-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-FN-017,yarrrml-compliance,failed,translation,AttributeError: 'list' object has no attribute 'replace'
+YARRRMLTC-COND-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-COND-011,yarrrml-compliance,passed,,
+YARRRMLTC-SC-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-003,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-006,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-015,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-016,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-017,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-018,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-019,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-020,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-021,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-022,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-023,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-024,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-SC-025,yarrrml-compliance,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-SC-026,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-SC-027,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-CONF-001,yarrrml-compliance,failed,translation,"TypeError: can only concatenate str (not ""NoneType"") to str"
+YARRRMLTC-CONF-002,yarrrml-compliance,passed,,
+YARRRMLTC-CONF-003,yarrrml-compliance,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-CONF-004,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-CONF-005,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-001,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-002,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-003,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EXT-004,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EXT-005,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EXT-006,yarrrml-compliance,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EXT-007,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-008,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-009,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-010,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-011,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-012,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-013,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EXT-014,yarrrml-compliance,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-overview,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-base-inverse,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-base-mapping,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-custom-prefixes,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-override-prefix,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-namespaces,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds1,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds1-sc,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-csv-keys,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-db,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-views-fields,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-logical-views-index,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-logical-views,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-logical-views-annotations,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-singletarget,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-st-shortcut,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-target-encoding-mode,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-mappings,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-mapping-without-source,spec-examples,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-EX-ds,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds-sc,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds2,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds2-sc,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds3,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds4,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-ds5,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-subject,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-subject2,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-subject-blank,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po2,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po2-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po3,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po3-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-po-types,spec-examples,failed,translation,TypeError: 'bool' object is not iterable
+YARRRMLTC-EX-po-inverse,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-datatype,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-datatype-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-datatype2,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-datatype2-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-datatype-map,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-lang,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-lang-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-lang2,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-lang2-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-lang-map,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ref-map,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ref-map-list,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ref-map-natural,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ref-map-inverse,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ref-map-sources,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-s,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-po,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-data,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-several,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-default,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-blank,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-graphs-null,spec-examples,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-EX-collections-long,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-collections,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-t,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-ts,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-tt,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-tts,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-oto,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-otts,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-otc,spec-examples,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-EX-fn,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-fn-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-fn-datatype,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-subject-fn,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-fn-recursive,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-fn-return,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-fn-return-sc,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-cond,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-cond2,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-cond-several,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-cond-object,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-sparql-target,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-EX-wot,spec-examples,failed,rule graph comparison,Different RML graph
+YARRRMLTC-EX-author,spec-examples,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLTC0000-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0001b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0002a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0002b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0003c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0004a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0005a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0006a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007e-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007f-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0007g-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0008a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0008b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0008c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0009a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0009b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0010a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0010b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0010c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0011b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0012a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0012b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0012e-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0013a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0015a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0019a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0020a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0021a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0022a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0022b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0022c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0022d-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0022e-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0023f-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0025a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0025c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0026a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0026b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0026c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0026d-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0027a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0027b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0027c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0028a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0028b-JSON,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLTC0028c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0029a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030d-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030e-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0030f-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0031a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0031b-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0031c-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC0032a,rml-coverage,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-RML-RMLTC0032d,rml-coverage,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-RML-RMLTC0033a-JSON,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0001a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0001b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0002b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0002c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0002d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0002e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0003,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLSTC0004a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0004b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0004c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0006a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLSTC0006b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0007a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0007b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0007c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLSTC0007d,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLSTC0008a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0008b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0011a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0011b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0011c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0011d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0011e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0012a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0012b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0012c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0012d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLSTC0012e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0001a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0001b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0001c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0001d,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTTC0001e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0001f,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002f,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002g,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002h,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002i,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002j,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002k,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002l,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002m,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002n,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002o,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTTC0002p,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002q,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0002r,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0003a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004f,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0004g,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0005a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0005b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0006b,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0006c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0006d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTTC0006e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0001a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0003a,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0003d,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0003e,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0004a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004f,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004k,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004l,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004n,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004o,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004p,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004q,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004r,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004s,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004t,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004u,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004v,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004w,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004x,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004y,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0004z,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005f,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005k,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005l,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005n,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005o,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005p,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005q,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005r,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005s,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005t,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005u,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005v,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005w,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005x,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005y,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0005z,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006f,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006k,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006l,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006n,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006p,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006q,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006r,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006s,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006t,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006u,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006v,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006w,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006x,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006y,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0006z,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLIOREGTC0012c,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLIOREGTC0012g,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0001-Alt,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0001-Bag,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0001-List,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0001-Seq,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0002-Bag,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0002-List,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0003-EB,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0003-EL,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0003-EL-BN,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0003-EL-Named,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0003-NELb,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0004-SM1,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTC-CC-0004-SM2,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTC-CC-0004-SM4,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTC-CC-0004-SM5,rml-coverage,failed,translation,"TypeError: string indices must be integers, not 'str'"
+YARRRMLTC-RML-RMLTC-CC-0005-App1,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0005-Car1,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT0,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT1,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT2,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT3,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT4,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0006-IT5,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0007-NES,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0008-ROMa,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0008-ROMb,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0010-Lista,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLTC-CC-0010-Listb,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0001-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0002-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0003-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0004-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0005-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0007-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0008-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0011-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0021-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0031-CSV,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLFNMLTC0032-CSV,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLFNMLTC0041-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0051-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0061-CSV,rml-coverage,failed,translation,AttributeError: 'dict' object has no attribute 'startswith'
+YARRRMLTC-RML-RMLFNMLTC0071-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0081-CSV,rml-coverage,failed,rule graph comparison,Different RML graph
+YARRRMLTC-RML-RMLFNMLTC0200,rml-coverage,failed,translation,TypeError: 'NoneType' object is not iterable
+YARRRMLTC-RML-RMLLVTC0000a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0000b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0000c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0001b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0001c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0001d,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0002a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0002b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0002c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0003a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0003b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0003c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0004a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0004b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0004c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0004d,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006d,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006e,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0006f,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0007a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0007b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0007c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0010a,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0010b,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0010c,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0010d,rml-coverage,failed,translation expectation,Unexpected rejection
+YARRRMLTC-RML-RMLLVTC0010e,rml-coverage,failed,translation expectation,Unexpected rejection

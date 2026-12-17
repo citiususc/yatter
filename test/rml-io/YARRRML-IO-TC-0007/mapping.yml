@@ -1,0 +1,9 @@
+targets:
+  output:
+    access: output.nq
+mappings:
+  person:
+    subjects:
+      - value: $(id)
+        targets: output
+        type: blank

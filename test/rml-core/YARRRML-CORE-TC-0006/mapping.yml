@@ -7,19 +7,18 @@ prefixes:
 mappings:
   venue:
     sources:
-    - access: http://localhost/example
-      type: mysql
-      credentials:
-        username: root
-        password: root
-      queryFormulation: mysql
-      query: >
+      - access: http://localhost/example
+        type: mysql
+        credentials:
+          username: root
+          password: root
+        referenceFormulation: sql2008query
+        iterator: >
           Select * from "Venue4"
-      referenceFormulation: csv
     subjects: "http://loc.example.com/city/$(city)"
     po:
-     - [a, schema:City]
-     - [wgs84_pos:lat,$(latitude)]
-     - [wgs84_pos:long, $(longtitude)]
-     - [geosp:onContinent, $(continent)]
-     - [gn:countryCode,$(country)]
+      - [a, schema:City]
+      - [wgs84_pos:lat, $(latitude)]
+      - [wgs84_pos:long, $(longtitude)]
+      - [geosp:onContinent, $(continent)]
+      - [gn:countryCode, $(country)]

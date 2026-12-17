@@ -1,0 +1,8 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#TriplesMap1> rml:predicateObjectMap [ rml:objectMap [ rml:constant "Gaston Lagaffe"@fr-BE ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:termType rml:BlankNode ] .
+

@@ -1,0 +1,26 @@
+sources:
+  mail:
+    viewOn: mail.csv~csv
+    fields:
+      who: $(who)
+      email: $(email)
+  v:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    leftJoin:
+      - parent: mail
+        condition: [$(name), $(who)]
+        fields:
+          email:
+            value: $(email)
+            fields:
+              x: $(email)
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+      - [foaf:mbox, $(email)]

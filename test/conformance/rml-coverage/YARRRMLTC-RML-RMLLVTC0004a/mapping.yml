@@ -1,0 +1,16 @@
+sources:
+  jsonView:
+    viewOn: jsonSource
+    fields:
+      name: $($.name)
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapPerson:
+    sources: jsonView
+    subjects: http://example.org/person/$(name)
+    predicateobjects:
+    - predicates: http://example.org/hasSequenceNumber
+      objects: $(#)

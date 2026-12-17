@@ -1,0 +1,10 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: 
+      value: $(id)
+      type: blank
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects: http://example.org/$(friend)~iri

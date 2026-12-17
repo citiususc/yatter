@@ -1,0 +1,10 @@
+mappings:
+  TriplesMap2:
+    sources:
+      access: companies.xml
+      referenceFormulation: xpath
+      iterator: /companies/company/departments/department/employees/employee
+    subjects: http://example.org/$(name)
+    predicateobjects:
+    - predicates: http://example.com/skill
+      objects: $(skills/skill)

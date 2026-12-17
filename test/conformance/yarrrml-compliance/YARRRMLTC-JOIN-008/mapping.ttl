@@ -1,0 +1,78 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "a.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#project_0> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ], [
+    rml:parentTriplesMap <#project_1> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ]
+  ] .
+
+<#person_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "b.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#project_0> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ], [
+    rml:parentTriplesMap <#project_1> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ]
+  ] .
+
+<#project_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "c.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+
+<#project_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "d.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+

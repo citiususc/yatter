@@ -1,0 +1,6 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, true]

@@ -1,0 +1,13 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  work:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    subjects: http://example.org/work/$(id)
+    predicateobjects:
+      - predicates: ex:createdBy
+        inversepredicates: ex:created
+        objects: $(foafprofile)~iri

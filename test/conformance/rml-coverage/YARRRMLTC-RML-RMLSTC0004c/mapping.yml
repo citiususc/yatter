@@ -1,0 +1,14 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends-NULL.csv
+      nullValues:
+      - ''
+      - 'NULL'
+      referenceFormulation: csv
+    subjects: http://example.org/$(id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $(age)

@@ -1,0 +1,18 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+
+<#person-source> rml:source [
+    a csvw:Table ;
+    rml:encoding rml:UTF-16 ;
+    rml:null "", "NULL" ;
+    csvw:dialect [
+      a csvw:Dialect ;
+      csvw:delimiter ";"
+    ] ;
+    csvw:url "data/person.csv"
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#person-source> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] .

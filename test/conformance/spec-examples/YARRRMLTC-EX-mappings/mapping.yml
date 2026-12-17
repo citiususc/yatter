@@ -1,0 +1,9 @@
+mappings:
+  person:
+    # Not in the spec: the keys that the example writes as `...`.
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+  project:
+    # Not in the spec: the keys that the example writes as `...`.
+    sources: data/project.csv~csv
+    subjects: http://example.org/project/$(id)

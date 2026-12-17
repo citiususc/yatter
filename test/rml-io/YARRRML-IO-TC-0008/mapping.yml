@@ -1,0 +1,10 @@
+targets:
+  output:
+    access: output.nq
+mappings:
+  person:
+    subjects:
+      - value: $(id)
+        targets: output
+    graphs:
+      - value: http://example.com/graph

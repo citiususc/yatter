@@ -1,4 +1,5 @@
 from .constants import *
+from .vocabulary import turtle_term
 
 
 def add_logical_targets(yarrrml_data, external_targets):
@@ -55,31 +56,32 @@ def generate_logical_target(target_yaml_data, id_target):
     if isinstance(target_yaml_data_list, dict):
         target_yaml_data_list = [target_yaml_data]
     for target_yaml_data in target_yaml_data_list:
-        logical_target = ["<" + id_target + "> a " + RML_LOGICAL_TARGET_CLASS + ";\n"]
+        logical_target = ["<" + id_target + "> a " + turtle_term(RML_LOGICAL_TARGET_CLASS) + ";\n"]
 
         access = target_yaml_data[YARRRML_ACCESS]
         if YARRRML_TYPE in target_yaml_data:
             output_type = target_yaml_data[YARRRML_TYPE]
         if YARRRML_SERIALIZATION in target_yaml_data:
-            format = "formats:" + YARRRML_OUTPUT_FORMAT[target_yaml_data[YARRRML_SERIALIZATION]]
+            format = FORMATS_TERM_PREFIX + YARRRML_OUTPUT_FORMAT[target_yaml_data[YARRRML_SERIALIZATION]]
         if YARRRML_COMPRESSION in target_yaml_data:
-            compression = "comp:" + target_yaml_data[YARRRML_COMPRESSION]
+            compression = COMPRESSION_TERM_PREFIX + target_yaml_data[YARRRML_COMPRESSION]
 
-        logical_target.append("\t " + RML_TARGET + " [\n\t\t")
+        logical_target.append("\t " + turtle_term(RML_TARGET) + " [\n\t\t")
 
-        if output_type == "sparql":
-            logical_target.append("sd:endpoint <" + access + ">;\n\t\tsd:supportedLanguage sd:SPARQL11Update\n\t];\n")
-        elif output_type == "dcat":
-            logical_target.append("a dcat:Dataset;\n\t\tdcat:dataDump <" + access + ">\n\t];\n")
+        if output_type == YARRRML_TARGET_SPARQL:
+            target_description = turtle_term(SPARQL_ENDPOINT) + " <" + access + ">;\n\t\t" + turtle_term(SPARQL_SUPPORTED_LANGUAGE) + " " + turtle_term(SPARQL_11_UPDATE)
+        elif output_type == YARRRML_TARGET_DCAT:
+            target_description = "a " + turtle_term(DCAT_DATASET) + ";\n\t\t" + turtle_term(DCAT_DATA_DUMP) + " <" + access + ">"
         else:
-            logical_target.append("a void:Dataset;\n\t\tvoid:dataDump <" + access + ">\n\t];\n")
+            target_description = "a " + turtle_term(VOID_DATASET) + ";\n\t\t" + turtle_term(VOID_DATA_DUMP) + " <" + access + ">"
+        logical_target.append(target_description + "\n\t];\n")
 
         if format:
-            logical_target.append("\t " + RML_SERIALIZATION + " " + format + ";")
+            logical_target.append("\t " + turtle_term(RML_SERIALIZATION) + " " + format + ";")
         else:
-            logical_target.append("\t " + RML_SERIALIZATION + " formats:N-Quads;")
+            logical_target.append("\t " + turtle_term(RML_SERIALIZATION) + " " + turtle_term(FORMATS_NQUADS) + ";")
 
         if compression:
-            logical_target.append("\n\t " + RML_COMPRESSION + " " + compression + ";")
+            logical_target.append("\n\t " + turtle_term(RML_COMPRESSION) + " " + compression + ";")
         logical_targets.append("".join(logical_target)[0:-1] + ".\n\n")
     return logical_targets

@@ -1,0 +1,10 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  dataset:
+    subjects: ex:persons
+    predicateobjects:
+      - [a, ex:Dataset]
+      - [ex:title, Persons]

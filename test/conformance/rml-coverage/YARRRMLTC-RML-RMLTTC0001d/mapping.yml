@@ -1,0 +1,20 @@
+targets:
+  TargetDump1:
+    serialization: nquads
+    access: ./dump1.nq
+    root: cwd
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: http://example.org/$($.id)
+    graphs:
+      value: http://example.org/PeopleGraph
+      targets: TargetDump1
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $($.age)

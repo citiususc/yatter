@@ -1,0 +1,71 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://rules.test/mapping.ttl#triplesMapPerson> rml:logicalSource <http://rules.test/mapping.ttl#csvView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+                    rml:reference "birthyear" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template "http://example.org/person/{csv2Id}/item/{jsonItem}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{csv2Id}" ;
+            rml:termType rml:IRI ] .
+
+<http://rules.test/mapping.ttl#additionalCsvSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people2.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#additionalCsvView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "id" ;
+            rml:reference "id" ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#additionalCsvSource> .
+
+<http://rules.test/mapping.ttl#csvSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#csvView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "birthyear" ;
+            rml:reference "birthyear" ] ;
+    rml:leftJoin [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName "jsonItem" ;
+                    rml:reference "item" ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference "name" ] ;
+                    rml:parentMap [ rml:reference "name" ] ] ;
+            rml:parentLogicalView <http://rules.test/mapping.ttl#jsonView> ],
+        [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName "csv2Id" ;
+                    rml:reference "id" ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference "name" ] ;
+                    rml:parentMap [ rml:reference "name" ] ] ;
+            rml:parentLogicalView <http://rules.test/mapping.ttl#additionalCsvView> ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#csvSource> .
+
+<http://rules.test/mapping.ttl#jsonSource> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#jsonView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "item" ;
+            rml:reference "$.items[*]" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#jsonSource> .
+

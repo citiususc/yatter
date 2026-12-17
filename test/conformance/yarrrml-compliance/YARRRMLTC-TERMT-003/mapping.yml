@@ -1,0 +1,12 @@
+targets:
+  t: dump.nq
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+        graphs:
+          value: http://example.org/g
+          targets: t

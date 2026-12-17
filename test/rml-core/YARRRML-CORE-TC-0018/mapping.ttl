@@ -1,0 +1,120 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix mail: <http://example.com/mail#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://www.example.com/> .
+
+<#source1> a rml:LogicalSource ;
+	rml:source [
+		a rml:FilePath ;
+		rml:path "example.csv" ;
+		rml:root rml:MappingDirectory
+	] ;
+	rml:referenceFormulation rml:CSV .
+
+<#FromToMaps> a rml:TriplesMap ;
+	rml:logicalSource <#source1> ;
+	rml:subjectMap [
+		rml:template "http://www.example.com/note/{@id}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant rdf:type
+		] ;
+		rml:objectMap [
+			rml:constant mail:Note
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant mail:when
+		] ;
+		rml:objectMap [
+			rml:template "{@year}-{@month}-{@day}" ;
+			rml:termType rml:Literal ;
+			rml:datatypeMap [
+				rml:constant xsd:date
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant mail:from
+		] ;
+		rml:objectMap [
+			rml:reference "from"
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant mail:to
+		] ;
+		rml:objectMap [
+			rml:reference "to"
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant mail:heading
+		] ;
+		rml:objectMap [
+			rml:reference "heading"
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant mail:body
+		] ;
+		rml:objectMap [
+			rml:reference "body"
+		]
+	] .
+
+<#DateTime> a rml:TriplesMap ;
+	rml:logicalSource <#source1> ;
+	rml:subjectMap [
+		rml:template "http://www.example.com/DateTime/{@year}{@month}{@day}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant rdf:type
+		] ;
+		rml:objectMap [
+			rml:constant ex:DateTime
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:day
+		] ;
+		rml:objectMap [
+			rml:template "--{@day}" ;
+			rml:termType rml:Literal ;
+			rml:datatypeMap [
+				rml:constant xsd:gDay
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:month
+		] ;
+		rml:objectMap [
+			rml:template "--{@month}" ;
+			rml:termType rml:Literal ;
+			rml:datatypeMap [
+				rml:constant xsd:gMonth
+			]
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:year
+		] ;
+		rml:objectMap [
+			rml:reference "@year" ;
+			rml:datatypeMap [
+				rml:constant xsd:gYear
+			]
+		]
+	] .

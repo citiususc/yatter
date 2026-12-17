@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008query
+      iterator: SELECT ('Student' || ID) AS StudentId, ID, Name FROM student
+    subjects:
+      value: $(studentid)
+      type: blank
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(name)

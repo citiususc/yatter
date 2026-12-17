@@ -1,0 +1,22 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .

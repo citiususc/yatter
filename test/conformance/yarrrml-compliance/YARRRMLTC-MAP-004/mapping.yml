@@ -1,0 +1,9 @@
+sources:
+  a: a.csv~csv
+  b: b.csv~csv
+mappings:
+  person:
+    sources: [a, b]
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

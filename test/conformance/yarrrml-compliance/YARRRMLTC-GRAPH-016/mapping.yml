@@ -1,0 +1,16 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+        graphs: ex:$(projectID)
+  project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)

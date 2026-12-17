@@ -1,0 +1,31 @@
+targets:
+  TargetDump3:
+    serialization: nquads
+    access: ./dump3.nq
+    root: cwd
+  TargetDump1:
+    serialization: nquads
+    access: ./dump1.nq
+    root: cwd
+  TargetDump2:
+    serialization: nquads
+    access: ./dump2.nq
+    root: cwd
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects:
+      value: http://example.org/$($.id)
+      targets: TargetDump3
+    predicateobjects:
+    - predicates:
+        value: http://xmlns.com/foaf/0.1/name
+        targets: TargetDump1
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects:
+        value: $($.age)
+        targets: TargetDump2

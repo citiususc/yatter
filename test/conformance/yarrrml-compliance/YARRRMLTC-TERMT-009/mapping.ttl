@@ -1,0 +1,37 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#t>, [
+      a rml:LogicalTarget ;
+      rml:serialization formats:N-Quads ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "b.nq" ;
+        rml:root rml:MappingDirectory
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+<#t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .

@@ -1,0 +1,12 @@
+mappings:
+  TriplesMap1:
+    subjects: http://example.com/Gaston
+    predicateobjects:
+    - predicates: http://www.w3.org/2000/01/rdf-schema#label
+      objects:
+        function: http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase
+        parameters:
+        - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+          value: Gaston Lagaffe
+        return: http://users.ugent.be/~bjdmeest/function/grel.ttl#stringOut
+        language: fr-BE

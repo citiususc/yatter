@@ -1,0 +1,10 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: persons.json
+      referenceFormulation: jsonpath
+      iterator: $.persons[*]
+    subjects: http://example.com/Person/$($.ID)/$($.Name)/$($.DateOfBirth)
+    predicateobjects:
+    - predicates: http://example.com/BirthDay
+      objects: $($.DateOfBirth)

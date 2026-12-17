@@ -1,0 +1,59 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:worksFor ] ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap <#internalProject> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "organisationID" ] ;
+        rml:parentMap [ rml:reference "organisationID" ]
+      ], [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "ID" ]
+      ]
+    ], [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap <#partnerProject> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "organisationID" ] ;
+        rml:parentMap [ rml:reference "organisationID" ]
+      ], [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "ID" ]
+      ]
+    ]
+  ] .
+
+<#internalProject> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/internal-project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{organisationID}/{ID}" ] .
+
+<#partnerProject> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/partner-project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{organisationID}/{ID}" ] .

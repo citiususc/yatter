@@ -1,0 +1,37 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rml-fn:escape ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant rml-fn:toUpperCase ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant rml-fn:input ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ]
+            ]
+          ]
+        ], [
+          rml:parameterMap [ rml:constant rml-fn:mode ] ;
+          rml:inputValueMap [ rml:constant "html" ]
+        ]
+      ]
+    ]
+  ] .

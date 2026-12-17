@@ -1,0 +1,11 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: 
+      function: grel:string_trim
+      parameters:
+        - [grel:valueParam, " http://example.org/$(id) "]
+    po:
+      - [a, foaf:Person]

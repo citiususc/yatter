@@ -1,0 +1,14 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "/companies/company/departments" ;
+            rml:referenceFormulation rml:XPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "companies.xml" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "department/name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:department ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{../@id}" ;
+            rml:termType rml:IRI ] .
+

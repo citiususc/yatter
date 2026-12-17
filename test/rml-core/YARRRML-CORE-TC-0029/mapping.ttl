@@ -1,0 +1,7 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+	rml:subjectMap [
+		rml:reference "id" ;
+		rml:termType rml:BlankNode
+	] .

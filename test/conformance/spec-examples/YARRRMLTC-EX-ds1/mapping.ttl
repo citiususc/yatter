@@ -1,0 +1,13 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person-source> rml:source [
+    a rml:FilePath ;
+    rml:path "data/person.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$" .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#person-source> ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .

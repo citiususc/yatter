@@ -1,0 +1,11 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: schema:age
+        objects:
+          - value: $(age)
+            datatype: xsd:integer
+          - value: $(age)
+            datatype: xsd:string

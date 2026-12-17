@@ -1,0 +1,11 @@
+sources:
+  s:
+    type: localfile
+    access: data.csv
+    referenceFormulation: csv
+mappings:
+  person:
+    sources: s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

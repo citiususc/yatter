@@ -1,0 +1,48 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [
+      rml:constant <http://example.org/worksFor> ;
+      rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant grel:string_contains ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant grel:valueParam ] ;
+            rml:inputValueMap [ rml:reference "name" ]
+          ], [
+            rml:parameterMap [ rml:constant grel:string_sub ] ;
+            rml:inputValueMap [ rml:constant "a" ]
+          ]
+        ]
+      ]
+    ] ;
+    rml:objectMap [
+      rml:parentTriplesMap <#project> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "ID" ]
+      ]
+    ]
+  ] .
+
+<#project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .

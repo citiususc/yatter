@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: 
+      access: jdbc:oracle:thin:@localhost:1521/example
+      type: oracle
+      iterator: SELECT ID FROM PERSON
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

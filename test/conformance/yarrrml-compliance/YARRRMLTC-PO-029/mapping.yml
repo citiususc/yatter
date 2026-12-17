@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - p: foaf:homepage
+        o:
+          value: http://example.org/$(path)
+          type: unsafeiri

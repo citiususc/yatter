@@ -1,0 +1,10 @@
+prefixes:
+  my-vocab: http://example.org/my-vocab/
+  v2.core: http://example.org/v2.core/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [my-vocab:p, x]
+      - [v2.core:p, x]

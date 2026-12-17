@@ -1,0 +1,14 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008query
+      iterator: SELECT student.ID, student.Name FROM student
+    subjects: http://example.com/$(ID)/$(Name)
+    predicateobjects:
+    - predicates: http://example.com/id
+      objects: $(ID)

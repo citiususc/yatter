@@ -1,0 +1,11 @@
+mappings:
+  person:
+    s:
+      value: http://example.com/person
+    po:
+      - p:
+          - value: http://example.com/value
+        o:
+          - value: $(value)
+            datatype:
+              value: http://types.example/$(type)

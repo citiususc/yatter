@@ -1,0 +1,27 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://example.org/rules/#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$"
+  ] ;
+  rml:baseIRI <http://example.org/people/> ;
+  rml:subjectMap [ rml:reference "$.id" ] .
+
+<http://example.org/rules/#project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/project.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$"
+  ] ;
+  rml:baseIRI <http://example.org/projects/> ;
+  rml:subjectMap [ rml:reference "$.id" ] .

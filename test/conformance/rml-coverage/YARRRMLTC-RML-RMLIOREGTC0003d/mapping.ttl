@@ -1,0 +1,17 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "/ex:students/ex:student" ;
+            rml:referenceFormulation [ a rml:XPathReferenceFormulation ;
+                    rml:namespace [ a rml:Namespace ;
+                            rml:namespacePrefix "ex" ;
+                            rml:namespaceURL "http://example.org/" ] ] ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.xml" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "ex:Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{ex:Name}" ;
+            rml:termType rml:IRI ] .
+

@@ -1,0 +1,63 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<#student> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath ;
+			rml:path "Student.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:template "http://example.com/resource/student_{ID}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant foaf:name
+		] ;
+		rml:objectMap [
+			rml:reference "Name"
+		]
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant <http://example.com/ontology/practises>
+		] ;
+		rml:objectMap [
+			rml:parentTriplesMap <#sport> ;
+			rml:joinCondition [
+				rml:childMap [
+					rml:reference "Sport"
+				] ;
+				rml:parentMap [
+					rml:reference "Name"
+				]
+			]
+		]
+	] .
+
+<#sport> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath ;
+			rml:path "Sport.csv" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:CSV
+	] ;
+	rml:subjectMap [
+		rml:template "http://example.com/resource/sport_{ID}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant rdfs:label
+		] ;
+		rml:objectMap [
+			rml:reference "Name"
+		]
+	] .

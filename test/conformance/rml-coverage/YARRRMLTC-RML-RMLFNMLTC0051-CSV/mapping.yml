@@ -1,0 +1,23 @@
+mappings:
+  Person_Mapping:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects:
+        function: http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase
+        parameters:
+        - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+          value:
+            function: http://users.ugent.be/~bjdmeest/function/grel.ttl#string_replace
+            parameters:
+            - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+              value: $(Name)
+            - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#param_find
+              value: ' '
+            - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#param_replace
+              value: '-'
+            return: http://users.ugent.be/~bjdmeest/function/grel.ttl#stringOut
+        return: http://users.ugent.be/~bjdmeest/function/grel.ttl#stringOut

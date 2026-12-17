@@ -1,0 +1,13 @@
+mappings:
+  station:
+    sources:
+      access: http://api.irail.be/stations?format=json
+      type: wot
+      contentType: application/json
+      operationType: read
+      security: none
+      referenceFormulation: jsonpath
+      iterator: $.station[*]
+    subjects: http://example.org/station/$($.id)
+    predicateobjects:
+      - [schema:name, $($.name)]

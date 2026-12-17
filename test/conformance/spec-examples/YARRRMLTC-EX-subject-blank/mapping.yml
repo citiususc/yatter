@@ -1,0 +1,6 @@
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects:
+      value: $($.id)
+      type: blank

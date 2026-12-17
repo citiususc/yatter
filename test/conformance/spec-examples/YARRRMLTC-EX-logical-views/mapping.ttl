@@ -1,0 +1,66 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#csv-view> ;
+  rml:subjectMap [ rml:template "http://example.org/person/{nameCsv}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:birthYear ] ;
+    rml:objectMap [
+      rml:reference "birthyear" ;
+      rml:datatypeMap [ rml:constant xsd:gYear ]
+    ]
+  ], [
+    rml:predicateMap [ rml:constant ex:email ] ;
+    rml:objectMap [ rml:reference "email" ]
+  ] .
+
+<#csv-view> rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "birthyear" ;
+    rml:reference "birthyear"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "nameCsv" ;
+    rml:reference "name"
+  ] ;
+  rml:leftJoin [
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "email" ;
+      rml:reference "email"
+    ] ;
+    rml:parentLogicalView <#json-view> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "nameCsv" ] ;
+      rml:parentMap [ rml:reference "nameJson" ]
+    ]
+  ] .
+
+<#json-view> rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "email" ;
+    rml:reference "$.email"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "nameJson" ;
+    rml:reference "$.name"
+  ] .

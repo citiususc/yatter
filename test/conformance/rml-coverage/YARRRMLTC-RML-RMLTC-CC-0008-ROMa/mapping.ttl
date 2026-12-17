@@ -1,0 +1,18 @@
+@prefix ex: <http://example.com/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:referenceFormulation rml:CSV ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.csv" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:gather ( [ rml:joinCondition [ rml:childMap [ rml:reference "Sport" ] ;
+                                        rml:parentMap [ rml:reference "Sport" ] ] ;
+                                rml:parentTriplesMap <#TriplesMap1> ] ) ;
+                    rml:gatherAs rdf:List ;
+                    rml:reference "ID" ;
+                    rml:termType rml:BlankNode ] ;
+            rml:predicateMap [ rml:constant ex:sameSportAs ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/Student/{ID}/{Name}" ;
+            rml:termType rml:IRI ] .
+

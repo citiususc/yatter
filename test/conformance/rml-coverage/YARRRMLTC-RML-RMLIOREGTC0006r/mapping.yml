@@ -1,0 +1,37 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008query
+      iterator: "\n       SELECT Student.ID as ID,\n              Student.FirstName as FirstName,\n              Student.LastName as LastName,\n              Sport.Description as Description,\n              Sport.ID as Sport_ID\n       FROM Student,Sport,Student_Sport\n       WHERE Student.ID = Student_Sport.ID_Student\n       AND Sport.ID = Student_Sport.ID_Sport;\n       "
+    subjects: http://example.com/$(ID)/$(FirstName);$(LastName)
+    predicateobjects:
+    - predicates: http://example.com/id
+      objects: $(ID)
+    - predicates: http://example.com/firstName
+      objects: $(FirstName)
+    - predicates: http://example.com/lastName
+      objects: $(LastName)
+    - predicates: http://example.com/plays
+      objects:
+        value: http://example.com/$(Sport_ID)/$(Description)
+        type: iri
+  TriplesMap2:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008query
+      iterator: "\n       SELECT * FROM Sport ;\n       "
+    subjects: http://example.com/$(ID)/$(Description)
+    predicateobjects:
+    - predicates: http://example.com/id
+      objects: $(ID)
+    - predicates: http://example.com/description
+      objects: $(Description)

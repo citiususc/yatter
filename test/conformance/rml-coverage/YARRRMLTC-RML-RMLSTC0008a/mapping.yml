@@ -1,0 +1,25 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.json
+      encoding: utf-8
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $($.age)
+  TriplesMap2:
+    sources:
+      access: Friends2.json
+      encoding: utf-8
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $($.age)

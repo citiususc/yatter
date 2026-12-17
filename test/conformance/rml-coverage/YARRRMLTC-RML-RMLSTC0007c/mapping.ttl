@@ -1,0 +1,17 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap> rml:logicalSource [ rml:iterator "//Friends/Character" ;
+            rml:referenceFormulation rml:XPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "Friends.xml" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "age/text()" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ],
+        [ rml:objectMap [ rml:reference "name/text()" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{@id}" ;
+            rml:termType rml:IRI ] .
+

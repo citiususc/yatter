@@ -1,24 +1,32 @@
-@prefix rml: <http://w3id.org/rml/>.
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
-@prefix ex:  <http://example.com/ns#>.
-@base        <http://example.com/>.
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.com/ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
-<map1> a rml:TriplesMap;
-    rml:logicalSource [
-        rml:source "data.json" ;
-        rml:referenceFormulation rml:JSONPath ;
-        rml:iterator "$.*" ;
-    ] ;
-
-    rml:subjectMap [
-        rml:template "e/{$.id}" ;
-    ] ;
-
-    rml:predicateObjectMap [
-        rml:predicate ex:with ;
-        rml:objectMap [
-            rml:gather ( [ rml:reference "$.values.*" ; ] ) ;
-            rml:gatherAs rdf:Seq ;
-        ] ;
-    ] ;
-.
+<#map1> a rml:TriplesMap ;
+	rml:logicalSource [
+		a rml:LogicalSource ;
+		rml:source [
+			a rml:FilePath ;
+			rml:path "data.json" ;
+			rml:root rml:MappingDirectory
+		] ;
+		rml:referenceFormulation rml:JSONPath ;
+		rml:iterator "$.*"
+	] ;
+	rml:baseIRI <http://example.com/> ;
+	rml:subjectMap [
+		rml:template "e/{$.id}"
+	] ;
+	rml:predicateObjectMap [
+		rml:predicateMap [
+			rml:constant ex:with
+		] ;
+		rml:objectMap [
+			rml:gatherAs rdf:Seq ;
+			rml:gather (
+				[
+					rml:reference "$.values.*"
+				]
+			)
+		]
+	] .

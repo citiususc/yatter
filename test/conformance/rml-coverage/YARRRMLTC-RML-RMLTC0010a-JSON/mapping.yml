@@ -1,0 +1,10 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: country_info.json
+      referenceFormulation: jsonpath
+      iterator: $.countries[*]
+    subjects: http://example.com/$($['Country Code'])
+    predicateobjects:
+    - predicates: http://example.com/name
+      objects: $($.Name)

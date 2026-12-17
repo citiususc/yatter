@@ -1,0 +1,198 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <https://www.w3.org/ns/activitystreams#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://creativecommons.org/ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/csvw#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://commontag.org/ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/dc/terms/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/dc/elements/1.1/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/dcat#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/dc/terms/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/dqv#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <https://www.w3.org/ns/duv#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://xmlns.com/foaf/0.1/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/goodrelations/v1#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2003/g/data-view#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2002/12/cal/icaltzd#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/json-ld#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/ldp#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/ma-ont#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/oa#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/odrl/2/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://ogp.me/ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/org#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2002/07/owl#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/prov#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/linked-data/cube#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/1999/02/22-rdf-syntax-ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/rdfa#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2000/01/rdf-schema#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://purl.org/stuff/rev#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2007/rif#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/r2rml#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://schema.org/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [
+      rml:constant <http://www.w3.org/ns/sparql-service-description#p>
+    ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://rdfs.org/sioc/ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2004/02/skos/core#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2008/05/skos-xl#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/sosa/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/ns/ssn/p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2006/time#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://rdf.data-vocabulary.org/#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2006/vcard/ns#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://rdfs.org/ns/void#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2007/05/powder#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2007/05/powder-s#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/1999/xhtml/vocab#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/XML/1998/namespacep> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://www.w3.org/2001/XMLSchema#p> ] ;
+    rml:objectMap [ rml:constant "x" ]
+  ] .

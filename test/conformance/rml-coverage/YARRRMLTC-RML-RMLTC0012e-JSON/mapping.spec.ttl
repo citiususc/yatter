@@ -1,0 +1,19 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#triplesMapPerson> rml:logicalSource <http://rules.test/mapping.ttl#jsonSource> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.firstName" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :firstName ] ],
+        [ rml:objectMap [ rml:reference "$.lastName" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :lastName ] ] ;
+    rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+<http://rules.test/mapping.ttl#jsonSource> rml:iterator "$[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+

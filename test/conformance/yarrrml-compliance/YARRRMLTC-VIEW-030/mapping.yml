@@ -1,0 +1,21 @@
+sources:
+  t:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+    annotations:
+      - unique: id
+  v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - foreignKey: id
+        targetView: t
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

@@ -1,0 +1,36 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}/item/{item.#}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "$.id"
+  ], [
+    a rml:IterableField ;
+    rml:fieldName "item" ;
+    rml:iterator "$.items[*]" ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ]
+  ] .

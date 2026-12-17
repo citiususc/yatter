@@ -1,0 +1,17 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+      - [a, foaf:Person]
+      - [ex:page, ex:$($.id)]
+      - [foaf:homepage, ex:$($.id)~iri]
+      - [ex:active, true]
+      - predicates: ex:address
+        objects:
+          value: $($.address_id)
+          type: blank

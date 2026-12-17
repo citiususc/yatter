@@ -1,0 +1,46 @@
+mappings:
+  LinkMap_1_2:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: student_sport
+    subjects: http://example.com/student/$(id_student)
+    predicateobjects:
+    - predicates: http://example.com/plays
+      objects:
+        value: http://example.com/sport/$(id_sport)
+        type: iri
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: student
+    subjects: http://example.com/student/$(id)
+    predicateobjects:
+    - predicates: http://example.com/firstName
+      objects: $(firstname)
+    - predicates: http://example.com/lastName
+      objects: $(lastname)
+  TriplesMap2:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: sport
+    subjects: http://example.com/sport/$(id)
+    predicateobjects:
+    - predicates: http://example.com/description
+      objects: $(description)
+    - predicates: http://example.com/id
+      objects: $(id)

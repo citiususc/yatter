@@ -1,0 +1,17 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:referenceFormulation rml:CSV ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.csv" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:name ] ;
+            rml:predicateMap [ rml:functionExecution [ rml:functionMap [ rml:constant idlab-fn:toUpperCaseURL ] ;
+                            rml:input [ rml:inputValueMap [ rml:reference "url" ;
+                                            rml:termType rml:Literal ] ;
+                                    rml:parameterMap [ rml:constant idlab-fn:_str ] ] ] ;
+                    rml:returnMap [ rml:constant idlab-fn:_stringOut ] ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{Name}" ;
+            rml:termType rml:IRI ] .
+

@@ -1,0 +1,9 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+	rml:subjectMap [
+		rml:reference "id" ;
+		rml:graphMap [
+			rml:constant <http://example.com/graph>
+		]
+	] .

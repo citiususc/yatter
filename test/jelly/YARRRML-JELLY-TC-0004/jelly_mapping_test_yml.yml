@@ -4,6 +4,8 @@ prefixes:
   dbo: http://dbpedia.org/ontology/
   grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
 
+ruleBase: http://example.com/ns
+
 mappings:
   people:
     sources:
@@ -28,11 +30,8 @@ mappings:
       - p: e:appearsIn
         o:
           mapping: episode
-          condition:
-            function: equal
-            parameters:
-              - [str1, $(debut episode), s]
-              - [str2, $(number), o]
+          conditions:
+            - [$(debut episode), $(number)]
         g: ex:Episodes
   episode:
     sources:

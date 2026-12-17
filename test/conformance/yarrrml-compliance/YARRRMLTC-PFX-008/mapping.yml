@@ -1,0 +1,8 @@
+prefixes:
+  "true": http://example.org/true/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [true:p, x]

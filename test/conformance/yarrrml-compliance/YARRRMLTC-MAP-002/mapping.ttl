@@ -1,0 +1,9 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<#dataset> a rml:TriplesMap ;
+  rml:subjectMap [ rml:constant <http://example.org/persons> ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:constant "Persons" ]
+  ] .

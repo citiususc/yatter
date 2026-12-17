@@ -1,0 +1,28 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
+
+<#rules> a void:Dataset ;
+  dc:contributor [
+    a foaf:Person ;
+    rdfs:label "Jane Doe" ;
+    foaf:homepage <https://janedoe.com>
+  ], [
+    a foaf:Person ;
+    rdfs:label "John Doe" ;
+    foaf:mbox <mailto:john@doe.com>
+  ], <http://example.org/alice#me> ;
+  void:exampleResource <#person> .

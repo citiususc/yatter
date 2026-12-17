@@ -1,25 +1,15 @@
-__author__ = "David Chaves-Fraga"
-__credits__ = ["David Chaves-Fraga"]
+from pathlib import Path
 
-__license__ = "Apache-2.0"
-__maintainer__ = "David Chaves-Fraga"
-__email__ = "david.chaves@upm.es"
+from rdflib import Graph
 
-
-import os
-from ruamel.yaml import YAML
 import yatter
-from rdflib.graph import Graph
-from rdflib import compare
+from yatter.constants import RML
 
 
 def test_yarrrml_fnml_tc_0001():
-    expected_mapping = Graph()
-    expected_mapping.parse(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'mapping.ttl'), format="ttl")
+    directory = Path(__file__).parent
+    actual = yatter.translate(yatter.load_mapping(directory / "mapping.yml"))
 
-    translated_mapping = Graph()
-    yaml = YAML(typ='safe', pure=True)
-    mapping_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'mapping.yml')
-    translated_mapping.parse(data=yatter.translate(yaml.load(open(mapping_path))), format="ttl")
-
-    assert compare.isomorphic(expected_mapping, translated_mapping)
+    assert actual == (directory / "mapping.ttl").read_text(encoding="utf-8")
+    graph = Graph().parse(data=actual, format="turtle")
+    assert list(graph.objects(None, RML.functionExecution))

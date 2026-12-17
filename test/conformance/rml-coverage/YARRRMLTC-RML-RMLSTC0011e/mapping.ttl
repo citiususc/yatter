@@ -1,0 +1,14 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "$.companies[*].departments[*].employees[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "companies.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.skills[*]" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:skill ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{$.name}" ;
+            rml:termType rml:IRI ] .
+

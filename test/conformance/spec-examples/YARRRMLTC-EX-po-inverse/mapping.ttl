@@ -1,0 +1,35 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#work> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/work/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:createdBy ] ;
+    rml:objectMap [
+      rml:reference "foafprofile" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+<#work_inverse_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:reference "foafprofile" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:created ] ;
+    rml:objectMap [ rml:template "http://example.org/work/{id}" ]
+  ] .

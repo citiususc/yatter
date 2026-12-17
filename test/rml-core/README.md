@@ -1,17 +1,12 @@
-# RML Core
+# RML-Core
 
-These cases cover common mapping constructs and source formats in YARRRML-to-RML translation.
+Cases 0001–0012 cover sources, joins, term maps, and mapping merges.
+Cases 0013–0028 adapt the R2RML forward tests in order, replacing table and query
+sources with CSV. A separate test compares their shared mapping components with
+the R2RML cases.
 
-| Test case | What it covers |
-| --- | --- |
-| `YARRRML-CORE-TC-0001` | CSV source mapping, based on R2RML YARRRMLTC-0001. |
-| `YARRRML-CORE-TC-0002` | XML source mapping, based on R2RML YARRRMLTC-0002. |
-| `YARRRML-CORE-TC-0003` | MySQL source mapping, based on R2RML YARRRMLTC-0003. |
-| `YARRRML-CORE-TC-0004` | JSON source mapping, based on R2RML YARRRMLTC-0005. |
-| `YARRRML-CORE-TC-0005` | MySQL source with an external source description. |
-| `YARRRML-CORE-TC-0006` | MySQL source with an internal source description. |
-| `YARRRML-CORE-TC-0007` | CSV source with datatype handling. |
-| `YARRRML-CORE-TC-0008` | Merging mappings by TriplesMap identifier. |
-| `YARRRML-CORE-TC-0009` | Positive-integer datatype on a constant object. |
-| `YARRRML-CORE-TC-0010` | Class and property maps with a default subject. |
-| `YARRRML-CORE-TC-0011` | GeoSPARQL point geometry with a WKT literal. |
+Cases 0029 and 0030 cover a blank-node subject and a subject map with a graph.
+Each forward translation case compares the complete Turtle text.
+
+Cases INV-0001–INV-0006 adapt the R2RML inverse tests, including the invalid
+mapping case.

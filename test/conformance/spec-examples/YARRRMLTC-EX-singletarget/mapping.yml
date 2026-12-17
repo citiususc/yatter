@@ -1,0 +1,13 @@
+targets:
+  person-target:
+    access: data/dump.ttl.gz
+    serialization: turtle
+    compression: gzip
+
+# Not in the spec: a mapping that uses the example.
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: person-target

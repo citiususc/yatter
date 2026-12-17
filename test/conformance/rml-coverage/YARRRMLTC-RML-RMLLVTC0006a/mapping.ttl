@@ -1,0 +1,52 @@
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#triplesMapPerson> rml:logicalSource <#csvView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+                    rml:reference "birthyear" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template "http://example.org/person/{name}/item/{jsonItem}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{name}" ;
+            rml:termType rml:IRI ] .
+
+<#csvSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<#csvView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "birthyear" ;
+            rml:reference "birthyear" ] ;
+    rml:leftJoin [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName "jsonItem" ;
+                    rml:reference "item" ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference "name" ] ;
+                    rml:parentMap [ rml:reference "name" ] ] ;
+            rml:parentLogicalView <#jsonView> ] ;
+    rml:viewOn <#csvSource> .
+
+<#jsonSource> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<#jsonView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "item" ;
+            rml:reference "$.items[*]" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ] ;
+    rml:viewOn <#jsonSource> .
+

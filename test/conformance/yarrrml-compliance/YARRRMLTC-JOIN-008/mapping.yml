@@ -1,0 +1,14 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: [a.csv~csv, b.csv~csv]
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+  project:
+    sources: [c.csv~csv, d.csv~csv]
+    subjects: http://example.org/project/$(ID)

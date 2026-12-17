@@ -1,0 +1,7 @@
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+    predicateobjects:
+      - [a, foaf:Person]
+      - [foaf:name, $(name)]

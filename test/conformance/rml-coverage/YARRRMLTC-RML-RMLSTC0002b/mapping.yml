@@ -1,0 +1,13 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.json.gz
+      compression: gzip
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $($.age)

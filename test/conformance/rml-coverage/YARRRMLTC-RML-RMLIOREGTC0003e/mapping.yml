@@ -1,0 +1,13 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.xml
+      root: cwd
+      referenceFormulation: xpath
+      iterator: /persons/person
+    subjects: http://example.com/$(@fname);$(@lname)
+    predicateobjects:
+    - predicates: a
+      objects: http://xmlns.com/foaf/0.1/Person
+    - predicates: http://example.com/owes
+      objects: $(@amount)

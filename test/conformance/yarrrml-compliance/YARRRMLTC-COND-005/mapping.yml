@@ -1,0 +1,10 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    condition:
+      parameters:
+        - [str1, $(name)]
+        - [str2, alice]
+    po:
+      - [foaf:name, $(name)]

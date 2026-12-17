@@ -1,0 +1,31 @@
+@prefix ex: <http://example.com/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.students[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student_sport.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Student" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Student ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.Student}" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "$.students[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student_sport.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Sport" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Sport ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.Sport}" ;
+            rml:termType rml:IRI ] .
+

@@ -1,0 +1,11 @@
+prefixes:
+  ex: http://example.org/
+  test: http://www.test.com/
+
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    subjects: test:$(id)
+    predicateobjects:
+      - [ex:name, $(name)]

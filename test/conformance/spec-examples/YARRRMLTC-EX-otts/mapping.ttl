@@ -1,0 +1,31 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#person-target1>, <#person-target2>
+  ] .
+
+<#person-target1> rml:serialization formats:JSON-LD ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path "data/dump.jsonld.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+<#person-target2> rml:serialization formats:RDF_XML ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path "data/dump2.rdf" ;
+    rml:root rml:MappingDirectory
+  ] .
