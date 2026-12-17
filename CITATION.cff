@@ -1,25 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Yatter in your research, please cite the following paper."
 title: "Yatter: Translating YARRRML into easy-to-read [R2]RML mappings"
+type: software
+version: "3.0.0"
 license: Apache-2.0
 authors:
   - family-names: Chaves-Fraga
     given-names: David
-    orcid: "http://orcid.org/0000-0003-3236-2789"
-cff-version: 1.0.0
-version: 1.1.0
-doi: 10.5281/zenodo.7024500
-date-released: 2023-05-05
-url: "https://github.com/oeg-uopm/yatter"
+    orcid: "https://orcid.org/0000-0003-3236-2789"
+repository-code: "https://github.com/citiususc/yatter"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.7024500"
+    description: "Yatter archive on Zenodo"
 preferred-citation:
+  type: conference-paper
   authors:
     - family-names: Iglesias-Molina
       given-names: Ana
     - family-names: Chaves-Fraga
       given-names: David
     - family-names: Dasoulas
-      given-names: Ioannnis
+      given-names: Ioannis
     - family-names: Dimou
       given-names: Anastasia
-  title: "Human-Friendly RDF Graph Construction: Which one do you chose?"
-  type: conference
-  booktitle: ICWE
+  title: "Human-Friendly RDF Graph Construction: Which One Do You Chose?"
+  collection-title: "Web Engineering"
   year: 2023
+  doi: "10.1007/978-3-031-34444-2_19"
