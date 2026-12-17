@@ -2,11 +2,11 @@
 
 from rdflib import Literal
 
-from . import constants as c
-from .errors import InvalidMappingError
-from .standard_document import RML, keys, mapping, sequence
-from .standard_io import choice
-from .standard_terms import pairs, term_spec
+from .. import constants as c
+from ..errors import InvalidMappingError
+from .document import RML, keys, mapping, sequence
+from .access import choice
+from .term_maps import pairs, term_spec
 
 
 class Views:

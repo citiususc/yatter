@@ -5,11 +5,9 @@
 
 
 ![GitHub](https://img.shields.io/github/license/citiususc/yatter?style=flat)
-[![Test](https://github.com/citiususc/yatter/actions/workflows/testgha.yml/badge.svg)](https://github.com/citiususc/yatter/actions/workflows/testgha.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7024500.svg)](https://doi.org/10.5281/zenodo.7024500)
 [![PyPI](https://img.shields.io/pypi/v/yatter?style=flat)](https://pypi.org/project/yatter)
 ![GitHub Release Date](https://img.shields.io/github/release-date/citiususc/yatter)
-[![codecov](https://codecov.io/gh/citiususc/yatter/branch/main/graph/badge.svg?token=QUWCG214SG)](https://codecov.io/gh/citiususc/yatter)
 
 The tool translates mapping rules from YARRRML in a turtle-based serialization of RML or R2RML.
 
@@ -94,7 +92,7 @@ use `function` and `parameters`. For joins, use `mapping` and a
 `[child expression, parent expression]` condition. Quoted and non-asserted
 triples maps from RML-Star are retired.
 
-## Specification and tests
+## Specification
 
 The reference is the [YARRRML specification (2026-12-16)](https://w3id.org/rml/yarrrml/spec/20261216/).
 The mappings use [RML Core](https://w3id.org/rml/core/spec),
@@ -102,17 +100,6 @@ The mappings use [RML Core](https://w3id.org/rml/core/spec),
 [RML-CC](https://w3id.org/rml/cc/spec), and [RML Logical Views](https://w3id.org/rml/lv/spec).
 The inverse translator emits the expanded rule structure when the original
 YARRRML shorthand cannot be recovered from RDF.
-
-From the Yatter root, after installing the test dependencies:
-
-```bash
-poetry install --with test
-poetry run pytest --collect-only -q test/conformance
-poetry run pytest -q
-```
-
-The [conformance suite](test/conformance/README.md) records the pinned reference,
-fixture differences, and commands for translation and inverse checks.
 
 ## Cite this work:
 If you used Yatter in your work, please cite the [ICWE2023](https://icwe2023.webengineering.org/program/) [paper](http://davidchavesfraga.com/outcomes/papers/2023/iglesias2023yatter.pdf):

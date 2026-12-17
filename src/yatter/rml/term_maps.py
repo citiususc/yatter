@@ -5,9 +5,9 @@ from decimal import Decimal
 
 from rdflib import Literal, RDF, XSD
 
-from . import constants as c
-from .errors import InvalidMappingError
-from .standard_document import ABSOLUTE_IRI, RML, RML_FN, iri, keys, mapping, sequence
+from .. import constants as c
+from ..errors import InvalidMappingError
+from .document import ABSOLUTE_IRI, RML, RML_FN, iri, keys, mapping, sequence
 
 TERM_KEYS = (c.YARRRML_VALUE, c.YARRRML_FUNCTION, c.YARRRML_PARAMETERS,
              c.YARRRML_CONDITIONS, c.YARRRML_TARGETS)

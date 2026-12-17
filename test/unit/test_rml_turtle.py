@@ -5,7 +5,7 @@ from yatter.cli import main
 from yatter.constants import RML
 
 
-def test_standard_writes_indented_turtle_in_mapping_order(monkeypatch):
+def test_rml_writes_indented_turtle_in_mapping_order(monkeypatch):
     def reject_graph(*args, **kwargs):
         raise AssertionError("Forward Turtle generation must not construct an RDF graph")
 

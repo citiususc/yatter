@@ -1,30 +1,35 @@
-from .constants import *
-from .constants import _R2RML_EXTENSION_NAMESPACE
-from .mapping import add_prefix, add_mapping, add_inverse_prefix, merge_mapping_section_by_key
-from .source import generate_database_connections, add_table, add_inverse_source
-from .standard_inverse import inverse_standard
-from .subject import add_subject, add_inverse_subject
-from .predicateobject import add_predicate_object_maps
-from .inverse_predicateobject import add_inverse_pom
-from .target import add_logical_targets
-from .function import add_functions
-from .errors import InvalidMappingError
-from .normalization import normalize
-from .standard import translate_standard
-from .yaml_loader import load_mapping
-import rdflib
-from rdflib.plugins.parsers.notation3 import BadSyntax
-import ruamel.yaml as yaml
+"""Public API for translating and merging mappings."""
+
 from io import StringIO
+
+import rdflib
+import ruamel.yaml as yaml
+from rdflib.plugins.parsers.notation3 import BadSyntax
+
+from .constants import *  # Re-export vocabulary constants for existing callers.
+from .constants import _R2RML_EXTENSION_NAMESPACE
+from .errors import InvalidMappingError
+from .function import add_functions
+from .inverse_predicateobject import add_inverse_pom
+from .mapping import add_inverse_prefix, add_mapping, add_prefix, merge_mapping_section_by_key
+from .normalization import normalize
+from .predicateobject import add_predicate_object_maps
+from .rml.forward import translate_rml as _translate_to_rml
+from .rml.inverse import translate_to_yarrrml as _translate_from_rml
+from .source import add_inverse_source, add_table, generate_database_connections
+from .subject import add_inverse_subject, add_subject
+from .target import add_logical_targets
+from .yaml_loader import load_mapping
 
 
 def translate(yarrrml_data, mapping_format=RML_NAMESPACE):
+    """Translate a loaded YARRRML document to RML or R2RML Turtle."""
     if mapping_format not in MAPPING_FORMATS.values():
         raise ValueError(f"Unknown mapping format: {mapping_format}")
     logger.info("Translating YARRRML mapping to [R2]RML")
     try:
         if mapping_format == RML_NAMESPACE:
-            return translate_standard(yarrrml_data)
+            return _translate_to_rml(yarrrml_data)
         return _translate_r2rml(yarrrml_data)
     except InvalidMappingError as error:
         logger.error("ERROR: The YARRRML mapping has not been translated")
@@ -68,11 +73,16 @@ def _translate_r2rml(yarrrml_data):
 
 
 def inverse_translation(rdf_mapping, mapping_format=RML_NAMESPACE):
+    """Translate an RDF mapping graph to a YARRRML document."""
     if mapping_format not in MAPPING_FORMATS.values():
         raise ValueError(f"Unknown mapping format: {mapping_format}")
     logger.info("Translating [R2]RML mappings to YARRRML")
     if mapping_format == RML_NAMESPACE:
-        return inverse_standard(rdf_mapping)
+        return _translate_from_rml(rdf_mapping)
+    return _translate_from_r2rml(rdf_mapping)
+
+
+def _translate_from_r2rml(rdf_mapping):
     yarrrml_mapping = {YARRRML_PREFIXES: {}, YARRRML_MAPPINGS: {}}
     rdf_mapping.bind('rr', rdflib.term.URIRef(R2RML_NAMESPACE), replace=True)
     rdf_mapping.bind('rml', rdflib.term.URIRef(_R2RML_EXTENSION_NAMESPACE), replace=True)
@@ -97,6 +107,7 @@ def inverse_translation(rdf_mapping, mapping_format=RML_NAMESPACE):
 def inverse_translate(rdf_mapping, mapping_format=RML_NAMESPACE):
     """Compatibility alias for inverse_translation."""
     return inverse_translation(rdf_mapping, mapping_format)
+
 
 def merge_mappings(yarrrrml_list):
     combined_mapping = {YARRRML_MAPPINGS: {}}

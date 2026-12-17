@@ -18,6 +18,20 @@ CASES = sorted((ROOT / "rml-core").glob("YARRRML-CORE-TC-[0-9]*/mapping.ttl")) +
 )
 
 
+def test_inverse_roundtrips_named_sources_and_targets_without_triples_maps():
+    document = {
+        "ruleBase": "https://example.test/rules",
+        "sources": {"input": "people.csv~csv"},
+        "targets": {"output": {"access": "people.nq"}},
+    }
+    original = parse_rules(yatter.translate(document), data=True)
+    inverse = yatter.inverse_translate(original)
+
+    assert inverse["mappings"] == {}
+    assert inverse["ruleBase"] == document["ruleBase"]
+    check_rules(original, parse_rules(yatter.translate(inverse), data=True))
+
+
 @pytest.mark.parametrize("path", CASES, ids=lambda path: path.parent.name)
 def test_core_inverse_can_be_translated(path):
     original = parse_rules(path.read_text(encoding="utf-8"), data=True)

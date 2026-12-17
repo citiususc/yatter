@@ -5,10 +5,10 @@ from collections.abc import Mapping
 
 from rdflib import Namespace, URIRef
 
-from . import constants as c
-from .constants import RML
-from .errors import InvalidMappingError
-from .turtle import TurtleWriter
+from .. import constants as c
+from ..constants import RML
+from ..errors import InvalidMappingError
+from ..turtle import TurtleWriter
 
 RML_FN = Namespace(c.RML_FUNCTION_NAMESPACE)
 # Turtle PN_PREFIX and RFC 3987 iunreserved.

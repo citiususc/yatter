@@ -1,19 +1,21 @@
 """Read current RML expressions as YARRRML, including existing Core mappings."""
 
 import re
+from itertools import chain
 from urllib.parse import unquote
 
 from rdflib import BNode, Literal, Namespace, RDF, RDFS, URIRef
 from rdflib.collection import Collection
 
-from . import constants as c
-from .errors import InvalidMappingError
+from .. import constants as c
+from ..errors import InvalidMappingError
 from .dynamic_targets import read_dynamic_targets
 from .http_request import RMLE, read_authentications, read_request
 from .incremental import read_ldes
-from .source import get_core_logical_source, read_source_options
-from .standard_document import REFERENCE, RML
-from .standard_io import FORMATS, HCTL, SD, SECURITY, TD
+from .source_reader import get_core_logical_source, read_source_options
+from .document import REFERENCE, RML
+from .logical_sources import HCTL, SECURITY, TD
+from .access import FORMATS, SD
 
 DCTERMS = Namespace(c.DCTERMS_NAMESPACE)
 FOAF = Namespace(c.FOAF_NAMESPACE)
@@ -86,14 +88,27 @@ class InverseTranslation:
         graph = self.graph
         # A triples map can omit the logical source for a static mapping.
         nodes = set(graph.subjects(RML.subjectMap)) | set(graph.subjects(RML.subject))
-        if not nodes and len(graph):
+        source_nodes = named_nodes(chain(
+            graph.subjects(RDF.type, RML.LogicalSource),
+            graph.subjects(RDF.type, RML.LogicalView),
+            graph.subjects(RML.source),
+            graph.subjects(RML.viewOn),
+        ))
+        target_nodes = named_nodes(chain(
+            graph.subjects(RDF.type, RML.LogicalTarget),
+            graph.subjects(RML.target),
+        ))
+        authentication_nodes = named_nodes(graph.subjects(RDF.type, RMLE.CssClientCredentialsAuthentication))
+        authors = self.authors()
+        rule_nodes = nodes or (*source_nodes, *target_nodes, *authentication_nodes)
+        if not rule_nodes and not authors and len(graph):
             raise InvalidMappingError("No RML triples maps with subjects or logical sources found; check the selected profile")
         result = {
             c.YARRRML_PREFIXES: {prefix: str(uri) for prefix, uri in graph.namespaces() if prefix},
             c.YARRRML_MAPPINGS: {},
         }
-        bases = {str(node).rsplit("#", 1)[0] for node in nodes}
-        if len(bases) == 1 and all("#" in node for node in nodes):
+        bases = {str(node).rsplit("#", 1)[0] for node in rule_nodes}
+        if len(bases) == 1 and all("#" in node for node in rule_nodes):
             base = bases.pop()
             if base:
                 result[c.YARRRML_RULE_BASE] = base
@@ -112,17 +127,10 @@ class InverseTranslation:
             if key in mappings:
                 raise InvalidMappingError(f"Triples maps have the same YARRRML identifier: {key}")
             mappings[key] = self.triples_map(triples_map)
-        for kind in (RML.LogicalSource, RML.LogicalView):
-            for source in graph.subjects(RDF.type, kind):
-                if isinstance(source, URIRef):
-                    self.source(source)
-        for prop in (RML.source, RML.viewOn):
-            for source in graph.subjects(prop, unique=True):
-                if isinstance(source, URIRef):
-                    self.source(source)
-        for target in graph.subjects(RDF.type, RML.LogicalTarget):
-            if isinstance(target, URIRef):
-                self.target(target)
+        for source in source_nodes:
+            self.source(source)
+        for target in target_nodes:
+            self.target(target)
         if self.sources:
             result[c.YARRRML_SOURCES] = dict(sorted(
                 self.sources.items(), key=lambda entry: self.source_order.get(entry[0], float("inf"))
@@ -132,7 +140,6 @@ class InverseTranslation:
                 result = {c.YARRRML_SOURCES: result[c.YARRRML_SOURCES], **result}
         if self.targets:
             result[c.YARRRML_TARGETS] = self.targets
-        authors = self.authors()
         if authors:
             result[c.YARRRML_AUTHORS] = authors
         authentications = read_authentications(graph, name)
@@ -523,5 +530,9 @@ class InverseTranslation:
         return result
 
 
-def inverse_standard(graph):
+def named_nodes(nodes):
+    return tuple(dict.fromkeys(node for node in nodes if isinstance(node, URIRef)))
+
+
+def translate_to_yarrrml(graph):
     return InverseTranslation(graph).translate()

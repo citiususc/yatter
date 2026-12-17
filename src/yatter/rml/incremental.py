@@ -2,10 +2,10 @@
 
 from rdflib import Literal, Namespace, RDF
 
-from . import constants as c
-from .errors import InvalidMappingError
-from .standard_document import absolute_iri, keys, mapping, sequence
-from .standard_terms import object_specs, term_spec
+from .. import constants as c
+from ..errors import InvalidMappingError
+from .document import absolute_iri, keys, mapping, sequence
+from .term_maps import object_specs, term_spec
 
 IDLAB = Namespace("https://w3id.org/imec/idlab/function#")
 RMLT = Namespace("http://semweb.mmlab.be/ns/rml-target#")

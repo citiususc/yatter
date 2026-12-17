@@ -1,21 +1,22 @@
 """Translate the current YARRRML specification into readable RML Turtle."""
 
+import re
 from dataclasses import dataclass
 from itertools import groupby, product
 from typing import Optional, Union
-import re
 
 from rdflib import Literal, Namespace, RDF, RDFS, URIRef
 
-from . import constants as c
-from .errors import InvalidMappingError
+from .. import constants as c
+from ..errors import InvalidMappingError
 from .http_request import HttpRequests
 from .incremental import expand_incremental
-from .standard_document import ABSOLUTE_IRI, Document, RML, iri, keys, mapping, sequence
-from .standard_io import Sources, Targets
-from .standard_terms import Terms, condition_specs, modified_object, object_specs, pairs, term_spec
-from .standard_views import Views
-from .turtle import TurtleBlock
+from .document import ABSOLUTE_IRI, Document, RML, iri, keys, mapping, sequence
+from .logical_sources import LogicalSources
+from .logical_targets import LogicalTargets
+from .term_maps import Terms, condition_specs, modified_object, object_specs, pairs, term_spec
+from .logical_views import Views
+from ..turtle import TurtleBlock
 
 FOAF = Namespace(c.FOAF_NAMESPACE)
 DCTERMS = Namespace(c.DCTERMS_NAMESPACE)
@@ -26,13 +27,21 @@ COMBINATION_KEYS = (c.YARRRML_PREDICATES, c.YARRRML_OBJECTS, c.YARRRML_INVERSE_P
 
 
 @dataclass
-class Rule:
+class TriplesMap:
     node: URIRef
     source: Optional[Union[URIRef, TurtleBlock]]
     subject: dict
     base: Optional[URIRef]
     source_index: int = 0
     conditions: Optional[Union[dict, list]] = None
+
+
+@dataclass
+class MappingPlan:
+    rules: list[TriplesMap]
+    graphs: list
+    combinations: list[dict]
+    conditions: Optional[Union[dict, list]]
 
 
 def combination(value):
@@ -47,20 +56,17 @@ def combination(value):
                 allowed=())
 
 
-class Translation:
+class RmlTranslation:
     def __init__(self, data):
         self.document = Document(data)
         self.turtle = self.document.turtle
         http = HttpRequests(self.document)
-        self.targets = Targets(self.document, http)
-        self.sources = Sources(self.document, http)
+        self.targets = LogicalTargets(self.document, http)
+        self.sources = LogicalSources(self.document, http)
         self.terms = Terms(self.document, self.targets, self.parent_rules)
         self.sources.views = Views(self.document, self.sources, self.terms)
-        self.rules = {}
+        self.mappings = {}
         self.incremental_rules = {}
-        self.combinations = {}
-        self.graphs = {}
-        self.conditions = {}
         self.triples_maps = []
 
     def translate(self):
@@ -73,15 +79,15 @@ class Translation:
         for name, definition in mapping({} if mappings is None else mappings, c.YARRRML_MAPPINGS).items():
             self.plan_mapping(name, definition)
         self.sources.views.validate_annotation_targets()
-        for name, rules in self.rules.items():
-            for rule in rules:
-                block = self.triples_map(rule, self.graphs[name], self.conditions[name])
-                for po in self.combinations[name]:
-                    self.forward(block, po)
+        for name, plan in self.mappings.items():
+            for rule in plan.rules:
+                block = self.triples_map(rule, plan.graphs, plan.conditions)
+                for po in plan.combinations:
+                    self.write_predicate_objects(block, po)
                 if rule.source is None and block.uses_references:
                     c.logger.warning("Mapping %s uses references without a source", name)
                 self.turtle.statement(rule.node, block)
-            self.inverse(name, rules)
+            self.write_inverse_predicates(name, plan)
         self.authors()
         return self.turtle.render()
 
@@ -103,17 +109,24 @@ class Translation:
         subjects = [term_spec(subject) for subject in sequence(spec.get(c.YARRRML_SUBJECTS))]
         variants = list(product(enumerate(sources or [None]), subjects or [term_spec(None)]))
         base = self.document.base(spec, c.YARRRML_BASE) or self.document.mapping_base
-        self.rules[name] = [
-            Rule(self.document.rule(name if len(variants) == 1 else f"{name}_{index}"),
-                 source, subject, base, source_index, spec.get(c.YARRRML_CONDITIONS))
+        conditions = spec.get(c.YARRRML_CONDITIONS)
+        rules = [
+            TriplesMap(
+                node=self.document.rule(name if len(variants) == 1 else f"{name}_{index}"),
+                source=source,
+                subject=subject,
+                base=base,
+                source_index=source_index,
+                conditions=conditions,
+            )
             for index, ((source_index, source), subject) in enumerate(variants)
         ]
-        self.combinations[name] = [
-            combination(value) for value in sequence(spec.get(c.YARRRML_PREDICATEOBJECT, []))
+        combinations = [
+            combination(value)
+            for value in sequence(spec.get(c.YARRRML_PREDICATEOBJECT, []))
         ]
         graphs = sequence(spec[c.YARRRML_GRAPHS]) if c.YARRRML_GRAPHS in spec else []
-        self.graphs[name] = graphs
-        self.conditions[name] = spec.get(c.YARRRML_CONDITIONS)
+        self.mappings[name] = MappingPlan(rules, graphs, combinations, conditions)
 
     def triples_map(self, rule, graphs, conditions=None):
         self.triples_maps.append(rule.node)
@@ -151,7 +164,7 @@ class Translation:
         text = term_spec(value).get(c.YARRRML_VALUE)
         return isinstance(text, str) and (text == "a" or self.document.expand(text) == str(RDF.type))
 
-    def forward(self, block, po):
+    def write_predicate_objects(self, block, po):
         predicates = sequence(po.get(c.YARRRML_PREDICATES, []))
         inverse = po.get(c.YARRRML_INVERSE_PREDICATES)
         if not predicates:
@@ -184,10 +197,15 @@ class Translation:
     def parent_rules(self, mapping_names):
         result = []
         for name in sequence(mapping_names):
-            if not isinstance(name, (str, int)) or name not in self.rules and name not in self.incremental_rules:
+            if not isinstance(name, (str, int)):
                 raise InvalidMappingError(f"Undefined mapping: {name!r}")
-            for name in self.incremental_rules.get(name, [name]):
-                result.extend(self.rules[name])
+            if name in self.incremental_rules:
+                for variant in self.incremental_rules[name]:
+                    result.extend(self.mappings[variant].rules)
+            elif name in self.mappings:
+                result.extend(self.mappings[name].rules)
+            else:
+                raise InvalidMappingError(f"Undefined mapping: {name!r}")
         return result
 
     def references(self, pom, rules, conditions):
@@ -196,26 +214,27 @@ class Translation:
                 reference.property(RML.parentTriplesMap, rule.node)
                 self.terms.joins(reference, conditions)
 
-    def inverse(self, name, forward_rules):
+    def write_inverse_predicates(self, name, plan):
+        forward_rules = plan.rules
         object_number = 0
         source_rules = [list(rules) for _, rules in groupby(forward_rules, key=lambda rule: rule.source_index)]
-        for po in self.combinations[name]:
+        for po in plan.combinations:
             if c.YARRRML_INVERSE_PREDICATES not in po:
                 continue
             if c.YARRRML_OBJECTS not in po:
                 raise InvalidMappingError("An inverse predicate requires an object")
             predicates = sequence(po[c.YARRRML_INVERSE_PREDICATES])
             conditions = po.get(c.YARRRML_CONDITIONS)
-            graphs = self.graphs[name]
+            graphs = plan.graphs
             po_graphs = sequence(po[c.YARRRML_GRAPHS]) if c.YARRRML_GRAPHS in po else []
-            if any(not has_subject_value(term_spec(graph)) for graph in graphs + po_graphs):
+            if any(not has_term_value(term_spec(graph)) for graph in graphs + po_graphs):
                 raise InvalidMappingError("An inverse predicate requires graphs with a value")
             for obj in object_specs(po[c.YARRRML_OBJECTS]):
-                if any(not has_subject_value(rule.subject) for rule in forward_rules):
+                if any(not has_term_value(rule.subject) for rule in forward_rules):
                     raise InvalidMappingError("An inverse predicate requires a subject with a value")
                 referenced = c.YARRRML_MAPPING in obj
                 if referenced:
-                    if conditions or self.conditions[name]:
+                    if conditions or plan.conditions:
                         raise InvalidMappingError("A condition on an inverse predicate cannot apply to a join")
                     for term in predicates + graphs + po_graphs:
                         spec = term_spec(term)
@@ -224,7 +243,7 @@ class Translation:
                                 or self.document.expression(value)[0] != RML.constant):
                             raise InvalidMappingError("Inverse predicates and graphs on a join must be constant")
                     parents = self.parent_rules(obj[c.YARRRML_MAPPING])
-                    if any(not has_subject_value(rule.subject) for rule in parents):
+                    if any(not has_term_value(rule.subject) for rule in parents):
                         raise InvalidMappingError("An inverse predicate requires a parent subject with a value")
                     combinations = [
                         (rule.source, rule.subject, rule.base, forward_rules, rule.conditions)
@@ -234,7 +253,7 @@ class Translation:
                         obj.get(c.YARRRML_CONDITIONS), "A join condition"
                     )]
                 else:
-                    if not has_subject_value(obj):
+                    if not has_term_value(obj):
                         raise InvalidMappingError("An inverse predicate requires an object with a value")
                     if any(obj.get(key) is not None for key in (c.YARRRML_DATATYPE, c.YARRRML_LANGUAGE)):
                         raise InvalidMappingError("An inverse predicate cannot have a literal object")
@@ -245,7 +264,7 @@ class Translation:
                             raise InvalidMappingError("An inverse predicate cannot have a literal object")
                     obj = dict(obj)
                     subject_conditions = (
-                        condition_specs(self.conditions[name]) + condition_specs(conditions)
+                        condition_specs(plan.conditions) + condition_specs(conditions)
                         + condition_specs(obj.pop(c.YARRRML_CONDITIONS, None))
                     )
                     combinations = [
@@ -257,7 +276,7 @@ class Translation:
                     inverse_name = f"{name}_inverse_{object_number}"
                     if len(combinations) > 1:
                         inverse_name += f"_{index}"
-                    rule = Rule(self.document.rule(inverse_name), source, subject, base)
+                    rule = TriplesMap(self.document.rule(inverse_name), source, subject, base)
                     block = self.triples_map(rule, graphs, subject_conditions)
                     with block.nested(RML.predicateObjectMap) as pom:
                         self.predicate_maps(pom, predicates)
@@ -300,11 +319,11 @@ class Translation:
         self.turtle.statement(dataset_iri, dataset)
 
 
-def has_subject_value(subject):
+def has_term_value(subject):
     return any(key in subject and subject[key] is not None for key in (
         c.YARRRML_VALUE, c.YARRRML_FUNCTION
     ))
 
 
-def translate_standard(data):
-    return Translation(data).translate()
+def translate_rml(data):
+    return RmlTranslation(data).translate()

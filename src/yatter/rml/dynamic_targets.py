@@ -4,11 +4,11 @@ from pathlib import PurePosixPath
 
 from rdflib import Literal, Namespace, RDF, URIRef
 
-from . import constants as c
-from .errors import InvalidMappingError
+from .. import constants as c
+from ..errors import InvalidMappingError
 from .http_request import HTV, REQUEST_CLASSES, RMLE
 from .incremental import LDES, LDES_PATHS, RMLT
-from .standard_document import REFERENCE, RML, mapping, sequence
+from .document import REFERENCE, RML, mapping, sequence
 
 SD = Namespace(c.SPARQL_SERVICE_NAMESPACE)
 FN = Namespace(c.RML_FUNCTION_NAMESPACE)
@@ -16,10 +16,10 @@ KINDS = ("localfile", "sparql", "sd", *REQUEST_CLASSES)
 
 
 class DynamicTargets:
-    def __init__(self, targets):
-        self.targets = targets
-        self.document = targets.document
-        self.turtle = self.document.turtle
+    def __init__(self, document, http):
+        self.document = document
+        self.turtle = document.turtle
+        self.http = http
         self.definitions = {}
         self.source = None
 
@@ -152,7 +152,7 @@ class DynamicTargets:
         if "methodName" in spec:
             self.predicate(target, HTV.methodName, spec["methodName"], literal=True)
         if "authentication" in spec:
-            choices = {key: str(node) for key, node in self.targets.http.authentications.items()}
+            choices = {key: str(node) for key, node in self.http.authentications.items()}
             self.choose(target, RMLE.userAuthentication, spec["authentication"], choices)
         if "headers" in spec:
             headers = sequence(spec["headers"])

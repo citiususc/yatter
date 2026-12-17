@@ -3,8 +3,8 @@
 from rdflib import Literal, Namespace, RDF
 from rdflib.collection import Collection
 
-from .errors import InvalidMappingError
-from .standard_document import absolute_iri, mapping, sequence
+from ..errors import InvalidMappingError
+from .document import absolute_iri, mapping, sequence
 
 HTV = Namespace("http://www.w3.org/2011/http#")
 RMLE = Namespace("https://w3id.org/imec/rml/ns/extensions#")

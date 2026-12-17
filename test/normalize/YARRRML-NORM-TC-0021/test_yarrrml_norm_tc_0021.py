@@ -1,5 +1,5 @@
 from yatter.constants import RML
-from yatter.standard_document import Document
+from yatter.rml.document import Document
 
 
 def test_yarrrml_norm_tc_0021():
