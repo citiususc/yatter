@@ -1,0 +1,8 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:predicateObjectMap [ rml:objectMap [ rml:constant "Gaston Lagaffe" ;
+                    rml:languageMap [ rml:constant "fr-BE" ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:constant <http://example.com/Gaston> ] .
+

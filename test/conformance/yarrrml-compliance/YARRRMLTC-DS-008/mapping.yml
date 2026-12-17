@@ -1,0 +1,13 @@
+mappings:
+  person:
+    sources: 
+      access: jdbc:mysql://localhost/example
+      type: mysql
+      credentials:
+        username: reader
+        password: "<password>"
+      iterator: SELECT ID FROM PERSON
+      referenceFormulation: sql2008query
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

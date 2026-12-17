@@ -1,0 +1,12 @@
+targets:
+  person-target: data/dump1.nq
+
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    subjects:
+      - value: "http://example.org/$(id)"
+        targets:
+          - person-target
+          - [data/dump2.nq]

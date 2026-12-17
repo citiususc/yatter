@@ -1,0 +1,20 @@
+sources:
+  jsonViewOnJsonView:
+    viewOn: jsonView
+    fields:
+      newName: $(name)
+  jsonView:
+    viewOn: jsonSource
+    fields:
+      name: $($.name)
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapPerson:
+    sources: jsonViewOnJsonView
+    subjects: http://example.org/person/$(newName)
+    predicateobjects:
+    - predicates: http://example.org/hasName
+      objects: $(newName)

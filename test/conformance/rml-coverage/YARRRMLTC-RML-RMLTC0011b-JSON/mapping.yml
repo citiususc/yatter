@@ -1,0 +1,34 @@
+mappings:
+  LinkMap_1_2:
+    sources:
+      access: student_sport.json
+      referenceFormulation: jsonpath
+      iterator: $.links[*]
+    subjects: http://example.com/student/$($.ID_Student)
+    predicateobjects:
+    - predicates: http://example.com/plays
+      objects:
+        value: http://example.com/sport/$($.ID_Sport)
+        type: iri
+  TriplesMap1:
+    sources:
+      access: student.json
+      referenceFormulation: jsonpath
+      iterator: $.students[*]
+    subjects: http://example.com/student/$($.ID)
+    predicateobjects:
+    - predicates: http://example.com/firstName
+      objects: $($.FirstName)
+    - predicates: http://example.com/lastName
+      objects: $($.LastName)
+  TriplesMap2:
+    sources:
+      access: sport.json
+      referenceFormulation: jsonpath
+      iterator: $.sports[*]
+    subjects: http://example.com/sport/$($.ID)
+    predicateobjects:
+    - predicates: http://example.com/description
+      objects: $($.Description)
+    - predicates: http://example.com/id
+      objects: $($.ID)

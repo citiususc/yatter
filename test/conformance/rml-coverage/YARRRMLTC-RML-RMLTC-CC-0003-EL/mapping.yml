@@ -1,0 +1,14 @@
+mappings:
+  TM:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $.*
+    subjects: e/$($.id)
+    predicateobjects:
+    - predicates: http://example.com/ns#with
+      objects:
+        gather:
+        - $($.values.*)
+        gatherAs: list
+        empty: true

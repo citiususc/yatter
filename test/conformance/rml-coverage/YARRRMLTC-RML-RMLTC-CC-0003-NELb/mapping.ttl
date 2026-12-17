@@ -1,0 +1,16 @@
+@prefix ex: <http://example.com/ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TM> rml:logicalSource [ rml:iterator "$.*" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:gather ( [ rml:reference "$.values.*" ] ) ;
+                    rml:gatherAs rdf:List ;
+                    rml:termType rml:BlankNode ] ;
+            rml:predicateMap [ rml:constant ex:with ] ] ;
+    rml:subjectMap [ rml:template "e/{$.id}" ;
+            rml:termType rml:IRI ] .
+

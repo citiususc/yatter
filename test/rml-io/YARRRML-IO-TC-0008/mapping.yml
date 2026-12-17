@@ -1,3 +1,6 @@
+targets:
+  output:
+    access: output.nq
 mappings:
   person:
     subjects:

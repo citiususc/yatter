@@ -1,0 +1,40 @@
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#triplesMapItem> rml:logicalSource <#mixedCSVView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "item.itemJson.type" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasType ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
+                    rml:reference "item.itemJson.weight" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasWeight ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/item_{#}_{item.#}" ;
+            rml:termType rml:IRI ] .
+
+<#mixedCSVSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<#mixedCSVView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:field [ a rml:IterableField ;
+                    rml:field [ a rml:ExpressionField ;
+                            rml:fieldName "weight" ;
+                            rml:reference "$.weight" ],
+                        [ a rml:ExpressionField ;
+                            rml:fieldName "type" ;
+                            rml:reference "$.type" ] ;
+                    rml:fieldName "itemJson" ;
+                    rml:iterator "$" ;
+                    rml:referenceFormulation rml:JSONPath ] ;
+            rml:fieldName "item" ;
+            rml:reference "item" ] ;
+    rml:viewOn <#mixedCSVSource> .
+

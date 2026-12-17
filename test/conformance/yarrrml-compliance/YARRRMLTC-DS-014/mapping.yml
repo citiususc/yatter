@@ -1,0 +1,9 @@
+sources:
+  s:
+    access: data.txt
+mappings:
+  person:
+    sources: s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

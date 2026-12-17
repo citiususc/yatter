@@ -1,0 +1,13 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: ./Friends.nt
+      root: cwd
+      referenceFormulation: sparqlcsv
+      iterator: "\n    PREFIX foaf: <http://xmlns.com/foaf/0.1/>\n\n    SELECT ?person ?name ?age WHERE {\n        ?person foaf:name ?name .\n        ?person foaf:age ?age .\n    }\n    "
+    subjects: $(person)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $(age)

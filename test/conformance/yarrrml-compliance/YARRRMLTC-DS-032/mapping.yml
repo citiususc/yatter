@@ -1,0 +1,6 @@
+mappings:
+  person:
+    sources: missing
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

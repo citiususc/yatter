@@ -1,0 +1,27 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "Friends.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference "$.age" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
+    rml:subjectMap [ rml:logicalTarget <#TargetDump1> ;
+            rml:template "http://example.org/{$.id}" ;
+            rml:termType rml:IRI ] .
+
+<#TargetDump1> a rml:LogicalTarget ;
+    rml:serialization formats:N-Quads ;
+    rml:target [ a rml:FilePath,
+                rml:Target ;
+            rml:compression rml:zip ;
+            rml:path "./dump1.nq.zip" ;
+            rml:root rml:CurrentWorkingDirectory ] .
+

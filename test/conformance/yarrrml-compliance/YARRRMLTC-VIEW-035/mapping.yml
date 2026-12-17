@@ -1,0 +1,17 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+sources:
+  v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      up:
+        function: grel:toUpperCase
+        parameters:
+          - [grel:valueParam, $(name)]
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(up)]

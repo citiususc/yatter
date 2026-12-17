@@ -1,0 +1,53 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix hctl: <https://www.w3.org/2019/wot/hypermedia#> .
+@prefix wotsec: <https://www.w3.org/2019/wot/security#> .
+
+<#station_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source <#propertyAffordance_0> ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.station[*]"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/station/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:name ] ;
+    rml:objectMap [ rml:reference "$.name" ]
+  ] .
+
+<#wot_0> a td:Thing ;
+  td:hasPropertyAffordance <#propertyAffordance_0> ;
+  td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
+
+<#propertyAffordance_0> a td:PropertyAffordance ;
+  td:hasForm [
+    a td:Form ;
+    hctl:hasTarget "http://example.org/stations1" ;
+    hctl:forContentType "application/json" ;
+    hctl:hasOperationType td:readproperty
+  ] .
+
+<#station_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source <#propertyAffordance_1> ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.station[*]"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/station/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:name ] ;
+    rml:objectMap [ rml:reference "$.name" ]
+  ] .
+
+<#wot_1> a td:Thing ;
+  td:hasPropertyAffordance <#propertyAffordance_1> ;
+  td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
+
+<#propertyAffordance_1> a td:PropertyAffordance ;
+  td:hasForm [
+    a td:Form ;
+    hctl:hasTarget "http://example.org/stations2" ;
+    hctl:forContentType "application/json" ;
+    hctl:hasOperationType td:readproperty
+  ] .

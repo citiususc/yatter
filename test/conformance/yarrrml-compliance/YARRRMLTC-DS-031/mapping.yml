@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: 
+      access: jdbc:postgresql://localhost/example
+      type: postgresql
+      iterator: SELECT ID FROM PERSON
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

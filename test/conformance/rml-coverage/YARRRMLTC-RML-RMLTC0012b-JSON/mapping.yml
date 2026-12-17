@@ -1,0 +1,23 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: persons.json
+      referenceFormulation: jsonpath
+      iterator: $.persons[*]
+    subjects:
+      value: $($.fname)$($.lname)
+      type: blank
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.fname) $($.lname)
+  TriplesMap2:
+    sources:
+      access: lives.json
+      referenceFormulation: jsonpath
+      iterator: $.lives[*]
+    subjects:
+      value: $($.fname)$($.lname)
+      type: blank
+    predicateobjects:
+    - predicates: http://example.com/city
+      objects: $($.city)

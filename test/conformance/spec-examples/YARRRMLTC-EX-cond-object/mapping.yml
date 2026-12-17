@@ -1,0 +1,14 @@
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    predicateobjects:
+      - predicates: foaf:name
+        objects:
+          - $(firstname)
+          - value: $(nickname)
+            condition:
+              function: notEquals
+              parameters:
+                - [param, $(nickname)]
+                - [compared, none]

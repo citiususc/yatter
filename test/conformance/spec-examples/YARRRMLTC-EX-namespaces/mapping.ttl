@@ -1,0 +1,20 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#friends> rml:source [
+    a rml:FilePath ;
+    rml:path "friends.xml" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation [
+    a rml:XPathReferenceFormulation ;
+    rml:namespace [
+      a rml:Namespace ;
+      rml:namespacePrefix "ex" ;
+      rml:namespaceURL "http://example.org/"
+    ]
+  ] ;
+  rml:iterator "//ex:Character" .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#friends> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] .

@@ -1,0 +1,12 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: http://example.com/$($.ID)
+    predicateobjects:
+    - predicates: http://www.w3.org/2000/01/rdf-schema#label
+      objects:
+        value: $($.label)
+        language: $($.language)

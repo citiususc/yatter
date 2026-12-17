@@ -1,0 +1,14 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+      - predicates: ex:domain
+        objects:
+          function: [parseURL, domainOutput]
+          parameters:
+            - [input, $($.homepage)]

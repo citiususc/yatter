@@ -1,0 +1,17 @@
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(ID)
+    predicateobjects:
+      - predicates: foaf:worksFor
+        objects:
+        - mapping: [internalProject, partnerProject]
+          conditions:
+            - [$(projectID), $(ID)]
+            - [$(organisationID), $(organisationID)]
+  internalProject:
+    sources: data/internal-project.csv~csv
+    subjects: http://example.org/project/$(organisationID)/$(ID)
+  partnerProject:
+    sources: data/partner-project.csv~csv
+    subjects: http://example.org/project/$(organisationID)/$(ID)

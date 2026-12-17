@@ -9,6 +9,6 @@ mappings:
     s:
     - value: http://example.com/$(Name)
       targets:
-      - [data/dump.ttl.gz~void, turtle, gzip]
+      - [data/dump.ttl.gz, turtle, gzip]
     po:
     - [foaf:name, $(Name)]

@@ -1,0 +1,27 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:baseIRI ex: ;
+    rml:logicalSource [ rml:iterator "$.persons[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "persons.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.amount" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:amount ] ] ;
+    rml:subjectMap [ rml:reference "$.fname" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap2> rml:baseIRI ex: ;
+    rml:logicalSource [ rml:iterator "$.persons[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "persons.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.amount" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:amount ] ] ;
+    rml:subjectMap [ rml:reference "$.lname" ;
+            rml:termType rml:IRI ] .
+

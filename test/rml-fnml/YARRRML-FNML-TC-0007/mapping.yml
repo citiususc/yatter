@@ -10,8 +10,14 @@ mappings:
     po:
     - p: foaf:firstName
       o:
-      - function: ex:function0(ex:input = $(firstname),
-          ex:input2=ex:lowerCase(ex:input=$(name)))
+      - function: ex:function0
+        parameters:
+        - [ex:input, $(firstname)]
+        - parameter: ex:input2
+          value:
+            function: ex:lowerCase
+            parameters:
+            - [ex:input, $(name)]
     - p: foaf:name
       o:
       - function: ex:function1

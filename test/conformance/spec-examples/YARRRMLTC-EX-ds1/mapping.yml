@@ -1,0 +1,11 @@
+sources:
+  person-source:
+    access: data/person.json
+    referenceFormulation: jsonpath
+    iterator: $
+
+# Not in the spec: a mapping that uses the example.
+mappings:
+  person:
+    sources: person-source
+    subjects: http://example.org/$($.id)

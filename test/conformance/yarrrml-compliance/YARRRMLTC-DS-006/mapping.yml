@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: 
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $.people[*]
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]

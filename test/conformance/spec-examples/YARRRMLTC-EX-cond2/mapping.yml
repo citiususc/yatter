@@ -1,0 +1,8 @@
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    subjects: http://example.org/$(ID)
+    condition: [$(type), student]
+    predicateobjects:
+      - [foaf:firstName, $(firstname)]

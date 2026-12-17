@@ -1,0 +1,17 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+sources:
+  friends:
+    access: friends.xml
+    referenceFormulation: xpath
+    namespaces:
+      ex: http://example.org/
+    iterator: //ex:Character
+
+# Not in the spec: a mapping that uses the example.
+mappings:
+  person:
+    sources: friends
+    subjects: http://example.org/$(id)

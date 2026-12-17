@@ -2,17 +2,16 @@ from pathlib import Path
 
 from rdflib import Graph
 from rdflib.compare import isomorphic
-from ruamel.yaml import YAML
 
 import yatter
 
 
 def test_yarrrml_core_tc_0005():
     directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
+    with (directory / "mapping.yml").open(encoding="utf-8") as source:
+        mapping = yatter.load_mapping(source)
     actual = yatter.translate(mapping)
-    expected = (directory / "mapping.ttl").read_text()
+    expected = (directory / "mapping.ttl").read_text(encoding="utf-8")
 
     assert actual == expected
     assert isomorphic(

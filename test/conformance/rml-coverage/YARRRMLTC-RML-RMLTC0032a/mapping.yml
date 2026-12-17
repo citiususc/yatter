@@ -1,0 +1,8 @@
+mappings:
+  TriplesMap1:
+    subjects: http://example.com/Gaston
+    predicateobjects:
+    - predicates: http://www.w3.org/2000/01/rdf-schema#label
+      objects:
+        value: Gaston Lagaffe
+        language: fr-BE

@@ -1,0 +1,25 @@
+sources:
+  jsonView:
+    viewOn: jsonSource
+    fields:
+      name: $($.name)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+          weight: $($.weight)
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapItem:
+    sources: jsonView
+    subjects: http://example.org/person/$(name)/item/$(item.type)
+    predicateobjects:
+    - predicates: http://example.org/hasName
+      objects: $(item.type)
+    - predicates: http://example.org/hasWeight
+      objects:
+        value: $(item.weight)
+        datatype: http://www.w3.org/2001/XMLSchema#integer

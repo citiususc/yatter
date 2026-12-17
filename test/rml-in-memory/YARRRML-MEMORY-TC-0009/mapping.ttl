@@ -12,10 +12,9 @@
 @prefix formats: <http://www.w3.org/ns/formats/>.
 @prefix void: <http://rdfs.org/ns/void#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@base <http://example.com/ns#>.
 
 
-<json_0> a rml:TriplesMap;
+<#json> a rml:TriplesMap;
 
 	rml:logicalSource [
 		a rml:LogicalSource;
@@ -42,7 +41,7 @@
 	].
 
 
-<xml_0> a rml:TriplesMap;
+<#xml> a rml:TriplesMap;
 
 	rml:logicalSource [
 		a rml:LogicalSource;

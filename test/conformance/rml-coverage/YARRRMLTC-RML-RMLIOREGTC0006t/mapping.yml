@@ -1,0 +1,43 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008table
+      iterator: IOUs
+    subjects:
+      value: $(fname)_$(lname)_$(amount)
+      type: blank
+    predicateobjects:
+    - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      objects: http://example.com/base/IOUs
+    - predicates: http://example.com/base/IOUs#fname
+      objects: $(fname)
+    - predicates: http://example.com/base/IOUs#lname
+      objects: $(lname)
+    - predicates: http://example.com/base/IOUs#amount
+      objects: $(amount)
+  TriplesMap2:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008table
+      iterator: Lives
+    subjects:
+      value: $(fname)_$(lname)_$(city)
+      type: blank
+    predicateobjects:
+    - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      objects: http://example.com/base/Lives
+    - predicates: http://example.com/base/IOUs#fname
+      objects: $(fname)
+    - predicates: http://example.com/base/IOUs#lname
+      objects: $(lname)
+    - predicates: http://example.com/base/IOUs#city
+      objects: $(city)

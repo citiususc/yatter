@@ -1,0 +1,17 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    condition:
+      function: https://w3id.org/imec/idlab/function#equal
+      parameters:
+      - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+        value: $(Class)
+      - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam2
+        value: A
+      return: https://w3id.org/imec/idlab/function#_boolOut
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(Name)

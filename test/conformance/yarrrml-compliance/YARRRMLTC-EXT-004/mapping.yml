@@ -1,0 +1,14 @@
+mappings:
+  station:
+    sources:
+      access: http://example.org/stations
+      type: wot
+      contentType: application/json
+      operationType: read
+      security: 
+        - type: none
+      referenceFormulation: jsonpath
+      iterator: $.station[*]
+    subjects: http://example.org/station/$($.id)
+    po:
+      - [schema:name, $($.name)]

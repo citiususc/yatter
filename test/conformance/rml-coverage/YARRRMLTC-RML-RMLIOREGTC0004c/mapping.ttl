@@ -1,0 +1,17 @@
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "Person" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "root" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "DateOfBirth" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:BirthDay ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/Person/{ID}/{Name}/{DateOfBirth}" ;
+            rml:termType rml:IRI ] .
+

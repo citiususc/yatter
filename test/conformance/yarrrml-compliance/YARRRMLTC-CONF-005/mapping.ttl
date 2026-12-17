@@ -1,0 +1,12 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path "data.csv" ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant <http://example.org/a> ] ; rml:objectMap [ rml:constant "yes" ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant <http://example.org/b> ] ; rml:objectMap [ rml:constant "no" ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant <http://example.org/c> ] ; rml:objectMap [ rml:constant "on" ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant <http://example.org/d> ] ; rml:objectMap [ rml:constant "off" ] ] .

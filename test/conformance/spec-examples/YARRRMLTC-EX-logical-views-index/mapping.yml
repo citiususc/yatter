@@ -1,0 +1,21 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+sources:
+  people-json: [people.json~jsonpath, "$.people[*]"]
+  people-view:
+    viewOn: people-json
+    fields:
+      name: $($.name)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+
+mappings:
+  item:
+    sources: people-view
+    subjects: http://example.org/person/$(name)/item/$(item.#)
+    predicateobjects:
+      - [ex:type, $(item.type)]

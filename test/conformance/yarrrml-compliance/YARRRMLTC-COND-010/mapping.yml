@@ -1,0 +1,20 @@
+prefixes:
+  ex: http://example.org/
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+        condition:
+          function: grel:string_contains
+          parameters:
+            - [grel:valueParam, $(name)]
+            - [grel:string_sub, a]
+  project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)

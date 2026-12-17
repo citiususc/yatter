@@ -9,13 +9,12 @@ mappings:
       credentials:
         username: root
         password: root
-      queryFormulation: mysql
-      query: >
-          Select ('Student' || "ID" ) AS StudentId
-          , "ID"
-          , "Name"
-          from "Student"
-      referenceFormulation: csv
+      referenceFormulation: sql2008query
+      iterator: >
+        Select ('Student' || "ID" ) AS StudentId
+        , "ID"
+        , "Name"
+        from "Student"
     s: http://example.com/$(ID)/$(Name)
     po:
       - [foaf:name, $(Name)]

@@ -1,0 +1,10 @@
+targets:
+  t: dump.nq
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      t: t
+    po:
+      - [foaf:name, $(name)]

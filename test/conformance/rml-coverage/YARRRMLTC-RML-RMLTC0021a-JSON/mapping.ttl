@@ -1,0 +1,15 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.students[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference "$.Sport" ] ;
+                            rml:parentMap [ rml:reference "$.Sport" ] ] ;
+                    rml:parentTriplesMap <#TriplesMap1> ] ;
+            rml:predicateMap [ rml:constant ex:sameSportAs ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/Student/{$.ID}/{$.Name}" ;
+            rml:termType rml:IRI ] .
+

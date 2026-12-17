@@ -1,0 +1,22 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: IOUs
+    subjects:
+      value: $(fname)_$(lname)
+      type: blank
+    predicateobjects:
+    - predicates: a
+      objects: http://example.com/base/IOUs
+    - predicates: http://example.com/base/IOUs#fname
+      objects: $(fname)
+    - predicates: http://example.com/base/IOUs#lname
+      objects: $(lname)
+    - predicates: http://example.com/base/IOUs#amount
+      objects: $(amount)

@@ -1,0 +1,15 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    graphs:
+      function: https://w3id.org/imec/idlab/function#toUpperCaseURL
+      parameters:
+      - parameter: https://w3id.org/imec/idlab/function#_str
+        value: $(url)
+      return: https://w3id.org/imec/idlab/function#_stringOut
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(Name)

@@ -1,0 +1,9 @@
+sources:
+  s:
+    referenceFormulation: csv
+mappings:
+  person:
+    sources: s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: CONNECTIONDSN
+      type: mysql
+      credentials:
+        username: root
+        password: ''
+      referenceFormulation: sql2008table
+      iterator: Friends
+    subjects: http://example.org/$(id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(name)
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $(age)

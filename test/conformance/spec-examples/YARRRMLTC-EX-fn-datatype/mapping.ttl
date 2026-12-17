@@ -1,0 +1,28 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:firstNameLength ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rml-fn:length ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
+          rml:inputValueMap [ rml:reference "firstname" ]
+        ]
+      ] ;
+      rml:datatypeMap [ rml:constant xsd:integer ]
+    ]
+  ] .

@@ -1,0 +1,17 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:referenceFormulation rml:CSV ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.csv" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:toUpperCase ] ;
+                            rml:input [ rml:inputValueMap [ rml:reference "Name" ;
+                                            rml:termType rml:Literal ] ;
+                                    rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
+                    rml:returnMap [ rml:constant grel:stringOut ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{Name}" ;
+            rml:termType rml:IRI ] .
+

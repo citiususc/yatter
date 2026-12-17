@@ -1,0 +1,49 @@
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#LinkMap_1_2> rml:logicalSource [ rml:iterator "student_sport" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "org.postgresql.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "postgres" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:template "http://example.com/sport/{id_sport}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant ex:plays ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/student/{id_student}" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "student" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "org.postgresql.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "postgres" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "lastname" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference "firstname" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/student/{id}" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "sport" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "org.postgresql.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "postgres" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "id" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference "description" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:description ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/sport/{id}" ;
+            rml:termType rml:IRI ] .
+

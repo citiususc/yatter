@@ -1,0 +1,5 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    po:
+      - [a, foaf:Person]

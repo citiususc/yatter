@@ -1,0 +1,12 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: ex:$(ID)
+    graphs: ex:myGraph
+    predicateobjects:
+      - [a, foaf:Person]
+      - [foaf:firstName, $(firstname)]

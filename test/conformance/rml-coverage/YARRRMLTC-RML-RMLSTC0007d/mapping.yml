@@ -1,0 +1,14 @@
+mappings:
+  TriplesMap:
+    sources:
+      access: Friends.xml
+      referenceFormulation: xpath
+      namespaces:
+        ex: http://example.org
+      iterator: //Friends/ex:Character
+    subjects: http://example.org/$(@id)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(ex:name/text\(\))
+    - predicates: http://xmlns.com/foaf/0.1/age
+      objects: $(ex:age/text\(\))

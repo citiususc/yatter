@@ -1,0 +1,18 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#person> a rml:TriplesMap ;
+    rml:logicalSource <http://rules.test/mapping.ttl#person-source> ;
+    rml:subjectMap [ rml:template "http://example.org/{id}" ] .
+
+<http://rules.test/mapping.ttl#person-source> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:Source,
+                csvw:Table ;
+            rml:encoding rml:UTF-16 ;
+            rml:null "",
+                "NULL" ;
+            csvw:dialect [ a csvw:Dialect ;
+                    csvw:delimiter ";" ] ;
+            csvw:url "data/person.csv" ] .
+
