@@ -1,0 +1,19 @@
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#triplesMapPerson> rml:logicalSource <#jsonSource> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.firstName" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :firstName ] ],
+        [ rml:objectMap [ rml:reference "$.lastName" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :lastName ] ] ;
+    rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+<#jsonSource> rml:iterator "$[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+

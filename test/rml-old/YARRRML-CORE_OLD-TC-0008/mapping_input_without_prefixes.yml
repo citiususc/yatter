@@ -1,3 +1,0 @@
-mappings:
-  person:
-    s: ex:$(id)

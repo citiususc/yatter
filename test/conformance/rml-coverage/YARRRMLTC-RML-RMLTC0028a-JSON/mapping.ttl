@@ -1,0 +1,13 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant true ] ;
+            rml:predicateMap [ rml:constant <http://example.org/ns/p> ] ] ;
+    rml:subjectMap [ rml:template "https://example.org/instances/{$.id}" ;
+            rml:termType rml:IRI ] .
+

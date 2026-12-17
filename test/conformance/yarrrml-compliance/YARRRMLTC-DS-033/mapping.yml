@@ -1,0 +1,7 @@
+mappings:
+  person:
+    sources: 
+      - [data.json~jsonpath, "$.people[*]"]
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]

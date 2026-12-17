@@ -1,0 +1,34 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#item> a rml:TriplesMap ;
+  rml:logicalSource <#people-view> ;
+  rml:subjectMap [ rml:template "http://example.org/person/{name}/item/{item.#}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:type ] ;
+    rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#people-json> rml:source [
+    a rml:FilePath ;
+    rml:path "people.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.people[*]" .
+
+<#people-view> rml:viewOn <#people-json> ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "$.name"
+  ], [
+    a rml:IterableField ;
+    rml:iterator "$.items[*]" ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ] ;
+    rml:fieldName "item"
+  ] .

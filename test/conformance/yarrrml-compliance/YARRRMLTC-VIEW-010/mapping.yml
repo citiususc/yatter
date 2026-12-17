@@ -1,0 +1,15 @@
+sources:
+  v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)/item/$(item.#)
+    po:
+      - [rdfs:label, $(item.type)]

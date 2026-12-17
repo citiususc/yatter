@@ -12,10 +12,9 @@
 @prefix formats: <http://www.w3.org/ns/formats/>.
 @prefix void: <http://rdfs.org/ns/void#>.
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#>.
-@base <http://example.com/ns#>.
 
 
-<df_map_0> a rml:TriplesMap;
+<#df_map_0> a rml:TriplesMap;
 
 	rml:logicalSource [
 		a rml:LogicalSource;
@@ -63,6 +62,7 @@
 		rml:objectMap [
 			a rml:ObjectMap;
 			rml:template "{Name} {Surname}";
+			rml:termType rml:Literal;
 		];
 	];
 	rml:predicateObjectMap [
@@ -77,7 +77,7 @@
 	].
 
 
-<df_map_1> a rml:TriplesMap;
+<#df_map_1> a rml:TriplesMap;
 
 	rml:logicalSource [
 		a rml:LogicalSource;
@@ -125,6 +125,7 @@
 		rml:objectMap [
 			a rml:ObjectMap;
 			rml:template "{Name} {Surname}";
+			rml:termType rml:Literal;
 		];
 	];
 	rml:predicateObjectMap [

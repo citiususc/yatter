@@ -1,8 +1,7 @@
 from contextvars import ContextVar
 from .constants import *
+from .constants import _R2RML_EXTENSION_NAMESPACE
 from .vocabulary import turtle_term
-from .errors import InvalidMappingError
-from .termmap import _term_for_format
 
 prefixes_context = ContextVar("yatter_prefixes", default=None)
 
@@ -11,36 +10,22 @@ def get_prefixes():
     return prefixes_context.get() or {}
 
 
-def add_mapping(mapping, mappings, it, mapping_format=RML_OLD_NAMESPACE):
-    map_template = "<" + mapping + "_" + str(it) + "> a "
-    if mappings[mapping]:
-        if mappings[mapping] == "non_asserted":
-            map_template += turtle_term(STAR_NON_ASSERTED_CLASS) + ", "
-    map_template += _term_for_format(R2RML_TRIPLES_MAP, mapping_format) + ";\n\n"
-    return map_template
+def add_mapping(mapping, index):
+    return f"<{mapping}_{index}> a {turtle_term(R2RML_TRIPLES_MAP)};\n\n"
 
 
-def add_prefix(data, mapping_format=RML_OLD_NAMESPACE):
+def add_prefix(data):
     template = []
     common_prefixes = []
-    prefixes_context.set({})
-    if YARRRML_PREFIXES in data:
-        prefixes_context.set(data.get(YARRRML_PREFIXES))
-        prefixes = data.get(YARRRML_PREFIXES)
-        for prefix in prefixes:
-            prefix_uri = data.get(YARRRML_PREFIXES).get(prefix)
-            if mapping_format == RML_NAMESPACE and prefix == "rml" and prefix_uri != RML_NAMESPACE:
-                raise InvalidMappingError("The rml prefix is reserved for RML-Core")
-            check_common_prefixes(prefix_uri, common_prefixes)
-            template.append(RML_PREFIX + " " + prefix + ": <" + prefix_uri + ">.\n")
+    prefixes_context.set(data.get(YARRRML_PREFIXES, {}))
+    for prefix, namespace in get_prefixes().items():
+        check_common_prefixes(namespace, common_prefixes)
+        template.append(f"{RML_PREFIX} {prefix}: <{namespace}>.\n")
 
-    if mapping_format != RML_NAMESPACE and "r2rml" not in common_prefixes:
+    if "r2rml" not in common_prefixes:
         template.append(RML_PREFIX + " " + R2RML_TERM_PREFIX + " <" + R2RML_NAMESPACE + ">.\n")
-    if mapping_format == RML_NAMESPACE:
-        if data.get(YARRRML_PREFIXES, {}).get("rml") != RML_NAMESPACE:
-            template.append(RML_PREFIX + " " + RML_TERM_PREFIX + " <" + RML_NAMESPACE + ">.\n")
-    elif "rml" not in common_prefixes:
-        template.append(RML_PREFIX + " " + RML_TERM_PREFIX + " <" + RML_OLD_NAMESPACE + ">.\n")
+    if "rml" not in common_prefixes:
+        template.append(RML_PREFIX + " " + RML_TERM_PREFIX + " <" + _R2RML_EXTENSION_NAMESPACE + ">.\n")
     if "rdf" not in common_prefixes:
         template.append(RML_PREFIX + " " + RDF_TERM_PREFIX + " <" + RDF_NAMESPACE + ">.\n")
     if "rdfs" not in common_prefixes:
@@ -57,11 +42,11 @@ def add_prefix(data, mapping_format=RML_OLD_NAMESPACE):
         template.append(RML_PREFIX + " " + SCHEMA_TERM_PREFIX + " <" + SCHEMA_NAMESPACE + ">.\n")
     if "formats" not in common_prefixes:
         template.append(RML_PREFIX + " " + FORMATS_TERM_PREFIX + " <" + FORMATS_NAMESPACE + ">.\n")
-    if mapping_format != RML_NAMESPACE and "comp" not in common_prefixes:
+    if "comp" not in common_prefixes:
         template.append(RML_PREFIX + " " + COMPRESSION_TERM_PREFIX + " <" + COMPRESSION_NAMESPACE + ">.\n")
     if "void" not in common_prefixes:
         template.append(RML_PREFIX + " " + VOID_TERM_PREFIX + " <" + VOID_NAMESPACE + ">.\n")
-    if mapping_format != RML_NAMESPACE and "fnml" not in common_prefixes:
+    if "fnml" not in common_prefixes:
         template.append(RML_PREFIX + " " + FNML_TERM_PREFIX + " <" + FNML_NAMESPACE + ">.\n")
     if "grel" not in common_prefixes:
         template.append(RML_PREFIX + " " + GREL_TERM_PREFIX + " <" + GREL_NAMESPACE + ">.\n")
@@ -76,7 +61,7 @@ def add_prefix(data, mapping_format=RML_OLD_NAMESPACE):
 def check_common_prefixes(prefix_uri, common_prefixes):
     if prefix_uri == R2RML_NAMESPACE:
         common_prefixes.append("r2rml")
-    elif prefix_uri == RML_OLD_NAMESPACE:
+    elif prefix_uri == _R2RML_EXTENSION_NAMESPACE:
         common_prefixes.append("rml")
     elif prefix_uri == RDF_NAMESPACE:
         common_prefixes.append("rdf")
@@ -110,27 +95,6 @@ def add_inverse_prefix(rdf_mapping):
         if prefix:
             prefixes[prefix] = uri.toPython()
     return prefixes
-
-
-def get_non_asserted_mappings(yarrrml_data, mapping_format):
-    mappings = dict.fromkeys(list(yarrrml_data.get(YARRRML_MAPPINGS).keys()))
-    for mapping in yarrrml_data.get(YARRRML_MAPPINGS):
-        keys = yarrrml_data.get(YARRRML_MAPPINGS).get(mapping).keys()
-        for key in keys:
-            if type(yarrrml_data.get(YARRRML_MAPPINGS).get(mapping).get(key)) is list:
-                for value in yarrrml_data.get(YARRRML_MAPPINGS).get(mapping).get(key):
-                    if type(value) is dict:
-                        star_data = [value]
-                        if YARRRML_OBJECTS in value:
-                            star_data = value[YARRRML_OBJECTS]
-                        for val in star_data:
-                            if YARRRML_NON_ASSERTED in val:
-                                mappings[val[YARRRML_NON_ASSERTED]] = "non_asserted"
-                                mapping_format = STAR_URI
-                            elif YARRRML_QUOTED in val:
-                                mapping_format = STAR_URI
-
-    return mappings, mapping_format
 
 
 def merge_mapping_section_by_key(key, yarrrml_list):

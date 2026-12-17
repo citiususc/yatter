@@ -1,0 +1,9 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(Name)

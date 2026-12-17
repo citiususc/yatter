@@ -1,0 +1,8 @@
+mappings:
+  person:
+    sources: 
+      access: [a.json, b.xml]
+      iterator: $
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

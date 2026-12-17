@@ -1,0 +1,13 @@
+sources:
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $[*]
+mappings:
+  triplesMapPerson:
+    sources: jsonSource
+    predicateobjects:
+    - predicates: http://example.org/firstName
+      objects: $($.firstName)
+    - predicates: http://example.org/lastName
+      objects: $($.lastName)

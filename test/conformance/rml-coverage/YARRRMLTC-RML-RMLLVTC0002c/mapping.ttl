@@ -1,0 +1,37 @@
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#triplesMapItem> rml:logicalSource <#jsonView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
+                    rml:reference "item.measures.weight" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasWeight ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{name}/item/{item.type}" ;
+            rml:termType rml:IRI ] .
+
+<#jsonSource> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<#jsonView> a rml:LogicalView ;
+    rml:field [ a rml:IterableField ;
+            rml:field [ a rml:IterableField ;
+                    rml:field [ a rml:ExpressionField ;
+                            rml:fieldName "weight" ;
+                            rml:reference "$.weight" ] ;
+                    rml:fieldName "measures" ;
+                    rml:iterator "$.measures" ],
+                [ a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type" ] ;
+            rml:fieldName "item" ;
+            rml:iterator "$.items[*]" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ] ;
+    rml:viewOn <#jsonSource> .
+

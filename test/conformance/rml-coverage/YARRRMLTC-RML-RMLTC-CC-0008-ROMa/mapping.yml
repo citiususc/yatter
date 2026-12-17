@@ -1,0 +1,17 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/Student/$(ID)/$(Name)
+    predicateobjects:
+    - predicates: http://example.com/sameSportAs
+      objects:
+        value: $(ID)
+        type: blank
+        gather:
+        - mapping: TriplesMap1
+          conditions:
+          - - $(Sport)
+            - $(Sport)
+        gatherAs: list

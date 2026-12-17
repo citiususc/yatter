@@ -2,7 +2,7 @@ prefixes:
   foaf: http://xmlns.com/foaf/0.1/
 
 targets:
-  person-target: [data/dump.ttl.gz~void, turtle, gzip]
+  person-target: [data/dump.ttl.gz, turtle, gzip]
 
 mappings:
   student:

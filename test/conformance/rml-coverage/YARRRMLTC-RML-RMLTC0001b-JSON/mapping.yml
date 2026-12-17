@@ -1,0 +1,12 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.json
+      referenceFormulation: jsonpath
+      iterator: $.students[*]
+    subjects:
+      value: $($.Name)
+      type: blank
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.Name)

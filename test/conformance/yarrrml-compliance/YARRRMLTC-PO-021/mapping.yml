@@ -1,0 +1,8 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects: http://example.org/$(friend)~iri

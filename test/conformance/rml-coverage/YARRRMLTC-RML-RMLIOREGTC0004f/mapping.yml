@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mysql
+      credentials:
+        username: root
+        password: ''
+      referenceFormulation: sql2008query
+      iterator: SELECT CONCAT('Student', ID) AS StudentId, ID, Name FROM student
+    subjects:
+      value: $(StudentId)
+      type: blank
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(Name)

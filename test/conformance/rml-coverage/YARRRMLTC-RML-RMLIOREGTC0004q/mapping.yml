@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mysql
+      credentials:
+        username: root
+        password: ''
+      referenceFormulation: sql2008query
+      iterator: "\n        SELECT Name, COUNT(Sport) as SPORTCOUNT\n        FROM Student\n        GROUP BY Name\n        "
+    subjects: http://example.com/resource/student_$(Name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $(Name)
+    - predicates: http://example.com/numSport
+      objects: $(SPORTCOUNT)

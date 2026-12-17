@@ -1,0 +1,32 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path "data.csv" ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:graphMap [ rml:constant <http://example.org/people> ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/knows> ] ;
+    rml:objectMap [ rml:template "http://example.org/{friend}" ; rml:termType rml:IRI ] ;
+    rml:graphMap [ rml:constant <http://example.org/friends> ]
+  ] .
+
+<#person_inverse_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path "data.csv" ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{friend}" ;
+    rml:termType rml:IRI ;
+    rml:graphMap [ rml:constant <http://example.org/people> ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/knownBy> ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ; rml:termType rml:IRI ] ;
+    rml:graphMap [ rml:constant <http://example.org/friends> ]
+  ] .

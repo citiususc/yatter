@@ -1,0 +1,20 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:template "http://www.w3.org/2001/XMLSchema#{type}" ]
+    ]
+  ] .

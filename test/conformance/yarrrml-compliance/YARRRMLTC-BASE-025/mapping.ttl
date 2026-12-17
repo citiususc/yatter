@@ -1,0 +1,93 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:worksOn ] ;
+    rml:objectMap [
+      rml:parentTriplesMap <#project_0> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "id" ]
+      ]
+    ], [
+      rml:parentTriplesMap <#project_1> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "id" ]
+      ]
+    ]
+  ] .
+
+<#project_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{id}" ] .
+
+<#project_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/team/{id}" ] .
+
+<#person_inverse_0_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:hasMember ] ;
+    rml:objectMap [
+      rml:parentTriplesMap <#person> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "id" ] ;
+        rml:parentMap [ rml:reference "projectID" ]
+      ]
+    ]
+  ] .
+
+<#person_inverse_0_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/team/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:hasMember ] ;
+    rml:objectMap [
+      rml:parentTriplesMap <#person> ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference "id" ] ;
+        rml:parentMap [ rml:reference "projectID" ]
+      ]
+    ]
+  ] .

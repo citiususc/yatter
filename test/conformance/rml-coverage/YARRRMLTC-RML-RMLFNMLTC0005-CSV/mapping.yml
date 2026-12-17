@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects:
+        function: http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase
+        parameters:
+        - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+          value:
+            value: 'Name: $(Name)'
+            type: iri
+        return: http://users.ugent.be/~bjdmeest/function/grel.ttl#stringOut

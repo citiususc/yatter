@@ -1,0 +1,15 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:reference "$.BAR" ] ;
+                    rml:reference "$.FOO" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:x ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.FOO}" ;
+            rml:termType rml:IRI ] .
+

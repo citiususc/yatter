@@ -6,7 +6,7 @@ mappings:
   student:
     graph: http://example.com/graph/students
     sources:
-      - ['student.json~jsonpath','$.students[*]']
+      - ['student.json~jsonpath', '$.students[*]']
     s: http://example.com/resource/student_$(ID)
     po:
       - [rdf:type, http://example.com/ontology/Student]
@@ -16,16 +16,12 @@ mappings:
       - p: http://example.com/ontology/practises
         o:
           mapping: sport
-          condition:
-            function: equal
-            parameters:
-              - [str1, $(Sport)]
-              - [str2, $(Name)]
+          condition: [$(Sport), $(Name)]
         graph: http://example.com/graph/practise
   sport:
     graph: http://example.com/graph/sports
     sources:
-      - ['sport.json~jsonpath','$.sports[*]']
+      - ['sport.json~jsonpath', '$.sports[*]']
     s: http://example.com/resource/sport_$(ID)
     po:
       - [rdf:type, http://example.com/ontology/Sport]

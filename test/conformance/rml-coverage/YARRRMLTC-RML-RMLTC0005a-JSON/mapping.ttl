@@ -1,0 +1,18 @@
+@prefix ex: <http://example.com/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.persons[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "ious.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.amount" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:owes ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.fname};{$.lname}" ;
+            rml:termType rml:IRI ] .
+

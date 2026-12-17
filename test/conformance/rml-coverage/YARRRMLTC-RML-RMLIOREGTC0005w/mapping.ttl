@@ -1,0 +1,24 @@
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix ex: <http://example.com/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "Patient" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "org.postgresql.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "postgres" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "weight" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:weight ] ],
+        [ rml:objectMap [ rml:reference "height" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:height ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/Patient{id}" ;
+            rml:termType rml:IRI ] .
+

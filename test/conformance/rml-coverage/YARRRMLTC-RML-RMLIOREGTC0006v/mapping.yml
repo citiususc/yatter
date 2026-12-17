@@ -1,0 +1,22 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mssql
+      credentials:
+        username: sa
+        password: YourSTRONG!Passw0rd;
+      referenceFormulation: sql2008table
+      iterator: Patient
+    subjects: http://example.com/Patient/$(ID)
+    predicateobjects:
+    - predicates: http://example.com/gender
+      objects: $(Sex)
+    - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      objects: http://xmlns.com/foaf/0.1/Person
+    - predicates: http://example.com/id
+      objects: $(ID)
+    - predicates: http://example.com/firstName
+      objects: $(FirstName)
+    - predicates: http://example.com/lastName
+      objects: $(LastName)

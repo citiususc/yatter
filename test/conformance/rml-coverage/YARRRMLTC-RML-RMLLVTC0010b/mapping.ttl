@@ -1,0 +1,57 @@
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#triplesMapPerson> rml:logicalSource <#csvView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+                    rml:reference "csvBirthyear" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template "http://example.org/person/{csvName}/item/{jsonItem}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{csvName}" ;
+            rml:termType rml:IRI ] .
+
+<#csvSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<#csvView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "csvName" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "csvBirthyear" ;
+            rml:reference "birthyear" ] ;
+    rml:innerJoin [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName "jsonItem" ;
+                    rml:reference "jsonItem" ] ;
+            rml:joinCondition [ rml:childMap [ rml:constant "human" ] ;
+                    rml:parentMap [ rml:reference "jsonRace" ] ],
+                [ rml:childMap [ rml:reference "csvName" ] ;
+                    rml:parentMap [ rml:reference "jsonName" ] ] ;
+            rml:parentLogicalView <#jsonView> ] ;
+    rml:viewOn <#csvSource> .
+
+<#jsonSource> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath,
+                rml:Source ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<#jsonView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "jsonRace" ;
+            rml:reference "$.race" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "jsonName" ;
+            rml:reference "$.name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "jsonItem" ;
+            rml:reference "$.items[*]" ] ;
+    rml:viewOn <#jsonSource> .
+

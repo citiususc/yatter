@@ -1,0 +1,10 @@
+mappings:
+  TriplesMap2:
+    sources:
+      access: companies.json
+      referenceFormulation: jsonpath
+      iterator: $.companies[*]
+    subjects: http://example.org/$($.name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects: $($.name)

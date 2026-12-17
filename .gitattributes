@@ -1,0 +1,6 @@
+# Keep the vendored YARRRML corpus and comparator byte-for-byte across platforms.
+test/conformance/**/mapping.yml -text
+test/conformance/**/mapping.ttl -text
+test/conformance/test-cases.csv -text
+test/conformance/rml_compare.py -text
+test/conformance/LICENSE -text

@@ -1,0 +1,15 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  rml-fn: http://w3id.org/rml/fn/
+
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    predicateobjects:
+     - predicates: foaf:firstName
+       objects:
+        - function: rml-fn:toUpperCase
+          parameters:
+           - parameter: rml-fn:input
+             value: $(firstname)

@@ -1,0 +1,68 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#people-view> rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "birthyear" ;
+    rml:reference "birthyear"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:IriSafeAnnotation ;
+    rml:onFields ( "name" "birthyear" )
+  ], [
+    a rml:PrimaryKeyAnnotation ;
+    rml:onFields ( "name" "birthyear" )
+  ] .
+
+<#items-view> rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "items.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "owner" ;
+    rml:reference "owner"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "ownerBirthyear" ;
+    rml:reference "ownerBirthyear"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:ForeignKeyAnnotation ;
+    rml:onFields ( "owner" "ownerBirthyear" ) ;
+    rml:targetView <#people-view> ;
+    rml:targetFields ( "name" "birthyear" )
+  ], [
+    a rml:NotNullAnnotation ;
+    rml:onFields ( "owner" "ownerBirthyear" )
+  ], [
+    a rml:UniqueAnnotation ;
+    rml:onFields ( "id" )
+  ] .
+
+<#item> a rml:TriplesMap ;
+  rml:logicalSource <#items-view> ;
+  rml:subjectMap [ rml:template "http://example.org/item/{id}" ] .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#people-view> ;
+  rml:subjectMap [ rml:template "http://example.org/person/{name}" ] .

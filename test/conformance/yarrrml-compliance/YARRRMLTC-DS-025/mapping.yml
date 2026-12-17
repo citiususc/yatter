@@ -1,0 +1,10 @@
+mappings:
+  person:
+    sources: 
+      access: data.csv
+      referenceFormulation: csv
+      delimiter: ";"
+      root: cwd
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

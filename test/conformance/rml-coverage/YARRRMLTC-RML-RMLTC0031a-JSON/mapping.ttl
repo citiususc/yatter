@@ -1,0 +1,15 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant "en" ] ;
+                    rml:reference "$.label" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.ID}" ;
+            rml:termType rml:IRI ] .
+

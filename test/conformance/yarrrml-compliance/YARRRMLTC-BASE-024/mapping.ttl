@@ -1,0 +1,62 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<#person_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "a.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{friend}" ; rml:termType rml:IRI ]
+  ] .
+
+<#person_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "b.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{friend}" ; rml:termType rml:IRI ]
+  ] .
+
+<#person_inverse_0_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "a.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{friend}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ; rml:termType rml:IRI ]
+  ] .
+
+<#person_inverse_0_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "b.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{friend}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ; rml:termType rml:IRI ]
+  ] .

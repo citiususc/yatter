@@ -1,0 +1,22 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:referenceFormulation rml:CSV ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "student.csv" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
+    rml:subjectMap [ rml:condition [ rml:functionExecution [ rml:functionMap [ rml:constant idlab-fn:equal ] ;
+                            rml:input [ rml:inputValueMap [ rml:constant "A" ] ;
+                                    rml:parameterMap [ rml:constant grel:valueParam2 ] ],
+                                [ rml:inputValueMap [ rml:reference "Class" ;
+                                            rml:termType rml:Literal ] ;
+                                    rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
+                    rml:returnMap [ rml:constant idlab-fn:_boolOut ] ] ;
+            rml:template "http://example.com/{Name}" ;
+            rml:termType rml:IRI ] .
+

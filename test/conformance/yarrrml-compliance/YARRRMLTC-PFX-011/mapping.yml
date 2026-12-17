@@ -1,0 +1,7 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:isbn, urn:isbn:0451450523~iri]
+      - [foaf:mbox, mailto:info@example.org~iri]

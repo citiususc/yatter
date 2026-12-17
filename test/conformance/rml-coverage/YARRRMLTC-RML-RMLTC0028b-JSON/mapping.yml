@@ -1,0 +1,14 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: https://example.org/instances/$($.id)
+    graphs: graph:1
+    predicateobjects:
+    - predicates: a
+      objects: http://schema.org/Person
+    - predicates: http://schema.org/givenName
+      objects: $($.name)
+      graphs: defaultGraph

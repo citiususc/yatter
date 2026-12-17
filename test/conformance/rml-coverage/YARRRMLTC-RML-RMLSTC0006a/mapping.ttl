@@ -1,0 +1,21 @@
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap> rml:logicalSource [ rml:iterator "Friends" ;
+            rml:referenceFormulation rml:SQL2008Table ;
+            rml:source [ a rml:Source,
+                        d2rq:Database ;
+                    d2rq:jdbcDSN "CONNECTIONDSN" ;
+                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+                    d2rq:password "" ;
+                    d2rq:username "root" ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference "age" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{id}" ;
+            rml:termType rml:IRI ] .
+

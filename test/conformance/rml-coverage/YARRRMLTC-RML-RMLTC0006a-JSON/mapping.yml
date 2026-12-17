@@ -1,0 +1,11 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.json
+      referenceFormulation: jsonpath
+      iterator: $.students[*]
+    subjects: http://example.com/BadStudent
+    graphs: http://example.com/graph/student
+    predicateobjects:
+    - predicates: http://example.com/description
+      objects: Bad Student

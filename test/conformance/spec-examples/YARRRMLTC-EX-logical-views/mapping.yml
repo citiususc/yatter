@@ -1,0 +1,28 @@
+prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+sources:
+  json-view:
+    viewOn: [people.json~jsonpath, "$.people[*]"]
+    fields:
+      nameJson: $($.name)
+      email: $($.email)
+  csv-view:
+    viewOn: [people.csv~csv]
+    fields:
+      nameCsv: $(name)
+      birthyear: $(birthyear)
+    leftJoin:
+      - parent: json-view
+        condition: [$(nameCsv), $(nameJson)]
+        fields:
+          email: $(email)
+
+mappings:
+  person:
+    sources: csv-view
+    subjects: http://example.org/person/$(nameCsv)
+    predicateobjects:
+      - [ex:birthYear, $(birthyear), xsd:gYear]
+      - [ex:email, $(email)]

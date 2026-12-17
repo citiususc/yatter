@@ -1,0 +1,10 @@
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: 
+      value: http://example.org/$(id)
+      targets: 
+        access: dump.ttl
+        serialization: turtle
+    po:
+      - [foaf:name, $(name)]

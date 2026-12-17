@@ -31,16 +31,9 @@ python3 -m yatter -i path_to_input_yarrrml.yml -o path_to_rdf_mapping.ttl [-f R2
 python3 -m yatter -i path_to_input_rdf_mapping.ttl -o path_to_output_yarrrml.yml [-f R2RML]
 ```
 
-`-f` selects the profile for either direction:
-
-- `RML` (default): the current RML-Core vocabulary,
-  `http://w3id.org/rml/`.
-- `RML-OLD`: the previous RML vocabulary, for compatibility.
-- `R2RML`: R2RML.
-
-The new profile supports the implemented RML-IO, FNML and collection features;
-RML-Star and Logical Views are not supported in this profile. Existing
-RML-Star mappings can still use `RML-OLD`.
+The CLI defaults to `RML` (`http://w3id.org/rml/`) in both directions. Use
+`-f R2RML` for relational mappings in the R2RML vocabulary. Yatter writes
+Turtle with prefixes and indented mapping blocks in source order.
 
 ## Execution as a library
 
@@ -49,28 +42,14 @@ If you want to include the module in your implementation:
 ```python
 import yatter
 from rdflib import Graph
-from ruamel.yaml import YAML
-# YARRRML to RML
-yaml = YAML(typ='safe', pure=True)
-with open("path-to-yarrrml.yml") as mapping_file:
-    yarrrml_mapping = yaml.load(mapping_file)
+# YARRRML to RML. The loader retains number spellings such as 1.50.
+with open("path-to-yarrrml.yml", encoding="utf-8") as mapping_file:
+    yarrrml_mapping = yatter.load_mapping(mapping_file)
 rml_content = yatter.translate(yarrrml_mapping)
 # RML to YARRRML
 rml_graph = Graph().parse("path-to-rml-mapping.ttl", format="turtle")
 yarrrml_content = yatter.inverse_translate(rml_graph)
 ```
-- for the previous RML profile, pass its namespace explicitly in either direction:
-```python
-from yatter.constants import RML_OLD_NAMESPACE
-
-rml_content = yatter.translate(yarrrml_mapping, mapping_format=RML_OLD_NAMESPACE)
-yarrrml_content = yatter.inverse_translate(rml_graph, mapping_format=RML_OLD_NAMESPACE)
-```
-`RML_NAMESPACE` identifies the current vocabulary; `RML_OLD_NAMESPACE` identifies
-the previous one. The former `_URI` namespace names remain available as aliases.
-Code that used `RML_URI` for legacy RML must use `RML_OLD_NAMESPACE`.
-Vocabulary term constants now contain full IRIs rather than prefixed names; Turtle
-output remains prefixed and human-readable.
 - for translating **YARRRML mappings** to **R2RML mappings** (and inverse):
 ```python
 import yatter
@@ -99,25 +78,41 @@ for mapping_path in ["mapping1.yml", "mapping2.yml"]:
 yarrrml_content = yatter.merge_mappings(list_yarrrml_mappings)
 ```
 
-## Specifications conformant:
+## Migrating from the previous RML profile
 
-These are the following specifications used by the translation process:
-- YARRRML: https://w3id.org/kg-construct/yarrrml
-- R2RML: https://www.w3.org/TR/r2rml/ 
-- RML-Core: https://kg-construct.github.io/rml-core/spec/docs/
-- Previous RML: https://rml.io/specs/rml/
-- RML-star (previous RML profile): https://w3id.org/rml/star/spec
-- RML-IO: https://w3id.org/rml/io/spec
-- RML-FNML: https://w3id.org/rml/fnml/spec
-- RML-CC: https://w3id.org/rml/cc/spec
+Remove `-f RML-OLD` from CLI invocations and omit `mapping_format` in Python
+calls, or pass `yatter.constants.RML_NAMESPACE` explicitly. The CLI rejects
+`RML-OLD` and the API rejects the previous namespace
+`http://semweb.mmlab.be/ns/rml#`. Re-export existing YARRRML to generate current
+RML mapping files. For legacy Turtle without its original YARRRML, migrate the
+mapping constructs before importing, since file sources, SQL sources, joins,
+function executions, and targets have structural changes across the vocabularies.
 
-SQL sources in the new profile require an access description; database type
-and credentials are optional. Existing `rml:` prefix declarations for the previous
-namespace must be renamed or removed when selecting RML-Core. Inverse translation
-rejects some unsupported constructs rather than silently discarding them, including
-typed or language-tagged constant literals, multiple logical targets on one
-term map, and file-source options such as encoding and compression.
+For SQL sources, use a JDBC access string and put the query or table name in
+`iterator`. Select `sql2008query` or `sql2008table` as appropriate. For functions,
+use `function` and `parameters`. For joins, use `mapping` and a
+`[child expression, parent expression]` condition. Quoted and non-asserted
+triples maps from RML-Star are retired.
 
+## Specification and tests
+
+The reference is the [YARRRML specification (2026-12-16)](https://w3id.org/rml/yarrrml/spec/20261216/).
+The mappings use [RML Core](https://w3id.org/rml/core/spec),
+[RML-IO](https://w3id.org/rml/io/spec), [RML-FNML](https://w3id.org/rml/fnml/spec),
+[RML-CC](https://w3id.org/rml/cc/spec), and [RML Logical Views](https://w3id.org/rml/lv/spec).
+The inverse translator emits the expanded rule structure when the original
+YARRRML shorthand cannot be recovered from RDF.
+
+From the Yatter root, after installing the test dependencies:
+
+```bash
+poetry install --with test
+poetry run pytest --collect-only -q test/conformance
+poetry run pytest -q
+```
+
+The [conformance suite](test/conformance/README.md) records the pinned reference,
+fixture differences, and commands for translation and inverse checks.
 
 ## Cite this work:
 If you used Yatter in your work, please cite the [ICWE2023](https://icwe2023.webengineering.org/program/) [paper](http://davidchavesfraga.com/outcomes/papers/2023/iglesias2023yatter.pdf):

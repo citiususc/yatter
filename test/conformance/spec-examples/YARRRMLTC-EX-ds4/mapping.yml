@@ -1,0 +1,9 @@
+sources:
+  person-source: [data/person.json~jsonpath, $]
+  person-source2: [data/person2.json~jsonpath, "$.persons[*]"]
+
+mappings:
+  person:
+    sources:
+      - person-source
+      - person-source2

@@ -1,0 +1,23 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#person> a rml:TriplesMap ;
+    rml:logicalSource [ rml:referenceFormulation rml:CSV ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:subjectMap [ rml:logicalTarget [ a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [ a rml:FilePath ;
+                            rml:path "data/dump2.nq" ;
+                            rml:root rml:MappingDirectory ] ],
+                <http://rules.test/mapping.ttl#person-target> ;
+            rml:template "http://example.org/{id}" ] .
+
+<http://rules.test/mapping.ttl#person-target> a rml:LogicalTarget ;
+    rml:serialization formats:N-Quads ;
+    rml:target [ a rml:FilePath ;
+            rml:path "data/dump1.nq" ;
+            rml:root rml:MappingDirectory ] .
+

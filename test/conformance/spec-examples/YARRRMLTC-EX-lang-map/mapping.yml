@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+      - predicates: foaf:name
+        objects:
+          value: $($.name)
+          language: $($.lang)

@@ -1,0 +1,12 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $[*]
+    subjects: https://example.org/instances/$($.id)
+    predicateobjects:
+    - predicates: http://example.org/ns/p
+      objects:
+        value: train
+        language: en

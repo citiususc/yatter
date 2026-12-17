@@ -1,0 +1,14 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference "$.trip" ] ;
+                            rml:parentMap [ rml:reference "$.trip" ] ] ;
+                    rml:parentTriplesMap <#TriplesMap1> ] ;
+            rml:predicateMap [ rml:constant <http://example.com/ontology/sameTripAs> ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/resource/stop_{$.stop}" ;
+            rml:termType rml:IRI ] .
+

@@ -1,0 +1,12 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: ious.json
+      referenceFormulation: jsonpath
+      iterator: $.persons[*]
+    subjects: http://example.com/$($.fname);$($.lname)
+    predicateobjects:
+    - predicates: a
+      objects: http://xmlns.com/foaf/0.1/Person
+    - predicates: http://example.com/owes
+      objects: $($.amount)

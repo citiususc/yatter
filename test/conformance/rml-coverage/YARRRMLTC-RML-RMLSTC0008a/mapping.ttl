@@ -1,0 +1,33 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
+                    rml:path "Friends.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference "$.age" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{$.id}" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
+                    rml:path "Friends2.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference "$.age" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/{$.id}" ;
+            rml:termType rml:IRI ] .
+

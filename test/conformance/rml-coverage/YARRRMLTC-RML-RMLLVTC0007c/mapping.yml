@@ -1,0 +1,28 @@
+sources:
+  mixedJSONView:
+    viewOn: mixedJSONSource
+    fields:
+      name: $($.name)
+      items:
+        value: $($.items)
+        fields:
+          item:
+            referenceFormulation: csv
+            fields:
+              type: $(type)
+              weight: $(weight)
+  mixedJSONSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapItem:
+    sources: mixedJSONView
+    subjects: http://example.org/item_$(#)_$(items.item.#)
+    predicateobjects:
+    - predicates: http://example.org/hasType
+      objects: $(items.item.type)
+    - predicates: http://example.org/hasWeight
+      objects:
+        value: $(items.item.weight)
+        datatype: http://www.w3.org/2001/XMLSchema#integer

@@ -1,0 +1,43 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix : <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#triplesMapPerson> rml:logicalSource <http://rules.test/mapping.ttl#csvView> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "status" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasStatus ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{csvName}" ;
+            rml:termType rml:IRI ] .
+
+<http://rules.test/mapping.ttl#csvSource> rml:referenceFormulation rml:CSV ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.csv" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#csvView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "csvName" ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "csvBirthyear" ;
+            rml:reference "birthyear" ] ;
+    rml:innerJoin [ rml:field [ a rml:ExpressionField ;
+                    rml:constant "student" ;
+                    rml:fieldName "status" ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference "csvName" ] ;
+                    rml:parentMap [ rml:reference "jsonName" ] ] ;
+            rml:parentLogicalView <http://rules.test/mapping.ttl#jsonView> ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#csvSource> .
+
+<http://rules.test/mapping.ttl#jsonSource> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#jsonView> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "jsonName" ;
+            rml:reference "$.name" ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#jsonSource> .
+

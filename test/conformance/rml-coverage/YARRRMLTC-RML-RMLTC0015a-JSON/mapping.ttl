@@ -1,0 +1,27 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.countries[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "country_en.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant "en" ] ;
+                    rml:reference "$.Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.Code}" ;
+            rml:termType rml:IRI ] .
+
+<#TriplesMap2> rml:logicalSource [ rml:iterator "$.countries[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "country_es.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant "es" ] ;
+                    rml:reference "$.Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/{$.Code}" ;
+            rml:termType rml:IRI ] .
+

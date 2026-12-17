@@ -1,0 +1,28 @@
+@base <http://rules.test/mapping.ttl> .
+@prefix ex: <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<http://rules.test/mapping.ttl#item> a rml:TriplesMap ;
+    rml:logicalSource <http://rules.test/mapping.ttl#people-view> ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "item.type" ] ;
+            rml:predicateMap [ rml:constant ex:type ] ] ;
+    rml:subjectMap [ rml:template "http://example.org/person/{name}/item/{item.#}" ] .
+
+<http://rules.test/mapping.ttl#people-json> rml:iterator "$.people[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:source [ a rml:FilePath ;
+            rml:path "people.json" ;
+            rml:root rml:MappingDirectory ] .
+
+<http://rules.test/mapping.ttl#people-view> a rml:LogicalView ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ],
+        [ a rml:IterableField ;
+            rml:field [ a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type" ] ;
+            rml:fieldName "item" ;
+            rml:iterator "$.items[*]" ] ;
+    rml:viewOn <http://rules.test/mapping.ttl#people-json> .
+

@@ -1,0 +1,12 @@
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:predicateObjectMap [ rml:objectMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:toUpperCase ] ;
+                            rml:input [ rml:inputValueMap [ rml:constant "Gaston Lagaffe" ] ;
+                                    rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
+                    rml:languageMap [ rml:constant "fr-BE" ] ;
+                    rml:returnMap [ rml:constant grel:stringOut ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
+    rml:subjectMap [ rml:constant <http://example.com/Gaston> ] .
+

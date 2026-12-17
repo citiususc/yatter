@@ -1,0 +1,16 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: mysql
+      credentials:
+        username: root
+        password: ''
+      referenceFormulation: sql2008query
+      iterator: "\n      SELECT EMP.*, (CASE job\n        WHEN 'CLERK' THEN 'general-office'\n        WHEN 'NIGHTGUARD' THEN 'security'\n        WHEN 'ENGINEER' THEN 'engineering'\n      END) AS ROLE FROM EMP\n    "
+    subjects: http://data.example.com/employee/$(empno)
+    predicateobjects:
+    - predicates: http://example.com/ns#role
+      objects:
+        value: http://data.example.com/roles/$(ROLE)
+        type: iri

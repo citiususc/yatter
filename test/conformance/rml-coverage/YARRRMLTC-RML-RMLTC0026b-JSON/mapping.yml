@@ -1,0 +1,20 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: persons.json
+      referenceFormulation: jsonpath
+      iterator: $.persons[*]
+    base: http://tp1.com/
+    subjects: $($.fname)
+    predicateobjects:
+    - predicates: http://example.com/amount
+      objects: $($.amount)
+  TriplesMap2:
+    sources:
+      access: persons.json
+      referenceFormulation: jsonpath
+      iterator: $.persons[*]
+    subjects: $($.lname)
+    predicateobjects:
+    - predicates: http://example.com/amount
+      objects: $($.amount)

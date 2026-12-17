@@ -1,0 +1,10 @@
+sources:
+  person-source:
+    access: [a.csv, b.csv]
+    referenceFormulation: csv
+mappings:
+  person:
+    sources: person-source
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

@@ -1,22 +1,12 @@
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF
-from rdflib.compare import isomorphic
-from ruamel.yaml import YAML
-
 import yatter
+from conformance.cases import check_rules, read_mapping
+from conformance.rml_compare import parse_rules
 
 
 def test_yarrrml_memory_tc_0009():
-    directory = Path(__file__).parent
-    with (directory / "mapping.yml").open() as source:
-        mapping = YAML(typ="safe", pure=True).load(source)
-    actual = yatter.translate(mapping)
-    expected = (directory / "mapping.ttl").read_text()
-
-    assert actual == expected
-    assert isomorphic(
-        Graph().parse(data=actual, format="turtle"),
-        Graph().parse(data=expected, format="turtle"),
-    )
-    assert list(Graph().parse(data=actual, format="turtle").subjects(RDF.type, Namespace("https://w3id.org/okn/o/sd#").DatasetSpecification))
+    folder = Path(__file__).parent
+    expected = parse_rules((folder / "mapping.ttl").read_text(encoding="utf-8"), data=True)
+    actual = parse_rules(yatter.translate(read_mapping(folder)), data=True)
+    check_rules(expected, actual)

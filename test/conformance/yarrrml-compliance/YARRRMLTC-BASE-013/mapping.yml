@@ -1,0 +1,11 @@
+sources:
+  person-view:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+mappings:
+  person:
+    sources: person-view
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

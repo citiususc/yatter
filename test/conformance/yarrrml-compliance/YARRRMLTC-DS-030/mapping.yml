@@ -1,0 +1,9 @@
+mappings:
+  person:
+    sources: 
+      access: data.csv.rar
+      referenceFormulation: csv
+      compression: rar
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

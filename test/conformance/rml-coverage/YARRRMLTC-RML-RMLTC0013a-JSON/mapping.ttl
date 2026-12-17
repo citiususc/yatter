@@ -1,0 +1,14 @@
+@prefix ex: <http://example.com/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$.persons[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "persons.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.DateOfBirth" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:BirthDay ] ] ;
+    rml:subjectMap [ rml:template "http://example.com/Person/{$.ID}/{$.Name}/{$.DateOfBirth}" ;
+            rml:termType rml:IRI ] .
+

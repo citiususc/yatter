@@ -1,0 +1,38 @@
+sources:
+  csvView:
+    viewOn: csvSource
+    fields:
+      csvName: $(name)
+      csvBirthyear: $(birthyear)
+    leftJoin:
+    - parent: jsonView
+      condition:
+      - $(csvName)
+      - $(jsonName)
+      fields:
+        jsonItem: $(jsonItem)
+  csvSource:
+    access: people.csv
+    referenceFormulation: csv
+  jsonView:
+    viewOn: jsonSource
+    fields:
+      jsonName: $($.name)
+      jsonItem: $($.items[*])
+  jsonSource:
+    access: people.json
+    referenceFormulation: jsonpath
+    iterator: $.people[*]
+mappings:
+  triplesMapPerson:
+    sources: csvView
+    subjects: http://example.org/person/$(csvName)
+    predicateobjects:
+    - predicates: http://example.org/hasBirthYear
+      objects:
+        value: $(csvBirthyear)
+        datatype: http://www.w3.org/2001/XMLSchema#gYear
+    - predicates: http://example.org/hasItem
+      objects:
+        value: http://example.org/person/$(csvName)/item/$(jsonItem)
+        type: iri

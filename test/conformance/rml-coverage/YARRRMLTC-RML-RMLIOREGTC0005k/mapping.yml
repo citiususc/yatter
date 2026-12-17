@@ -1,0 +1,14 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: CONNECTIONDSN
+      type: postgresql
+      credentials:
+        username: postgres
+        password: ''
+      referenceFormulation: sql2008query
+      iterator: SELECT ID, Name FROM student
+    subjects: http://example.com/$(ID)/$(Name)
+    predicateobjects:
+    - predicates: http://example.com/id
+      objects: $(ID)

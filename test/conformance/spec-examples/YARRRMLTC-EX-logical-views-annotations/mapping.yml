@@ -1,0 +1,30 @@
+sources:
+  people-view:
+    viewOn: [people.csv~csv]
+    fields:
+      name: $(name)
+      birthyear: $(birthyear)
+    annotations:
+      - primaryKey: [name, birthyear]
+      - iriSafe: [name, birthyear]
+  items-view:
+    viewOn: [items.csv~csv]
+    fields:
+      id: $(id)
+      owner: $(owner)
+      ownerBirthyear: $(ownerBirthyear)
+    annotations:
+      - unique: id
+      - notNull: [owner, ownerBirthyear]
+      - foreignKey: [owner, ownerBirthyear]
+        targetView: people-view
+        targetFields: [name, birthyear]
+
+# Not in the spec: mappings that use the views.
+mappings:
+  person:
+    sources: people-view
+    subjects: http://example.org/person/$(name)
+  item:
+    sources: items-view
+    subjects: http://example.org/item/$(id)

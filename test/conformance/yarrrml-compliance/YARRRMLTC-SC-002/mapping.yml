@@ -1,0 +1,6 @@
+m:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]

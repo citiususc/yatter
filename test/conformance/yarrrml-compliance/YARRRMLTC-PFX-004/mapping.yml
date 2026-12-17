@@ -1,0 +1,8 @@
+prefixes:
+  p: people/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: p:$(id)
+    po:
+      - [a, foaf:Person]

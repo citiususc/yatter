@@ -1,0 +1,6 @@
+sources:
+  person-source: [data/person.json~jsonpath, $]
+
+mappings:
+  person:
+    sources: person-source

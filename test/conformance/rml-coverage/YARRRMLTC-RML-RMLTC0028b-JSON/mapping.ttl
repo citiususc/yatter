@@ -1,0 +1,19 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix s: <http://schema.org/> .
+
+<#TriplesMap1> rml:logicalSource [ rml:iterator "$[*]" ;
+            rml:referenceFormulation rml:JSONPath ;
+            rml:source [ a rml:FilePath ;
+                    rml:path "data.json" ;
+                    rml:root rml:MappingDirectory ] ] ;
+    rml:predicateObjectMap [ rml:graphMap [ rml:constant rml:defaultGraph ] ;
+            rml:objectMap [ rml:reference "$.name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant s:givenName ] ],
+        [ rml:objectMap [ rml:constant s:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
+    rml:subjectMap [ rml:graphMap [ rml:constant <graph:1> ] ;
+            rml:template "https://example.org/instances/{$.id}" ;
+            rml:termType rml:IRI ] .
+

@@ -1,0 +1,7 @@
+mappings:
+  person:
+    # Not in the spec: the source that the example leaves out.
+    sources: data/person.csv~csv
+    predicateobjects:
+      - predicates: [foaf:name, rdfs:label]
+        objects: [$(firstname), $(lastname)]

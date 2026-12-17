@@ -1,0 +1,18 @@
+mappings:
+  TriplesMap1:
+    sources:
+      access: student.csv
+      referenceFormulation: csv
+    subjects: http://example.com/$(Name)
+    predicateobjects:
+    - predicates: http://xmlns.com/foaf/0.1/name
+      objects:
+        value: $(Name)
+        datatype:
+          function: http://users.ugent.be/~bjdmeest/function/grel.ttl#string_substring
+          parameters:
+          - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+            value: $(Type)
+          - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#p_int_i_from
+            value: '0'
+          return: http://users.ugent.be/~bjdmeest/function/grel.ttl#stringOut
