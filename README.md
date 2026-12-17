@@ -76,22 +76,6 @@ for mapping_path in ["mapping1.yml", "mapping2.yml"]:
 yarrrml_content = yatter.merge_mappings(list_yarrrml_mappings)
 ```
 
-## Migrating from the previous RML profile
-
-Remove `-f RML-OLD` from CLI invocations and omit `mapping_format` in Python
-calls, or pass `yatter.constants.RML_NAMESPACE` explicitly. The CLI rejects
-`RML-OLD` and the API rejects the previous namespace
-`http://semweb.mmlab.be/ns/rml#`. Re-export existing YARRRML to generate current
-RML mapping files. For legacy Turtle without its original YARRRML, migrate the
-mapping constructs before importing, since file sources, SQL sources, joins,
-function executions, and targets have structural changes across the vocabularies.
-
-For SQL sources, use a JDBC access string and put the query or table name in
-`iterator`. Select `sql2008query` or `sql2008table` as appropriate. For functions,
-use `function` and `parameters`. For joins, use `mapping` and a
-`[child expression, parent expression]` condition. Quoted and non-asserted
-triples maps from RML-Star are retired.
-
 ## Specification
 
 The reference is the [YARRRML specification (2026-12-16)](https://w3id.org/rml/yarrrml/spec/20261216/).
